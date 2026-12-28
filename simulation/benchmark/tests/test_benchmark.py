@@ -1,5 +1,7 @@
 """The comparison must be honest about what it did and did not run."""
 
+import json
+
 import pytest
 
 from mali_benchmark.capability import (
@@ -16,8 +18,10 @@ from mali_benchmark.capability import (
 )
 from mali_benchmark.compare import RESULT_PATHS, compare, provenance
 from mali_benchmark.effort import access_table, effort_table
-from mali_benchmark.findings import FINDINGS, by_confidence, headline
-from mali_benchmark.findings import table as findings_table
+from mali_benchmark.findings import HEADLINE, SIMULATION_DIR, collect
+from mali_benchmark.results import collect_results, results_document
+
+RECORD = SIMULATION_DIR / "results.json"
 
 
 def test_every_capability_covers_every_tool():
@@ -62,25 +66,55 @@ def test_hand_written_table_contrasts_two_tools():
         assert row["built_into"]
 
 
-def test_every_finding_names_a_branch_and_its_sensitivity():
-    for finding in FINDINGS:
-        assert finding.branch.startswith("sim/")
-        assert finding.evidence
-        assert finding.sensitive_to, f"{finding.finding} states no sensitivity"
-        assert finding.confidence in {"measured", "derived", "modelled"}
+@pytest.fixture(scope="module")
+def record():
+    return json.loads(RECORD.read_text(encoding="utf-8"))
 
 
-def test_findings_are_not_all_presented_as_measured():
-    """Most of this study is modelled or derived. A findings table where
-    everything is measured would be the clearest possible warning sign."""
-    counts = by_confidence().set_index("confidence")["findings"].to_dict()
-    assert counts.get("measured", 0) == 0
-    assert counts.get("modelled", 0) > 0
-    assert counts.get("derived", 0) > 0
+def test_every_finding_is_complete(record):
+    assert len(record["findings"]) >= 15
+    for finding in record["findings"]:
+        assert finding["value"] and finding["numbers"], finding["key"]
+        assert finding["evidence"], finding["key"]
+        assert finding["sensitive_to"], finding["key"]
+        assert finding["confidence"] in {"measured", "derived", "modelled", "illustrative"}
 
 
-def test_headline_findings_are_a_subset():
-    assert set(headline()["finding"]) <= set(findings_table()["finding"])
+def test_only_what_was_held_against_a_meter_is_called_measured(record):
+    measured = [f["key"] for f in record["findings"] if f["confidence"] == "measured"]
+    assert measured == ["solar_model_checked"]
+
+
+def test_the_headline_findings_exist(record):
+    assert set(HEADLINE) <= {f["key"] for f in record["findings"]}
+
+
+def test_the_document_says_what_the_record_says(record):
+    document = (SIMULATION_DIR / "RESULTS.md").read_text(encoding="utf-8")
+    assert document == results_document(record), "run mali-benchmark --sections results"
+
+
+def test_the_record_belongs_to_the_last_run_of_the_studies(record):
+    _, missing = collect()
+    if missing:
+        pytest.skip("the studies have not been run here")
+    assert json.loads(json.dumps(collect_results())) == record
+
+
+def test_missing_results_are_named_and_never_replaced(tmp_path):
+    found, missing = collect(tmp_path)
+    assert not found
+    assert missing
+    with pytest.raises(FileNotFoundError):
+        collect_results(tmp_path)
+
+
+def test_every_line_on_the_map_joins_two_stations(record):
+    stations = {s["id"] for s in record["network"]["stations"]}
+    for line in record["network"]["lines"]:
+        assert {line["from"], line["to"]} <= stations, line["id"]
+    for plant in record["network"]["plants"]:
+        assert plant["station"] in stations, plant["id"]
 
 
 def test_effort_table_totals_add_up():

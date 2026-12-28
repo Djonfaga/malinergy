@@ -4,27 +4,19 @@ Five of them, and no more. A figure here has to earn its place by showing
 something a reader would otherwise have to assemble in their head:
 
 ``monthly_balance``
-    The Malian year. Hydro collapses through the dry season exactly as demand
-    rises into the hot months, and fuel fills the gap.
+    The year. Water gives between 65 and 112 GWh a month, demand rises into the
+    hot months, and fuel has to fill the gap.
 ``dry_season_week``
-    What the reservoir budget buys, and what it leaves undetermined. The hydro
-    band is no longer pinned at the month's mean: it moves, which is the point.
-    But in April and May the month's water is spent and a third of the hours
-    shed load anyway, so shifting a megawatt hour from one shedding hour to
-    another changes nothing and the optimiser is indifferent to where it goes.
-    The band therefore looks restless. That is a degenerate optimum, not the
-    river, and it is also the finding: in the dry season Mali is short of
-    energy, not of power, and no amount of re-timing fixes that.
+    Which plants run in the hottest weeks, hour by hour.
 ``capacity_and_energy``
     Entitled megawatts against delivered megawatt hours. Entitled, not
-    nameplate: 192 MW of the OMVS cascade belongs to Senegal and Mauritania,
-    and a figure arguing about what Mali has against what Mali gets would be
-    wrong by that much if it plotted the plates on the machines.
+    nameplate: more than half of the OMVS plants belongs to Senegal and
+    Mauritania, and a figure arguing about what Mali has against what Mali gets
+    would be wrong by that much if it plotted the plates on the machines.
 ``price_duration``
-    How many hours of the year are set by which plant, and how many by the
-    value of lost load.
+    How many hours of the year are set by which plant.
 ``validation``
-    The model's mix against the national statistics, deviations included.
+    The model's mix against what the utility reported.
 
 Colours come from the Okabe-Ito set, which stays distinguishable under every
 common form of colour blindness and in greyscale print.
@@ -41,7 +33,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from .dispatch import DispatchResult, duration_curve, monthly_balance
-from .validate import against_national_statistics
+from .validate import against_official_figures
 
 #: Okabe-Ito, assigned so that fuel reads as grey and water as blue even when
 #: the figure is printed in black and white.
@@ -55,6 +47,10 @@ CARRIER_COLOURS = {
 CARRIER_ORDER = ("hydro", "solar", "import", "thermal", "unserved")
 
 MONTHS = ("J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D")
+MONTH_NAMES = (
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+)
 
 
 def _style() -> None:
@@ -99,7 +95,11 @@ def monthly_balance_figure(result: DispatchResult, path: Path) -> Path:
     ax.set_xticks(list(monthly.index))
     ax.set_xticklabels(MONTHS)
     ax.set_ylabel("GWh")
-    ax.set_title("Monthly energy balance")
+    ax.set_title(
+        "Monthly energy, simulated with the fuel really burnt"
+        if result.build.thermal_budget
+        else "Monthly energy, simulated with fuel available"
+    )
     ax.legend(ncol=6, frameon=False, fontsize=8, loc="upper center",
               bbox_to_anchor=(0.5, -0.08))
     fig.savefig(path)
@@ -107,7 +107,7 @@ def monthly_balance_figure(result: DispatchResult, path: Path) -> Path:
     return path
 
 
-def dry_season_week_figure(result: DispatchResult, path: Path, *, month: int = 5) -> Path:
+def dry_season_week_figure(result: DispatchResult, path: Path, *, month: int = 4) -> Path:
     n = result.n
     energy = n.generators_t.p
     window = energy[(n.snapshots.month == month) & (n.snapshots.day <= 7)]
@@ -126,7 +126,7 @@ def dry_season_week_figure(result: DispatchResult, path: Path, *, month: int = 5
     demand = n.loads_t.p_set.loc[window.index].sum(axis=1)
     ax.plot(window.index, demand, color="black", linewidth=1.2, label="demand")
     ax.set_ylabel("MW")
-    ax.set_title(f"Dispatch over the first week of month {month}, the dry-season peak")
+    ax.set_title(f"Dispatch in the first week of {MONTH_NAMES[month - 1]}, simulated with fuel available")
     ax.legend(ncol=3, frameon=True, framealpha=0.9, fontsize=8, loc="upper left")
     ax.margins(x=0)
     fig.autofmt_xdate(rotation=30)
@@ -138,13 +138,12 @@ def dry_season_week_figure(result: DispatchResult, path: Path, *, month: int = 5
 def capacity_and_energy_figure(result: DispatchResult, path: Path) -> Path:
     n = result.n
     # Entitled capacity, not nameplate. The figure's argument is what Mali has
-    # against what Mali gets, and 192 MW of the OMVS cascade is not Mali's to
-    # have; plotting nameplate here would make the left bar answer a different
-    # question from the right one.
+    # against what Mali gets, and the shares of Senegal and Mauritania are not
+    # Mali's to have; plotting nameplate here would make the left bar answer a
+    # different question from the right one.
     entitled = {spec.name: spec.p_nom_mw * spec.mali_share for spec in result.build.fleet}
     # An interconnection's entitlement is what is contracted on it, which is
-    # already the ceiling the model gave it. Leaving imports out would drop a
-    # third of Malian supply from both panels.
+    # already the ceiling the model gave it.
     carrier_of = n.generators.carrier
     for name in n.generators.index:
         if carrier_of[name] == "import":
@@ -189,18 +188,25 @@ def price_duration_figure(result: DispatchResult, path: Path) -> Path:
 
 
 def validation_figure(result: DispatchResult, path: Path) -> Path:
-    report = against_national_statistics(result)
+    report = against_official_figures(result)
     frame = report.frame()
     fig, ax = plt.subplots(figsize=(7.0, 3.2))
     positions = range(len(frame))
     width = 0.38
     ax.bar([p - width / 2 for p in positions], frame["model_gwh"], width,
-           label="model", color="#0072B2")
+           label="simulated, with enough fuel", color="#0072B2")
     ax.bar([p + width / 2 for p in positions], frame["reference_gwh"], width,
-           label="national statistic", color="#999999")
+           label="annual report 2024", color="#999999")
+    # A percentage would invite the reader to judge all four alike. Only solar is a
+    # test of the model; for the engines the gap is the finding.
+    labels = {
+        "consistent": lambda row: f"tested: {row.deviation_pct:+.1f} %",
+        "input": lambda row: "given",
+        "shortage": lambda row: f"{row.model_gwh - row.reference_gwh:,.0f} GWh missing",
+    }
     for position, row in zip(positions, frame.itertuples(), strict=True):
         ax.annotate(
-            f"{row.deviation_pct:+.0f} %",
+            labels.get(row.verdict, lambda row: f"{row.deviation_pct:+.0f} %")(row),
             (position, max(row.model_gwh, row.reference_gwh)),
             textcoords="offset points",
             xytext=(0, 4),
@@ -210,7 +216,7 @@ def validation_figure(result: DispatchResult, path: Path) -> Path:
     ax.set_xticks(list(positions))
     ax.set_xticklabels(frame["quantity"], fontsize=8)
     ax.set_ylabel("GWh")
-    ax.set_title("Dispatched mix against figures the model did not use")
+    ax.set_title("Simulated year against the utility's annual report")
     ax.legend(frameon=False, fontsize=8)
     fig.savefig(path)
     plt.close(fig)

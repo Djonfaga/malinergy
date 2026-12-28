@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .matlab import compare_results, matlab_version, run_matlab_studies
+from .matlab import compare_results, matlab_available, run_matlab_studies
 from .studies import (
     converter_limit_study,
     grid_strength_study,
@@ -39,14 +39,11 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
 
-    version = matlab_version()
-    print(f"MATLAB: {version or 'not installed on this machine'}")
-    if version is None:
-        print("  results below come from the Python reference implementation")
+    print(f"MATLAB: {'installed' if matlab_available() else 'not installed on this machine'}")
+    print("  the tables below come from the Python version")
 
     exchange = load_default_exchange()
     lines = ["# Simscape Electrical — converters on the Malian network", ""]
-    step_frame = None
 
     if "strength" in requested:
         print("\nGrid strength at each connection point")
@@ -64,10 +61,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if "step" in requested:
         print("\nStep response at each connection point")
-        step_frame = step_response_study(exchange)
-        print(step_frame.to_string(index=False))
-        step_frame.to_csv(out / "step_response.csv", index=False)
-        lines += ["## Step response", "", _table(step_frame), ""]
+        frame = step_response_study(exchange)
+        print(frame.to_string(index=False))
+        frame.to_csv(out / "step_response.csv", index=False)
+        lines += ["## Step response", "", _table(frame), ""]
 
     if "limits" in requested:
         print("\nConverter capacity limits")
@@ -94,18 +91,22 @@ def main(argv: list[str] | None = None) -> int:
         print("\nRunning the MATLAB studies")
         outcome = run_matlab_studies()
         print(f"  {outcome['status']}: {outcome.get('note', '')}")
-        (out / "matlab_run.json").write_text(json.dumps(outcome, indent=2))
 
     if "compare" in requested:
-        print("\nComparing the two implementations")
-        if step_frame is None:
-            step_frame = step_response_study(exchange)
-        outcome = compare_results(step_frame)
-        for key, value in outcome.items():
-            print(f"  {key}: {value}")
+        print("\nThe Simscape Electrical model against the Python version")
+        outcome = compare_results(
+            {
+                "step_response": step_response_study(exchange),
+                "voltage_dip": voltage_dip_study(exchange),
+                "strength_sweep": strength_sweep(),
+            }
+        )
+        for key in ("status", "note", "cases", "agreement", "outdated"):
+            if key in outcome:
+                print(f"  {key}: {outcome[key]}")
         (out / "comparison.json").write_text(json.dumps(outcome, indent=2, ensure_ascii=False))
-        lines += ["## Cross-check with MATLAB", "", f"`{outcome['status']}`",
-                  "", outcome.get("note", ""), ""]
+        lines += ["## Simscape Electrical against the Python version", "", outcome["status"], ""]
+        lines += [_table(pd.DataFrame(outcome.get("rows", []))), ""]
 
     report = out / "report.md"
     report.write_text("\n".join(lines), encoding="utf-8")

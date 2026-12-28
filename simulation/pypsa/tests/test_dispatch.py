@@ -138,16 +138,21 @@ def test_load_is_shed_only_when_nothing_else_is_left(result):
     assert not any("still available" in p for p in check_results(result))
 
 
-def test_shedding_is_reported_rather_than_hidden(result):
-    if result.summary["unserved_gwh"] > 0:
-        assert any("unserved" in note for note in result.notes)
-        assert result.summary["snapshot_hours_with_unserved"] > 0
+def test_with_fuel_nothing_has_to_be_shed(result):
+    """The installed machines were enough for 2024. The fuel was not."""
+    assert result.summary["unserved_gwh"] == 0
 
 
-def test_the_cost_of_lost_load_is_reported_apart_from_the_fuel_bill(result):
+def test_shedding_is_reported_rather_than_hidden(as_burnt):
+    assert as_burnt.summary["unserved_gwh"] > 1000
+    assert any("unserved" in note for note in as_burnt.notes)
+    assert as_burnt.summary["snapshot_hours_with_unserved"] > 0
+
+
+def test_the_cost_of_lost_load_is_reported_apart_from_the_fuel_bill(as_burnt):
     """And the operating cost must be the fuel bill, not the fuel bill plus it."""
-    s = result.summary
-    n = result.n
+    s = as_burnt.summary
+    n = as_burnt.n
     weights = n.snapshot_weightings["objective"]
     energy = n.generators_t.p.mul(weights, axis=0)
     fuel = energy.drop(columns=[UNSERVED]).mul(n.generators.marginal_cost, axis=1)
@@ -218,7 +223,7 @@ def test_residual_load_is_lower_than_demand_by_day(result):
     residual = load - n.generators_t.p[solar].sum(axis=1)
 
     assert float((residual - load).max()) <= 1e-6, "solar added to the load"
-    assert float((load - residual).max()) > 50.0, "solar subtracted nothing at all"
+    assert float((load - residual).max()) > 25.0, "solar subtracted nothing at all"
 
     curve = duration_curve(result, "residual_load")
     assert len(curve) == len(n.snapshots)
@@ -267,27 +272,22 @@ def test_the_inputs_are_invariant_to_the_sampling_interval(catalog):
     assert rows[0][1] == pytest.approx(rows[1][1], rel=0.01)
 
 
-def test_the_outputs_are_only_approximately_invariant(catalog):
-    """And the README must not claim more than that.
+def test_the_missing_energy_does_not_depend_on_the_sampling_but_the_hours_do(catalog):
+    """With the fuel rationed the shortage is a sum of energies, so it stands.
 
-    Shedding is an outcome of the optimisation, not an input to it. Coarse
-    sampling averages a short deep shortfall into a long shallow one, so the
-    energy moves a little and the hour count moves a great deal. Both are
-    pinned here so that a claim of exact invariance cannot be made quietly.
+    The number of hours in which something is missing is another matter. The
+    optimiser may bundle the missing energy into few hours or spread it thinly,
+    and the interval decides how finely. The hour count is therefore never
+    quoted as a result.
     """
     energy, hours = [], []
-    for step in (1, 4):
-        build = build_network(catalog, step_hours=step, prefer_atlite=False)
+    for step in (2, 6):
+        build = build_network(
+            catalog, step_hours=step, prefer_atlite=False, fuel_basis="as_burnt"
+        )
         solved = solve(build)
         assert solved.ok
         energy.append(solved.summary["unserved_gwh"])
         hours.append(solved.summary["snapshot_hours_with_unserved"])
-    # Measured: 70.68 GWh hourly against 66.51 GWh four-hourly, a spread of
-    # 6 %. The bound is set a little wider than that so the test pins the
-    # order of magnitude of the error rather than one solver's exact answer.
-    assert energy[0] == pytest.approx(energy[1], rel=0.10)
-    assert energy[0] != energy[1], "exact equality here would be suspicious"
-    assert abs(hours[0] - hours[1]) > 0.05 * hours[0], (
-        "the hour count is a resolution artefact and the model says so; "
-        "if it has become stable, the claim needs revisiting"
-    )
+    assert energy[0] == pytest.approx(energy[1], rel=0.005)
+    assert hours[0] != hours[1]

@@ -1,125 +1,58 @@
-# Replacing the placeholder data with measured figures
+# Putting better data in
 
-Everything in this repository is built so that better data changes the numbers
-and not the code. This is how to do it.
+Better data should change the numbers and not the code.
 
-## The principle
+Every row of the tables in `data/reference/` carries `source`, a key registered in
+`mali_energy/provenance.py`, and `confidence`, one of `measured`, `reported`, `derived`
+or `estimated`. A row without them is refused.
 
-Every row of every reference table carries two columns:
-
-- `source` — a key registered in `mali_energy/provenance.py`;
-- `confidence` — one of `measured`, `reported`, `derived`, `estimated`.
-
-The loader **refuses** a row with either field empty. `mali-energy validate`
-prints a data card showing the mix, and `mali-energy gaps` lists every row still
-marked `estimated`, grouped by table, with the note explaining what it stands
-for. Working down that list is the whole task.
-
-## Finding what to replace
+## Find what is worth replacing
 
 ```bash
 cd simulation/core
-mali-energy gaps                 # every estimated row, grouped
-mali-energy gaps --table plants  # just one table
-mali-energy validate             # the data card and the current mix
+mali-energy gaps                 # every estimated row
+mali-energy gaps --table plants  # one table
 ```
 
-`docs/verification_checklist.md` orders the same material by how much it
-changes the conclusions. The six entries at the top are the ones worth chasing
-first; the rest move individual results, not the argument.
+`verification_checklist.md` puts the important ones in order.
 
-## Replacing a value
+## Replace a value
 
-1. **Edit the CSV in `data/reference/`.** They are plain comma-separated files,
-   one row per object, designed to be opened in a spreadsheet.
-2. **Change `confidence`** from `estimated` to `reported` or `measured`.
-3. **Change `source`** to the document it came from. If the source is new, add
-   it to `SOURCES` in `mali_energy/provenance.py` — the loader raises on an
-   unregistered key, which is what keeps the bibliography honest.
-4. **Put the reference in `note`**: the report, the page, the date.
+1. Edit the CSV file. One row is one object; any spreadsheet opens it.
+2. Set `confidence` to `reported` or `measured`.
+3. Set `source` to the document. A new one gets an entry in `SOURCES` in
+   `provenance.py`.
+4. Put the page and the date in `note`.
 
-Nothing else needs touching. Line impedances are recomputed from the conductor
-and tower, lengths from the coordinates, demand from the national energy
-series, and every downstream study reads the rebuilt case.
+Some tables are written by a program from the official extracts: `loads.csv` and
+`hydro_availability.csv`. Change `data/official/` instead and run
+`mali-energy calibrate`; `mali-energy calibrate --check` says whether they still agree.
 
-## Re-running everything
-
-```bash
-cd simulation/core
-mali-energy validate             # catches an inconsistent edit before it spreads
-mali-energy build                # rewrites build/mali_case.json
-pytest                           # 32 checks on physics, calibration and schema
-
-cd ../pandapower   && mali-pandapower --studies all && pytest
-cd ../pandapipes   && mali-pandapipes --studies all && pytest
-cd ../openmodelica && mali-openmodelica --studies all && pytest
-cd ../simscape     && mali-simscape --studies all && pytest
-cd ../powerfactory && mali-powerfactory --output build && pytest
-cd ../benchmark    && mali-benchmark --sections all && pytest
-```
-
-The tests are the safety net. Several of them assert *behaviour* rather than
-numbers — that the system peak falls in the evening, that the wet season loses
-more in transport than the dry, that photovoltaic yield lands in the range
-published for Mali — so a replacement that is entered in the wrong unit or the
-wrong column tends to fail a test rather than quietly shift a conclusion.
-
-## What each table holds
-
-| File | One row per | Replace it with |
+| File | One row per | Better source |
 |---|---|---|
-| `buses.csv` | busbar | EDM-SA single-line diagram |
-| `lines.csv` | corridor | line schedule: conductor, circuits, published length |
-| `transformers.csv` | transformer bank | nameplates |
-| `plants.csv` | power station | EDM-SA generation register, OMVS allocation key |
-| `loads.csv` | load centre | EDM-SA sales by commercial centre |
-| `shunts.csv` | capacitor bank | substation equipment list |
-| `interconnections.csv` | border link | interconnection contracts, WAPP exchange data |
-| `hydro_availability.csv` | plant and month | OMVS operating records or gauged discharge |
-| `climate_normals.csv` | station and month | Mali-Meteo records, or `mali-energy fetch --pvgis` |
-| `load_classes.csv` | customer class | SCADA load curves from the control centre |
+| `buses.csv` | busbar | one-line diagram |
+| `lines.csv` | line | line schedule: wire, circuits, length |
+| `transformers.csv` | group of transformers | nameplates |
+| `plants.csv` | power station | register of the utility |
+| `shunts.csv` | capacitor bank or coil | equipment list of the substation |
+| `interconnections.csv` | link to a neighbour | contracts |
+| `climate_normals.csv` | place and month | Mali-Météo, or `mali-energy fetch --pvgis` |
+| `load_classes.csv` | kind of customer | records of the control centre |
 
-## Two parameters that are not in a table
+Three figures stand in `StudyConfig` in `mali_energy/config.py`: the share of the grid in
+the national demand, the ratio of peak to average, and the losses. Each names the
+official figure it comes from.
 
-Both live in `StudyConfig` in `mali_energy/config.py` and both matter more than
-most rows:
-
-- **`utility_demand_share`** (0.55). The share of national electricity served by
-  the interconnected network, the rest being isolated centres and captive
-  industrial generation. Replace with EDM-SA energy sold plus losses. Every
-  megawatt in the study scales with it.
-- **`transmission_loss_fraction`** (0.040) within `network_loss_fraction`
-  (0.185). Only the first is inside the modelled network; the second covers
-  everything below 33 kV. Replace with EDM-SA loss statistics by voltage level.
-
-Change them on the command line or in a script rather than editing the file:
-
-```python
-from mali_energy import StudyConfig, build_all_cases
-config = StudyConfig(year=2024, utility_demand_share=0.61)
-cases = build_all_cases(config=config)
-```
-
-## Fetching the sources that need an open network
-
-PVGIS, NASA POWER, the World Bank API and the OpenStreetMap Overpass endpoint
-are blocked on many corporate and institutional networks. From an unrestricted
-machine:
+## Run everything again
 
 ```bash
-mali-energy fetch --pvgis --refresh
+mali-energy validate      # catches an inconsistent edit before it spreads
+./simulation/reproduce.sh
 ```
 
-then copy `data/raw/` across. Every payload is cached with its URL, retrieval
-time and SHA-256; `mali-energy inventory` prints the ledger. Once a PVGIS series
-exists for a plant, the solar model uses it and stops reporting the clear-sky
-fallback.
+The tests check behaviour, not only numbers: the peak falls in the evening, power from
+the western dams loses more on its way, a solar plant yields what plants in Mali yield. A
+value in the wrong unit or column usually fails one of them.
 
-## If a replacement breaks something
-
-That is the system working. The validation and the tests encode what the
-Malian system can physically be: a capacity factor above 85 %, a line reactance
-outside 0.01 to 1 Ω/km, an inverter plant with rotating inertia, load weights
-that do not sum to one — each is refused with a message naming the row. Read
-the message, check the unit, and if the data really does say what it says, the
-check is the thing that needs changing, and it should be changed deliberately.
+If a check refuses a value that is right, change the check, and say why in the same
+commit.

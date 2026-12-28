@@ -16,3 +16,8 @@ import_contract,MW,100,100,80,30,10,12,Contract with Cote d'Ivoire
 lines_225kv,km,390,390,390,788,788,45,225 kV lines of the utility
 lines_150kv,km,377.5,377.5,377.5,377.5,377.5,45,150 kV lines
 lines_63kv,km,225.9,225.9,225.9,225.9,225.9,45,63 kV lines
+average_price,FCFA/kWh,101.01,99.78,103.26,106.21,100.13,13,Average price of a kilowatt hour sold without taxes; whole company
+full_cost,FCFA/kWh,162.70,158.00,219.40,222.50,198.00,13,Full cost of a kilowatt hour sold; whole company
+net_result,million FCFA,-75056,-55015,-209587,-180116,-62189,13,Net result of the year; whole company
+specific_diesel_grid,g/kWh,,,,,207.38,105,Diesel used per kilowatt hour generated on the interconnected grid
+specific_heavy_fuel_grid,g/kWh,,,,,197.96,105,Heavy fuel oil used per kilowatt hour generated on the interconnected grid

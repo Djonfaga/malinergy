@@ -7,20 +7,20 @@ generator.
 Three assembly decisions carry the model, and each is written out rather than
 left to a default.
 
-**Unserved energy is a generator, not a solver failure.** Mali does not meet
-its dry-season peak. A model without somewhere for that to go is simply
-infeasible in April, which tells a reader nothing. An expensive generator named
+**Unserved energy is a generator, not a solver failure.** Mali does not serve
+all of its demand. A model without somewhere for that to go is simply
+infeasible, which tells a reader nothing. An expensive generator named
 ``UNSERVED`` absorbs it, so the deficit comes out as a quantity with hours and
 a month attached. Its price is a modelling parameter, and the report states how
 much of total system cost it accounts for.
 
 **Interconnections are priced generators limited to what is contracted, not to
 what the wire can carry.** Imports from Côte d'Ivoire enter the merit order at
-their contract price, which is where they belong: cheaper than Malian
-distillate, dearer than Malian hydro. The ceiling matters more than the price.
-Given the 200 MW thermal rating of the line the optimiser holds the
-interconnection at that rating almost continuously, because Ivorian energy is
-cheaper than anything Mali can burn; the figure the model then reports is in
+their contract price, which is where they belong: cheaper than anything Mali
+can burn, dearer than Malian hydro. The ceiling matters more than the price.
+Given the 100 MW Mali had under contract until 2021 the optimiser would hold
+the interconnection at that figure almost continuously, because Ivorian energy
+is cheaper than Malian fuel; the figure the model then reports is in
 ``results/import_basis_comparison.csv`` rather than quoted here, so that it
 cannot drift away from the run that produced it. That is not a forecast, it is
 an artefact of treating a transfer limit as an energy entitlement.
@@ -28,8 +28,11 @@ an artefact of treating a transfer limit as an energy entitlement.
 records, and the capacity basis is kept available so a study can show the gap
 between the two.
 
-The Senegal exchange is an OMVS entitlement settled in energy rather than a
-purchase, so it appears as a fixed export obligation on the demand side.
+**Fuel can be limited to what was really burnt.** The installed engines could
+serve the whole of 2024. In reality they produced less than a quarter of what
+that would have taken, because the utility could not pay for the fuel.
+``fuel_basis`` chooses between the two years: with fuel available, or with the
+monthly thermal energy that was in fact produced.
 
 **Minimum stable generation is recorded and not bound.** A linear dispatch
 without unit commitment cannot represent a machine that is off; binding
@@ -45,7 +48,8 @@ from dataclasses import dataclass, field, replace
 import pandas as pd
 import pypsa
 
-from mali_energy.config import StudyConfig
+from mali_energy.calibration import monthly_production_gwh
+from mali_energy.config import REFERENCE_YEAR, StudyConfig
 from mali_energy.grid.schema import GridCatalog
 
 from .costs import (
@@ -87,12 +91,6 @@ def _naive(obj):
 
 #: Carrier colours and emission factors are attached to the network so that
 #: results can be grouped without the report re-deriving them.
-#: Interconnections whose catalogue entry describes the settlement of the OMVS
-#: hydro shares rather than a commercial trade. For these, and only these, the
-#: export may already be accounted for at the plant.
-OMVS_SETTLEMENT_LINKS = ("XC_SEN",)
-OMVS_SHARE_DISPLAY = "52 % entitlement"
-
 CARRIERS = {
     "AC": 0.0,           # the bus and the loads sit on it; declared so the
                          # network passes its own consistency check
@@ -120,6 +118,9 @@ class BuildResult:
     #: Carried on the build because it is enforced as a constraint added to the
     #: optimisation model rather than as a component attribute.
     reservoir_budgets: dict[str, dict[int, float]] = field(default_factory=dict)
+    #: Monthly energy, in megawatt hours, that all thermal plants together may
+    #: produce. Empty when fuel is assumed to be available.
+    thermal_budget: dict[int, float] = field(default_factory=dict)
 
     @property
     def n(self) -> pypsa.Network:
@@ -137,7 +138,7 @@ def build_network(
     include_scenario_assets: bool = False,
     value_of_lost_load: float = VALUE_OF_LOST_LOAD_USD_PER_MWH,
     import_basis: str = "contracted",
-    omvs_settlement: str = "at_the_plant",
+    fuel_basis: str = "available",
 ) -> BuildResult:
     """Build the v0.1 network.
 
@@ -145,28 +146,18 @@ def build_network(
     typical exchange the catalogue records, ``capacity`` uses the thermal rating
     of the interconnection. The difference is large and is a result in itself.
 
-    ``omvs_settlement`` says where Mali's share of the OMVS cascade is taken
-    off, and the choice matters more than it looks:
+    ``fuel_basis`` is ``available`` when the engines may run as long as they are
+    needed, or ``as_burnt`` when all thermal plants together may produce no
+    more in each month than they did in 2024.
 
-    ``at_the_plant`` (default)
-        Manantali, Gouina and Felou never produce more than Mali's entitlement,
-        and the Senegal interconnection carries no export load. The catalogue
-        records that link as "exchange of the OMVS hydro shares", so carrying
-        it *as well* would deduct the same entitlement twice.
-    ``and_again_on_the_link``
-        The entitlement is withheld at the plant and the catalogue's exchange
-        is carried as a firm export on top. This is only right if that exchange
-        is a separate commercial sale rather than the share settlement, which
-        the catalogue does not say. Kept selectable because the question is
-        open and the answer moves the headline numbers by a factor of two.
+    Mali's share of Manantali, Gouina and Felou is taken off at the plants.
+    The Senegal interconnection carries the shares of the other two countries,
+    so it offers no energy and is charged with none.
     """
     if import_basis not in {"contracted", "capacity"}:
         raise ValueError(f"import_basis must be 'contracted' or 'capacity', not {import_basis!r}")
-    if omvs_settlement not in {"at_the_plant", "and_again_on_the_link"}:
-        raise ValueError(
-            "omvs_settlement must be 'at_the_plant' or 'and_again_on_the_link', "
-            f"not {omvs_settlement!r}"
-        )
+    if fuel_basis not in {"available", "as_burnt"}:
+        raise ValueError(f"fuel_basis must be 'available' or 'as_burnt', not {fuel_basis!r}")
     from mali_energy.grid import load_catalog
 
     catalog = catalog or load_catalog()
@@ -281,16 +272,8 @@ def build_network(
             # the catalogue does not say delivers energy would invent supply.
             notes.append(
                 f"{link.id}: bidirectional with no net exchange recorded, so no "
-                "energy is offered on it in either direction"
-            )
-        elif link.id in OMVS_SETTLEMENT_LINKS and omvs_settlement == "at_the_plant":
-            notes.append(
-                f"{link.id}: the catalogue records this as the exchange of the OMVS "
-                f"hydro shares ({abs(link.typical_import_mw):.0f} MW out). It is not "
-                "carried as a load, because the same entitlement is already withheld "
-                "at Manantali, Gouina and Felou, which never produce more than Mali's "
-                f"{OMVS_SHARE_DISPLAY}. Deducting it twice would charge Mali for "
-                "energy it was never given"
+                "energy is offered on it in either direction. The shares of Senegal "
+                "and Mauritania are withheld at the plants, once"
             )
         else:
             export_mw = abs(link.typical_import_mw)
@@ -302,9 +285,7 @@ def build_network(
                 carrier="AC",
             )
             notes.append(
-                f"{link.id}: {export_mw:.0f} MW export obligation, carried as a fixed load "
-                "because the OMVS exchange is an entitlement settled in energy rather "
-                "than a purchase"
+                f"{link.id}: {export_mw:.0f} MW export obligation, carried as a fixed load"
             )
 
     # -- unserved energy ---------------------------------------------------
@@ -346,6 +327,18 @@ def build_network(
         "here hydro is the cheapest energy available, so the budget is spent in full "
         "regardless, and only its placement within the month is affected"
     )
+    thermal_budget: dict[int, float] = {}
+    if fuel_basis == "as_burnt":
+        if year != REFERENCE_YEAR:
+            raise ValueError(f"the monthly thermal production is only known for {REFERENCE_YEAR}")
+        thermal_budget = {
+            int(month): float(gwh) * 1000.0
+            for month, gwh in monthly_production_gwh("thermal").items()
+        }
+        notes.append(
+            f"thermal plants limited to the {sum(thermal_budget.values()) / 1000:,.0f} GWh "
+            f"they produced in {year}, month by month"
+        )
     if not resolves_day(index):
         notes.append(
             f"snapshots of {step_hours} hours do not resolve the solar day. Every "
@@ -373,6 +366,7 @@ def build_network(
         notes=notes,
         catalog=catalog,
         reservoir_budgets=budgets,
+        thermal_budget=thermal_budget,
     )
 
 

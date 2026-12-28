@@ -1,9 +1,9 @@
-"""OpenModelica driver.
+"""Runs the Modelica library.
 
-Compiles and simulates the Modelica library through OMPython. This requires an
-OpenModelica installation (the ``omc`` compiler) on the machine running it;
-where that is absent, :mod:`mali_openmodelica.reference` integrates the same
-equations with SciPy and the studies fall back to it, saying so in the result.
+OpenModelica is the tool the library is written for. Where it is not installed, the
+small compiler ``rumoca`` (``pip install rumoca``) translates and simulates the same
+files; it does not come with the Modelica Standard Library, so ``modelica/subset``
+holds the few definitions the library uses.
 """
 
 from __future__ import annotations
@@ -20,19 +20,26 @@ MODELICA_ROOT = Path(__file__).resolve().parents[1] / "modelica"
 LIBRARY = MODELICA_ROOT / "MaliEnergy" / "package.mo"
 
 
+SUBSET = MODELICA_ROOT / "subset" / "Modelica"
+
+
 def openmodelica_available() -> bool:
     """True when an ``omc`` compiler is on the path."""
     return shutil.which("omc") is not None
 
 
-def openmodelica_version() -> str | None:
-    if not openmodelica_available():
-        return None
-    try:
-        out = subprocess.run(["omc", "--version"], capture_output=True, text=True, timeout=30)
-        return out.stdout.strip() or None
-    except Exception:
-        return None
+def compiler() -> str | None:
+    """Name and version of the compiler that will be used, or None."""
+    if openmodelica_available():
+        with contextlib.suppress(Exception):
+            out = subprocess.run(["omc", "--version"], capture_output=True, text=True, timeout=30)
+            return out.stdout.strip() or "OpenModelica"
+        return "OpenModelica"
+    with contextlib.suppress(ImportError):
+        import rumoca
+
+        return f"rumoca {rumoca.version()}"
+    return None
 
 
 @dataclass
@@ -47,35 +54,47 @@ class SimulationResult:
 def simulate(
     model: str,
     *,
-    start_time: float = 0.0,
     stop_time: float = 60.0,
     intervals: int = 6000,
-    tolerance: float = 1e-8,
-    overrides: dict[str, float | bool] | None = None,
+    source: str | None = None,
     work_dir: Path | None = None,
 ) -> SimulationResult:
-    """Compile and run one model, returning its trajectories.
+    """Compile and run one model, returning its trajectories by time.
 
-    Parameters
-    ----------
-    model:
-        Fully qualified Modelica class, e.g.
-        ``MaliEnergy.Studies.UnitTripDrySeason``.
-    overrides:
-        Parameter values applied at simulation time, so a parameter study does
-        not require recompiling.
+    ``model`` is the full class name, for instance
+    ``MaliEnergy.Studies.EngineLostDrySeason``. ``source`` is Modelica text that
+    defines it when it is not part of the library.
     """
-    if not openmodelica_available():
+    if openmodelica_available():
+        return _simulate_openmodelica(model, stop_time, intervals, source, work_dir)
+    try:
+        import rumoca
+    except ImportError:
         return SimulationResult(
             model=model,
             ok=False,
-            message=(
-                "no OpenModelica compiler found. Install OpenModelica and put "
-                "'omc' on the path, then re-run; until then the studies use the "
-                "SciPy reference implementation of the same equations."
-            ),
+            message="no Modelica compiler found: install OpenModelica, or pip install rumoca",
         )
 
+    session = rumoca.Session(roots=[str(LIBRARY.parent), str(SUBSET)])
+    try:
+        if source is None:
+            path = MODELICA_ROOT / Path(*model.split(".")).with_suffix(".mo")
+            compiled = session.load(path, model=model)
+        else:
+            compiled = session.loads(source, model=model)
+        result = compiled.simulate((0.0, stop_time), dt=stop_time / intervals)
+    except Exception as error:  # the compiler raises its own family of errors
+        return SimulationResult(model=model, ok=False, message=str(error))
+    frame = pd.DataFrame(
+        {name: result[name] for name in result.names}, index=pd.Index(result.time, name="time")
+    )
+    return SimulationResult(model=model, ok=True, frame=frame)
+
+
+def _simulate_openmodelica(
+    model: str, stop_time: float, intervals: int, source: str | None, work_dir: Path | None
+) -> SimulationResult:
     from OMPython import OMCSessionZMQ
 
     work_dir = Path(work_dir or (MODELICA_ROOT.parent / "build" / "modelica"))
@@ -86,36 +105,26 @@ def simulate(
         session.sendExpression(f'cd("{work_dir.as_posix()}")')
         session.sendExpression("loadModel(Modelica)")
         loaded = session.sendExpression(f'loadFile("{LIBRARY.as_posix()}")')
+        if loaded is True and source is not None:
+            text = source.replace("\\", "\\\\").replace('"', '\\"')
+            loaded = session.sendExpression(f'loadString("{text}")')
         if loaded is not True:
             return SimulationResult(
                 model=model, ok=False,
                 message=f"could not load the library: {session.sendExpression('getErrorString()')}",
             )
-
-        flags = ""
-        if overrides:
-            pairs = ",".join(
-                f"{k}={'true' if v is True else 'false' if v is False else v}"
-                for k, v in overrides.items()
-            )
-            flags = f', simflags="-override {pairs}"'
-
-        command = (
-            f"simulate({model}, startTime={start_time}, stopTime={stop_time}, "
-            f"numberOfIntervals={intervals}, tolerance={tolerance}{flags})"
+        outcome = session.sendExpression(
+            f"simulate({model}, startTime=0, stopTime={stop_time}, "
+            f"numberOfIntervals={intervals}, tolerance=1e-8)"
         )
-        outcome = session.sendExpression(command)
         errors = session.sendExpression("getErrorString()")
-
-        result_file = None
-        if isinstance(outcome, dict):
-            result_file = outcome.get("resultFile") or None
+        result_file = outcome.get("resultFile") if isinstance(outcome, dict) else None
         if not result_file:
             return SimulationResult(model=model, ok=False, message=errors or "no result file")
-
         path = Path(result_file)
-        frame = read_result(path)
-        return SimulationResult(model=model, ok=True, frame=frame, result_file=path, message=errors)
+        return SimulationResult(
+            model=model, ok=True, frame=read_result(path), result_file=path, message=errors
+        )
     finally:
         # Closing the session is best effort: if the compiler has already gone
         # away there is nothing useful to report about it.

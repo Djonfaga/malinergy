@@ -1,94 +1,68 @@
-# Mali power system simulation — five tools, one dataset
+# Simulation of the Malian power system
 
-Seven branches. One canonical description of the Malian energy system, and five
-simulation environments studying it.
+One description of the interconnected grid of Mali, and six simulation tools that
+study it. The network is the one mapped in OpenStreetMap; demand, plants, losses
+and fuel come from the 2024 annual report of the utility, EDM-SA.
 
-| Branch | Contents | Verified by |
+**What came out of it: [RESULTS.md](RESULTS.md).** That file and `results.json`
+are written by the programs, so their numbers always match the last run.
+
+| Folder | Question | Tool |
 |---|---|---|
-| `sim/core-data` | Canonical dataset: network catalogue, real data import, demand and solar models, four operating points | 32 tests, executed |
-| `sim/pandapower` | Load flow, N-1, IEC 60909, annual chronological run, photovoltaic hosting capacity | 20 tests, executed |
-| `sim/pandapipes` | Bamako water supply, electricity–water coupling, green hydrogen scenario | 18 tests, executed |
-| `sim/openmodelica` | Modelica library: system frequency dynamics, village mini-grid | 54 tests; SciPy reference executed, library checked structurally |
-| `sim/simscape-electrical` | Converter control at the real connection points, grid strength, ride-through | 17 tests; Python reference executed |
-| `sim/powerfactory` | DGS export, verification, automation scripts | 16 tests; export verified against source |
-| `sim/benchmark` | All five together, capability matrix, effort, findings, comparison harness | 14 tests; **171 in total** |
+| `core` | Network, demand, sun and four typical hours, read by all others | own code |
+| `pandapower` | Voltages, losses, outages, short circuits, a whole year, room for solar | pandapower |
+| `pypsa` | What serving the demand costs, and how much fuel was missing in 2024 | PyPSA |
+| `openmodelica` | What the frequency does after a loss; solar, battery and diesel in a village | OpenModelica |
+| `simscape` | Whether the inverters of a solar plant stay stable where they connect | Simscape Electrical |
+| `powerfactory` | The same network as a PowerFactory file, checked against its source | PowerFactory |
+| `pandapipes` | Bamako's water supply as a load on the grid; hydrogen instead of a line | pandapipes |
+| `benchmark` | Compares the tools and collects all results | own code |
 
-## Start here
+## Run it
+
+Python 3.10 or newer, from the repository root:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-git checkout sim/benchmark                       # carries all five tools
-
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e simulation/core -e simulation/pandapower -e simulation/pandapipes \
-            -e simulation/openmodelica -e simulation/simscape \
-            -e simulation/powerfactory -e simulation/benchmark
+            -e simulation/openmodelica -e simulation/simscape -e simulation/powerfactory
+pip install -e simulation/pypsa
+pip install -e simulation/benchmark
 
-cd simulation/core
-mali-energy fetch      # real data: national electricity balance, population, places
-mali-energy validate   # check the catalogue before trusting it
-mali-energy build      # write build/mali_case.json, which every tool reads
-mali-energy gaps       # every row still resting on an engineering estimate
+./simulation/reproduce.sh --quick      # everything; without --quick in finer steps
 ```
 
-Then any of:
+Each tool also runs alone, after `mali-energy build` in `simulation/core`:
+`mali-pandapower --studies all`, `mali-pypsa shortage`, and so on.
 
-```bash
-cd ../pandapower   && mali-pandapower --studies all
-cd ../pandapipes   && mali-pandapipes --studies all
-cd ../openmodelica && mali-openmodelica --studies all
-cd ../simscape     && mali-simscape --studies all
-cd ../powerfactory && mali-powerfactory --output build
-cd ../benchmark    && mali-benchmark --sections all
-```
+## What is measured and what is not
 
-## The rule the whole thing rests on
+Every row of the data tables names its source and how sure it is: `measured`,
+`reported`, `derived` or `estimated`. A row without them is refused.
+`mali-energy gaps` lists every estimate.
 
-Every tool reads the same file. The network, the demand at each busbar, the
-dispatch of every unit and the interchange with the neighbours are resolved once
-in `simulation/core` and each adapter translates rather than decides. A
-difference between two results is a difference between two tools.
+- **Official figures (EDM-SA, 2024):** production by plant and month, sales by town,
+  peaks, plant sizes, transformer capacity, losses, fuel, interruptions.
+- **Mapped (OpenStreetMap contributors, ODbL):** substations and the routes of the
+  225, 150 and 63 kV lines. Their lengths add up to the utility's totals within one
+  per cent.
+- **Estimated:** the 30 kV network inside Bamako, the size of single transformers and
+  capacitor banks, machine data such as inertia, the water network.
 
-## What is measured, what is modelled
+`core/docs/assumptions.md` explains the choices, `core/docs/replacing_data.md` how to
+put a better figure in.
 
-Enforced in code, not left to the reader. Every record carries a `source` and a
-`confidence`; the loader refuses a row without them; every build emits a data
-card with the mix and a bibliography.
+## Checked against meters
 
-- **Measured**: national electricity balance 1980–2024 (Our World in Data, from
-  Ember and the Energy Institute), population and populated places, the SoDa
-  Linke turbidity climatology that carries the harmattan dust load.
-- **Derived**: every line impedance, computed from conductor and tower geometry
-  rather than copied; line lengths from coordinates; ampacities derated for
-  Sahelian ambient temperature by a simplified IEC 738 heat balance.
-- **Estimated**: 187 of 224 catalogue rows — Bamako's distribution topology,
-  transformer impedances, load weights, hydro seasonality, cloud factors.
-
-`simulation/core/docs/replacing_data.md` is the workflow for substituting
-measured EDM-SA, OMVS or CREE figures. Edit a CSV, change the confidence,
-register the source, re-run. Nothing downstream needs touching.
-
-## What the study found
-
-Seventeen findings with branch, evidence and dominant sensitivity in
-`simulation/benchmark/results/findings.csv`. The argument in six lines:
-
-1. The dry-season evening peak cannot be served — 191 MW shed, 1 866 hours a year.
-2. The shortfall is seasonal: 112 hours of shedding in April, none July to December.
-3. Moving the western hydro to Bamako costs a tenth of it — losses double to 7.3 %.
-4. The system runs on 24 MW of primary reserve against a 120 MW single infeed.
-5. Losing the Côte d'Ivoire interconnection sheds a quarter of the country at 1.31 Hz/s.
-6. Ten per cent of solar headroom buys that response back, cutting shedding from 91 to 68 MW.
-
-And beyond the grid: Bamako's water costs 0.48 kWh per cubic metre and two
-thirds of the city depends on one pumping station; the reservoirs are 4.35 MW
-of flexibility at the exact hour the grid cannot serve; hydrogen delivers 253
-GWh where the existing 225 kV line delivers 390.
+One result can be held against a meter without having been fitted to it: the output
+of the Kita solar plant. The model gets within one per cent of the year and within
+about 17 % of single months. Hydro and imports are inputs, so their agreement proves
+nothing. What the utility could not deliver in 2024 is its own estimate, and the
+demand here is built on it.
 
 ## What could not be run here
 
-PowerFactory and MATLAB need licences; OpenModelica needs an installation this
-environment did not have. Those three were verified by other means — a second
-implementation of the same equations, checked against the first, and an export
-verified against the source data. Every result states which tool produced it,
-and a test in `sim/benchmark` forbids a value from appearing under a tool that
-did not run.
+PowerFactory and MATLAB need licences, OpenModelica an installation. For OpenModelica
+and Simscape the same equations are written a second time in Python and those ran; for
+PowerFactory the exported file was compared with its source. A test makes sure that no
+number appears under a tool that did not run.

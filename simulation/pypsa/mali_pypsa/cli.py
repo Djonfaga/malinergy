@@ -8,11 +8,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from .dispatch import check_results, solve
+from .dispatch import check_results, monthly_balance, solve
 from .network import build_network
 from .report import markdown_report, write_tables
 from .resource import build_cutout, cutout_path
-from .validate import against_national_statistics, against_sibling_model
+from .shortage import fuel_shortage
+from .validate import against_official_figures, against_sibling_model
 
 
 def _cmd_cutout(args: argparse.Namespace) -> int:
@@ -36,7 +37,7 @@ def _cmd_solve(args: argparse.Namespace) -> int:
         year=args.year,
         step_hours=args.step_hours,
         import_basis=args.import_basis,
-        omvs_settlement=args.omvs_settlement,
+        fuel_basis=args.fuel_basis,
         prefer_atlite=not args.no_atlite,
         include_scenario_assets=args.scenario_assets,
     )
@@ -122,8 +123,33 @@ def _cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_shortage(args: argparse.Namespace) -> int:
+    """The year with fuel against the year as it was."""
+    runs = {}
+    for basis in ("available", "as_burnt"):
+        build = build_network(
+            year=args.year, step_hours=args.step_hours, fuel_basis=basis,
+            prefer_atlite=not args.no_atlite,
+        )
+        result = solve(build, solver_name=args.solver)
+        problems = check_results(result) if result.ok else [result.condition]
+        if problems:
+            print(f"{basis}: failed: {problems}")
+            return 1
+        runs[basis] = result
+    shortage = fuel_shortage(runs["available"], runs["as_burnt"])
+    for key, value in shortage.items():
+        print(f"  {key:<36} {value:>10,.0f}")
+    out = Path(args.output)
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([shortage]).to_csv(out / "fuel_shortage.csv", index=False)
+    monthly_balance(runs["as_burnt"]).to_csv(out / "monthly_balance_as_burnt.csv")
+    print(f"\n-> {out / 'fuel_shortage.csv'}")
+    return 0
+
+
 def _cmd_validate(args: argparse.Namespace) -> int:
-    """Solve, then hold the result against figures the model never consumed."""
+    """Solve, then hold the result against the utility's own figures."""
     build = build_network(
         year=args.year, step_hours=args.step_hours, prefer_atlite=not args.no_atlite
     )
@@ -136,10 +162,12 @@ def _cmd_validate(args: argparse.Namespace) -> int:
         print(f"the dispatch failed its checks, so nothing is compared: {problems}")
         return 1
 
-    report = against_national_statistics(result)
+    report = against_official_figures(result)
     frame = report.frame()
     print(frame[["quantity", "model_gwh", "reference_gwh", "deviation_pct",
                  "verdict"]].to_string(index=False))
+    print("\nsolar, month by month")
+    print(report.solar_by_month.to_string())
     print("\nfindings")
     for finding in report.findings:
         print(f"  - {finding}")
@@ -157,8 +185,9 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     frame.to_csv(out / "validation.csv", index=False)
+    report.solar_by_month.to_csv(out / "solar_by_month.csv")
     (out / "validation.json").write_text(
-        json.dumps({"national": frame.to_dict(orient="records"),
+        json.dumps({"official": frame.to_dict(orient="records"),
                     "findings": report.findings,
                     "sibling": sibling}, indent=2),
         encoding="utf-8",
@@ -185,10 +214,9 @@ def main(argv: list[str] | None = None) -> int:
     p_solve = sub.add_parser("solve", parents=[common], help="run the dispatch")
     p_solve.add_argument("--import-basis", choices=["contracted", "capacity"],
                          default="contracted")
-    p_solve.add_argument("--omvs-settlement",
-                         choices=["at_the_plant", "and_again_on_the_link"],
-                         default="at_the_plant",
-                         help="where Mali's OMVS share is deducted; see the README")
+    p_solve.add_argument("--fuel-basis", choices=["available", "as_burnt"],
+                         default="available",
+                         help="let the engines run as needed, or only as long as in 2024")
     p_solve.add_argument("--scenario-assets", action="store_true",
                          help="include plant the catalogue marks out of service")
     p_solve.add_argument("--figures", action="store_true",
@@ -201,8 +229,13 @@ def main(argv: list[str] | None = None) -> int:
 
     p_validate = sub.add_parser(
         "validate", parents=[common],
-        help="compare the dispatched mix with figures the model did not use")
+        help="compare the dispatched mix with the utility's annual report")
     p_validate.set_defaults(func=_cmd_validate)
+
+    p_shortage = sub.add_parser(
+        "shortage", parents=[common],
+        help="what serving the whole of 2024 would have taken")
+    p_shortage.set_defaults(func=_cmd_shortage)
 
     p_cutout = sub.add_parser("cutout", help="prepare the ERA5 cutout (needs Copernicus)")
     p_cutout.add_argument("--year", type=int, default=2024)

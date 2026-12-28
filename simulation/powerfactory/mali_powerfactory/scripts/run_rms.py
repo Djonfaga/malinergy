@@ -1,9 +1,8 @@
-"""RMS dynamic simulation of a generation trip, run inside PowerFactory.
+"""RMS dynamic simulation of a sudden loss, run inside PowerFactory.
 
-The same event the Modelica branch simulates: the loss of the largest infeed at
-the dry-season peak. Comparing the frequency trace against the Modelica one is
-the most demanding check in the whole repository, because it exercises the
-machine models, the governors and the load model at once.
+The same event the Modelica model simulates: the line from Manantali to Kita is lost
+at the evening peak, and the stations behind it with it. MALI_PF_TRIP names another
+line, machine or link.
 """
 
 import os
@@ -19,12 +18,13 @@ def main():
     app = get_app()
     app.ClearOutputWindow()
     case_name = os.environ.get("MALI_PF_CASE", "dry_peak")
-    target_name = os.environ.get("MALI_PF_TRIP", "XC_CIV")
+    target_name = os.environ.get("MALI_PF_TRIP", "LN_MAN_KIT_225")
     activate_study_case(app, case_name)
 
     targets = [
         obj
-        for obj in app.GetCalcRelevantObjects("*.ElmXnet") + app.GetCalcRelevantObjects("*.ElmSym")
+        for kind in ("*.ElmLne", "*.ElmXnet", "*.ElmSym")
+        for obj in app.GetCalcRelevantObjects(kind)
         if obj.loc_name == target_name
     ]
     if not targets:
@@ -73,7 +73,7 @@ def main():
 
     app.PrintInfo(
         f"RMS run written to {export.f_name}. Compare the frequency trace with "
-        "the Modelica result in sim/openmodelica and with the SciPy reference."
+        "openmodelica/results/frequency_traces.csv."
     )
 
 

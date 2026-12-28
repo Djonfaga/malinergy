@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import replace
 from pathlib import Path
 
@@ -58,11 +59,13 @@ def step_response_study(exchange: dict | None = None) -> pd.DataFrame:
     for point in connection_points(exchange, load_short_circuit()):
         design = design_from_point(point)
         result = simulate_inverter(design, duration_s=1.0, p_step_pu=0.1, p_step_time_s=0.4)
-        rows.append({"bus": point.bus, "strength": point.strength, **result.metrics})
+        rows.append(
+            {**result.metrics, "bus": point.bus, "strength": point.strength, "scr": point.scr}
+        )
     frame = pd.DataFrame(rows)
     keep = [
-        "design", "bus", "scr", "strength", "pll_bandwidth_hz", "stable",
-        "settling_time_ms", "power_ripple_pu", "max_current_pu",
+        "design", "bus", "scr", "strength", "pll_bandwidth_hz", "stable", "final_p_pu",
+        "max_angle_error_deg", "max_current_pu", "settling_time_ms", "power_ripple_pu",
     ]
     return frame[[c for c in keep if c in frame.columns]]
 
@@ -156,37 +159,40 @@ def converter_limit_study(exchange: dict | None = None) -> pd.DataFrame:
 
 
 def strength_sweep(
-    *, voltage_kv: float = 33.0, rating_mva: float = 52.6,
+    *,
+    voltage_kv: float = 33.0,
+    rating_mva: float = 52.6,
     ratios: tuple[float, ...] = (8.0, 5.0, 3.0, 2.0, 1.5, 1.2, 1.0),
     bandwidth_hz: float = 20.0,
+    fast: tuple[float, float] | None = (1.5, 40.0),
 ) -> pd.DataFrame:
-    """Validation sweep: the same converter against a weakening network.
+    """The same inverter on weaker and weaker grids.
 
-    This is what establishes that the model reproduces the known behaviour
-    before any Malian conclusion is drawn from it.
+    It shows that the model reproduces the known limits before anything is said about
+    a plant in Mali. ``fast`` adds one ratio with a faster phase-locked loop: on a
+    weak grid that loses the hold a slow loop still has.
     """
-    import math
-
+    cases = [(scr, bandwidth_hz) for scr in ratios] + ([fast] if fast else [])
     rows = []
-    for scr in ratios:
+    for scr, bandwidth in cases:
         z = voltage_kv**2 / (scr * rating_mva)
         x_over_r = 6.0
         r = z / math.hypot(1.0, x_over_r)
-        inductance = (r * x_over_r) / (2 * math.pi * 50.0)
+        name = f"scr_{scr}" + ("" if bandwidth == bandwidth_hz else f"_{bandwidth:.0f}_hz")
         design = InverterDesign(
-            name=f"scr_{scr}", rating_mva=rating_mva, voltage_kv=voltage_kv,
-            grid_l_h=inductance, grid_r_ohm=r, pll_bandwidth_hz=bandwidth_hz,
+            name=name, rating_mva=rating_mva, voltage_kv=voltage_kv,
+            grid_l_h=(r * x_over_r) / (2 * math.pi * 50.0), grid_r_ohm=r,
+            pll_bandwidth_hz=bandwidth,
         )
         try:
             metrics = simulate_inverter(
                 design, duration_s=1.0, p_step_pu=0.1, p_step_time_s=0.4
             ).metrics
         except RuntimeError:
-            metrics = {"design": design.name, "scr": scr, "stable": False, "diverged": True}
-        metrics["target_scr"] = scr
-        rows.append(metrics)
+            metrics = {"design": name, "scr": scr, "stable": False, "diverged": True}
+        rows.append({**metrics, "pll_bandwidth_hz": bandwidth})
     frame = pd.DataFrame(rows)
-    keep = ["target_scr", "stable", "diverged", "final_p_pu",
+    keep = ["design", "scr", "pll_bandwidth_hz", "stable", "diverged", "final_p_pu",
             "max_angle_error_deg", "max_current_pu", "power_ripple_pu"]
     return frame[[c for c in keep if c in frame.columns]]
 
@@ -205,7 +211,7 @@ def voltage_dip_study(exchange: dict | None = None, *, dip_pu: float = -0.4) -> 
         # The current limit is what decides whether the plant rides through or
         # trips on over-current; a plant at 1.2 pu is on its limit.
         metrics["on_current_limit"] = metrics["max_current_pu"] >= 1.19
-        rows.append({"bus": point.bus, **metrics})
+        rows.append({**metrics, "bus": point.bus, "scr": point.scr})
     frame = pd.DataFrame(rows)
     keep = ["design", "bus", "scr", "dip_pu", "stable", "max_current_pu",
             "on_current_limit", "final_p_pu", "max_angle_error_deg"]

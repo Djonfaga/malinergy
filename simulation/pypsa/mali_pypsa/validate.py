@@ -1,28 +1,33 @@
-"""Validation of the dispatch against data the model did not use.
+"""The dispatch held against what the utility reported for the same year.
 
-A model calibrated on a statistic cannot be validated against it. The demand
-level here comes from the national electricity balance, so reproducing total
-demand proves nothing. What can be checked is the *composition* the optimiser
-chose, because nothing told it how much of the year should come from hydro,
-thermal or solar — that fell out of the merit order, the river and the sun.
+The annual report gives production by plant and month for 2024. Two kinds of
+row come out of that, and they must not be confused:
 
-So the comparison below is against the per-technology national figures, and it
-is reported as deviations with an explanation attached, not as a pass mark.
-Where the model disagrees with the statistic the disagreement is the output:
-either the model is wrong, or the statistic measures something else, and saying
-which is the work.
+* **A check.** The solar output is computed from the sun, the panels and the
+  inverters. Nothing in that chain has seen the meter readings of Kita, so
+  meeting them is evidence.
+* **An input.** Hydro and imports are limited to what was delivered in 2024.
+  The model reproduces them because it was told to, which is worth confirming
+  and proves nothing.
+
+Thermal output is neither. With fuel available the model runs the engines far
+longer than the utility did, and that difference is the result: it is the size
+of the shortage.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 
 import pandas as pd
 
-from mali_energy.config import StudyConfig
-from mali_energy.sources import owid
+from mali_energy.calibration import monthly_production_gwh
+from mali_energy.config import REFERENCE_YEAR
 
 from .dispatch import DispatchResult
+
+#: How far a modelled year may be from the measured one and still agree.
+TOLERANCE_PCT = 5.0
 
 
 @dataclass
@@ -31,7 +36,7 @@ class Comparison:
     model_gwh: float
     reference_gwh: float
     basis: str
-    verdict: str
+    verdict: str                # consistent | deviates | input | shortage | no reference
     explanation: str = ""
 
     @property
@@ -45,6 +50,7 @@ class Comparison:
 class ValidationReport:
     comparisons: list[Comparison] = field(default_factory=list)
     findings: list[str] = field(default_factory=list)
+    solar_by_month: pd.DataFrame = field(default_factory=pd.DataFrame)
 
     def frame(self) -> pd.DataFrame:
         return pd.DataFrame(
@@ -78,112 +84,86 @@ def _verdict(model_gwh: float, reference_gwh: float, tolerance_pct: float) -> st
     return "consistent" if deviation < tolerance_pct else "deviates"
 
 
-def against_national_statistics(
-    result: DispatchResult, config: StudyConfig | None = None
-) -> ValidationReport:
-    """Compare the dispatched mix with the national electricity balance."""
-    # The year the dispatch was actually solved for. Reading it from a fresh
-    # StudyConfig would compare a 2022 run against 2024 statistics and call
-    # the mismatch a deviation of the model.
-    config = config or StudyConfig()
-    year = result.summary.get("year") or config.year
-    if config.year != year:
-        config = replace(config, year=year)
-    balance = owid.balance(year)
+def against_official_figures(result: DispatchResult) -> ValidationReport:
+    """Compare the dispatched mix with the annual report of the utility."""
+    year = result.summary.get("year")
+    if year != REFERENCE_YEAR:
+        raise ValueError(
+            f"the monthly production is only published for {REFERENCE_YEAR}, not for {year}"
+        )
+    model = result.by_carrier_gwh
     report = ValidationReport()
 
-    share = config.utility_demand_share
-    by_carrier = result.by_carrier_gwh
+    def official(technology: str) -> float:
+        return float(monthly_production_gwh(technology).sum())
 
-    def national(key: str) -> float:
-        return float(balance.get(key) or 0.0) * 1000.0
-
-    # --- solar -----------------------------------------------------------
-    model_solar = float(by_carrier.get("solar", 0.0))
-    reference_solar = national("solar_electricity")
+    solar = float(model.get("solar", 0.0))
     report.comparisons.append(
         Comparison(
             quantity="solar",
-            model_gwh=model_solar,
-            reference_gwh=reference_solar,
-            basis="national total; essentially all Malian solar is utility scale "
-                  "and on the interconnected network, so no share is applied",
-            verdict=_verdict(model_solar, reference_solar, 15),
-            explanation="The resource, the plant list and the capacity factors are "
-                        "independent of this statistic, so agreement here is a real check.",
+            model_gwh=solar,
+            reference_gwh=official("solar"),
+            basis="metered output of the Kita plant, 2024",
+            verdict=_verdict(solar, official("solar"), TOLERANCE_PCT),
+            explanation="Computed from the sun and the plant's design. The resource "
+                        "describes a typical year, not the clouds of 2024.",
         )
     )
-
-    # --- hydro -----------------------------------------------------------
-    model_hydro = float(by_carrier.get("hydro", 0.0))
-    reference_hydro = national("hydro_electricity")
-    report.comparisons.append(
-        Comparison(
-            quantity="hydro",
-            model_gwh=model_hydro,
-            reference_gwh=reference_hydro,
-            basis="national total",
-            verdict=_verdict(model_hydro, reference_hydro, 15),
-            explanation="The model dispatches every megawatt hour the river and "
-                        "Mali's OMVS share allow, because hydro is the cheapest thing "
-                        "in the merit order. A model above the statistic means either "
-                        "the monthly availability table is too generous or the real "
-                        "plants are not run to their limit.",
+    for quantity in ("hydro", "import"):
+        report.comparisons.append(
+            Comparison(
+                quantity=quantity,
+                model_gwh=float(model.get(quantity, 0.0)),
+                reference_gwh=official(quantity),
+                basis="metered in 2024",
+                verdict="input",
+                explanation="The model is limited to what was delivered, so agreement "
+                            "confirms the bookkeeping and nothing else.",
+            )
         )
-    )
-
-    # --- thermal ---------------------------------------------------------
-    model_thermal = float(by_carrier.get("thermal", 0.0))
-    reference_thermal = national("fossil_electricity") * share
+    thermal = float(model.get("thermal", 0.0))
+    rationed = bool(result.build.thermal_budget)
     report.comparisons.append(
         Comparison(
             quantity="thermal",
-            model_gwh=model_thermal,
-            reference_gwh=reference_thermal,
-            basis=f"national fossil generation times the {share:.0%} utility share",
-            verdict=_verdict(model_thermal, reference_thermal, 30),
-            explanation="The national fossil figure includes the captive diesel plant "
-                        "of the gold mines, which is not on the interconnected network; "
-                        "the utility share is an assumption and this comparison inherits "
-                        "its uncertainty.",
-        )
-    )
-
-    # --- total -----------------------------------------------------------
-    model_total = float(by_carrier.drop(labels=["unserved"], errors="ignore").sum())
-    reference_total = national("electricity_generation") * share
-    report.comparisons.append(
-        Comparison(
-            quantity="total generation",
-            model_gwh=model_total,
-            reference_gwh=reference_total,
-            basis=f"national generation times the {share:.0%} utility share",
-            verdict=_verdict(model_total, reference_total, 25),
-            explanation="Imports are inside the model total and outside the national "
-                        "generation figure, so the model is expected to sit above it.",
+            model_gwh=thermal,
+            reference_gwh=official("thermal"),
+            basis="metered in 2024",
+            verdict="input" if rationed else "shortage",
+            explanation="Limited to what was produced."
+            if rationed
+            else "The model runs the engines as long as demand asks for them. The utility "
+                 "could not pay for the fuel, and the difference is what was missing.",
         )
     )
 
     for comparison in report.comparisons:
-        if comparison.verdict == "no reference":
-            report.findings.append(
-                f"{comparison.quantity}: the national balance for {year} carries no "
-                "figure to compare against, so the model is unchecked here"
-            )
         if comparison.verdict == "deviates":
             report.findings.append(
                 f"{comparison.quantity}: model {comparison.model_gwh:,.0f} GWh against "
                 f"{comparison.reference_gwh:,.0f} GWh ({comparison.deviation_pct:+.0f} %). "
                 f"{comparison.explanation}"
             )
+        if comparison.verdict == "shortage":
+            report.findings.append(
+                f"thermal: demand asked for {comparison.model_gwh:,.0f} GWh and "
+                f"{comparison.reference_gwh:,.0f} GWh were produced. {comparison.explanation}"
+            )
 
-    # The import variable is not comparable with the national net-import line.
-    report.findings.append(
-        "the national net-import statistic is not a reference for this model's import "
-        "variable: Manantali stands on Malian soil and the Senegalese and Mauritanian "
-        "shares of its output are counted as Malian exports, whereas the model simply "
-        "never gives Mali that energy"
+    n = result.n
+    weights = n.snapshot_weightings["objective"]
+    plants = n.generators.index[n.generators.carrier == "solar"]
+    modelled = (
+        n.generators_t.p[plants].sum(axis=1).mul(weights).groupby(n.snapshots.month).sum() / 1000.0
     )
+    measured = monthly_production_gwh("solar")
+    report.solar_by_month = pd.DataFrame(
+        {
+            "model_gwh": modelled.round(2),
+            "measured_gwh": measured.round(2),
+            "deviation_pct": (100.0 * (modelled - measured) / measured).round(1),
+        }
+    ).rename_axis("month")
     return report
 
 
@@ -235,8 +215,8 @@ def against_sibling_model(result: DispatchResult, *, step_hours: int = 6) -> dic
             "thermal_gwh": round(float(result.by_carrier_gwh.get("thermal", 0.0)), 1),
             "import_gwh": round(float(result.by_carrier_gwh.get("import", 0.0)), 1),
         },
-        "note": "the two models use different demand bases — the sibling works at "
+        "note": "the two models use different demand bases: the sibling works at "
                 "network entry and computes transmission losses, this one is a copper "
-                "plate and carries those losses inside demand — so totals differ by "
+                "plate and carries those losses inside demand. Totals differ by "
                 "construction and the mix is the comparable part",
     }

@@ -17,7 +17,7 @@ from .findings import table as findings_table
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="mali-benchmark",
-        description="Compare the five simulation environments on the Malian system",
+        description="Compare the simulation environments and collect their results",
     )
     parser.add_argument("--output", default="results")
     parser.add_argument(
@@ -27,17 +27,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--sections",
         default="capability,effort,findings,compare",
-        help="comma separated: capability, effort, findings, compare, figures, all",
+        help="comma separated: capability, effort, findings, compare, figures, results, all",
     )
     args = parser.parse_args(argv)
 
     requested = {s.strip() for s in args.sections.split(",")}
     if "all" in requested:
-        requested = {"capability", "effort", "findings", "compare", "figures"}
+        requested = {"capability", "effort", "findings", "compare", "figures", "results"}
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
 
-    lines = ["# Five tools, one system", ""]
+    lines = ["# Several tools, one system", ""]
 
     if "capability" in requested:
         print("Capability matrix")
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
         frame.to_csv(out / "findings.csv", index=False)
         print(frame[["area", "finding", "value"]].to_string(index=False))
         lines += ["## Findings", "",
-                  _table(frame[["area", "finding", "value", "branch", "confidence"]]), ""]
+                  _table(frame[["area", "finding", "value", "tool", "confidence"]]), ""]
         lines += ["### By confidence", "", _table(by_confidence()), ""]
         headline_frame = headline()
         headline_frame.to_csv(out / "headline_findings.csv", index=False)
@@ -105,6 +105,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {path}  (data beside it in {path.with_suffix('.csv').name})")
         lines += ["## Figures", ""]
         lines += [f"- `figures/{p.name}`" for p in paths] + [""]
+
+    if "results" in requested:
+        from .results import write_results
+
+        print("\nResults of all studies")
+        for path in write_results():
+            print(f"  {path}")
 
     report = out / "report.md"
     report.write_text("\n".join(lines), encoding="utf-8")

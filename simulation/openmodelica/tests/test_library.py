@@ -1,8 +1,6 @@
 """Structural checks on the Modelica library itself.
 
-These cannot replace compiling it, but they catch the errors that survive
-review: a model that is not in its package order, a component referenced from a
-system that does not exist, a missing 'within' clause.
+``test_modelica_runs.py`` compiles it. These need no compiler.
 """
 
 import re

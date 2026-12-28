@@ -21,6 +21,7 @@ BRANCHES = {
     "OpenModelica": ["openmodelica/mali_openmodelica", "openmodelica/modelica"],
     "Simscape Electrical": ["simscape/mali_simscape", "simscape/matlab"],
     "PowerFactory": ["powerfactory/mali_powerfactory"],
+    "PyPSA": ["pypsa/mali_pypsa"],
     "benchmark": ["benchmark/mali_benchmark"],
 }
 
@@ -31,6 +32,7 @@ TEST_DIRS = {
     "OpenModelica": "openmodelica/tests",
     "Simscape Electrical": "simscape/tests",
     "PowerFactory": "powerfactory/tests",
+    "PyPSA": "pypsa/tests",
     "benchmark": "benchmark/tests",
 }
 
@@ -121,6 +123,13 @@ def access_table() -> pd.DataFrame:
                 "tool": "pandapipes",
                 "licence": "BSD-3, free",
                 "installation": "pip install pandapipes",
+                "runs_in_ci": True,
+                "reproducible_by_a_reader": True,
+            },
+            {
+                "tool": "PyPSA",
+                "licence": "MIT, free",
+                "installation": "pip install pypsa",
                 "runs_in_ci": True,
                 "reproducible_by_a_reader": True,
             },

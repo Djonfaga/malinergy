@@ -1,4 +1,5 @@
-UnitTripDrySeason
-UnitTripHighSolar
-SolarFrequencyResponse
+EngineLostDrySeason
+WesternLineLostDrySeason
+WesternLineLostHighSolar
+WesternLineLostSolarReserve
 VillageDay

@@ -8,13 +8,14 @@ from pathlib import Path
 
 import pandas as pd
 
-from .driver import openmodelica_available, openmodelica_version
+from .driver import compiler
 from .generate import (
     frequency_case,
-    high_solar_case,
     load_default_exchange,
+    study_cases,
     village_profiles,
     write_modelica_parameters,
+    write_study_models,
     write_village_profile_table,
 )
 from .reference import simulate_frequency
@@ -41,10 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
 
-    version = openmodelica_version()
-    print(f"OpenModelica: {version or 'not installed on this machine'}")
-    if not openmodelica_available():
-        print("  the SciPy reference implementation of the same equations will be used")
+    print(f"Modelica compiler: {compiler() or 'none; only the Python version runs'}")
 
     exchange = load_default_exchange()
     lines = ["# OpenModelica — dynamics of the Malian power system", ""]
@@ -64,12 +62,8 @@ def main(argv: list[str] | None = None) -> int:
         lines += ["## Frequency response", "", _table(frame), ""]
 
         traces = {}
-        for name, case in (
-            ("dry_peak_unit_trip", frequency_case(exchange, "dry_peak", trip_mw=40.0)),
-            ("dry_peak_interconnection", frequency_case(exchange, "dry_peak")),
-            ("high_solar", high_solar_case(exchange, solar_mw=250.0)),
-            ("high_solar_ffr", high_solar_case(exchange, solar_mw=250.0, solar_response=True)),
-        ):
+        columns = ("dry_peak_one_engine", "dry_peak_western_line", "high_solar", "high_solar_ffr")
+        for name, (_, case) in zip(columns, study_cases(exchange).values(), strict=True):
             result = simulate_frequency(case)
             traces[name] = pd.Series(result.frequency_hz, index=result.time_s)
         pd.DataFrame(traces).to_csv(out / "frequency_traces.csv")
@@ -83,12 +77,16 @@ def main(argv: list[str] | None = None) -> int:
         lines += ["## Village mini-grid", "", _table(frame), ""]
 
     if "crosscheck" in requested:
-        print("\nCross-check between the two implementations")
+        print("\nModelica against the Python version")
         outcome = cross_check(exchange)
-        for key, value in outcome.items():
-            print(f"  {key}: {value}")
+        print(f"  {outcome['status']}, {outcome.get('compiler') or outcome.get('note')}")
+        for row in outcome.get("frequency", []):
+            print(f"  {row}")
+        if "village" in outcome:
+            print(f"  {outcome['village']}")
         (out / "cross_check.json").write_text(json.dumps(outcome, indent=2, ensure_ascii=False))
-        lines += ["## Cross-check", "", _table(pd.DataFrame([outcome])), ""]
+        lines += ["## Modelica against the Python version", "", str(outcome["status"]), ""]
+        lines += [_table(pd.DataFrame(outcome.get("frequency", []))), ""]
 
     if "generate" in requested:
         print("\nGenerating Modelica inputs")
@@ -96,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
         for name in exchange["cases"]:
             case = frequency_case(exchange, name)
             path = write_modelica_parameters(case, scripts / f"run_{name}.mos")
+            print(f"  {path}")
+        for path in write_study_models(exchange, scripts / "MaliEnergy" / "Studies"):
             print(f"  {path}")
         profiles = village_profiles(year=args.year)
         table = write_village_profile_table(profiles, scripts / "village_profiles.txt")

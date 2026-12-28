@@ -13,6 +13,7 @@ disagreement says where to look.
 
 The equations below are transcribed from the Modelica source, component by
 component, and the mapping is stated in each docstring.
+:func:`mali_openmodelica.studies.cross_check` compares the two.
 """
 
 from __future__ import annotations
@@ -224,7 +225,10 @@ def simulate_frequency(
     hydro = solution.y[2] * case.hydro_capacity_mw
     thermal = solution.y[4] * case.thermal_capacity_mw
     solar = solution.y[5] * case.solar_mw
-    running_min = np.minimum.accumulate(f)
+    # The lowest frequency the relays saw, from the state the integration carries.
+    # The sampled curve can miss it: a frequency that only touches a threshold
+    # between two samples still operates the relay.
+    running_min = np.minimum(solution.y[6], np.minimum.accumulate(f))
     shed = np.array(
         [_shed_fraction(fi, mi, case) for fi, mi in zip(f, running_min, strict=True)]
     )

@@ -211,6 +211,31 @@ def peak_to_average(year: int = LOAD_YEAR) -> float:
 
 
 # --------------------------------------------------------------------------
+# Price of fuel
+# --------------------------------------------------------------------------
+
+
+def fuel_prices_fcfa_per_litre() -> dict[str, float]:
+    """What the utility paid for diesel and for heavy fuel oil.
+
+    The accounts give one fuel bill per year, the technical report the litres
+    of each fuel. Two years give two equations, so the two prices follow if
+    they were the same in 2023 and 2024. That is an assumption, and the reason
+    why these figures are marked as derived.
+    """
+    diesel, heavy, bill = [], [], []
+    for year in (2023, 2024):
+        diesel.append(key_figure("diesel_grid", year) + key_figure("fuel_isolated", year))
+        heavy.append(key_figure("heavy_fuel_grid", year))
+        bill.append(key_figure("fuel_purchases", year) * 1000.0)
+    determinant = diesel[0] * heavy[1] - heavy[0] * diesel[1]
+    return {
+        "diesel": (bill[0] * heavy[1] - heavy[0] * bill[1]) / determinant,
+        "hfo": (diesel[0] * bill[1] - bill[0] * diesel[1]) / determinant,
+    }
+
+
+# --------------------------------------------------------------------------
 # Writing and checking the derived tables
 # --------------------------------------------------------------------------
 

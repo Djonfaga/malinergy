@@ -40,15 +40,24 @@ def test_angle_error_grows_as_the_grid_weakens():
 def test_synchronism_is_lost_below_a_short_circuit_ratio_of_about_one():
     """The model has to reproduce the known limit before any Malian conclusion
     is drawn from it."""
-    assert simulate_inverter(_design(1.5), duration_s=1.0).metrics["stable"]
-    assert simulate_inverter(_design(1.0), duration_s=1.0).metrics["diverged"]
+    slow = {"pll_bandwidth_hz": 20.0}
+    assert simulate_inverter(_design(1.5, **slow), duration_s=1.0).metrics["stable"]
+    assert simulate_inverter(_design(1.0, **slow), duration_s=1.0).metrics["diverged"]
+
+
+def test_a_fast_loop_loses_a_weak_grid_that_a_slow_one_holds():
+    assert simulate_inverter(_design(1.5, pll_bandwidth_hz=20.0)).metrics["stable"]
+    assert simulate_inverter(_design(1.5, pll_bandwidth_hz=40.0)).metrics["diverged"]
+    assert simulate_inverter(_design(8.0, pll_bandwidth_hz=40.0)).metrics["stable"]
 
 
 def test_power_transfer_limit_appears_on_a_very_weak_grid():
     """Below roughly a ratio of two the plant can no longer deliver its
     setpoint, whatever the controller does."""
-    result = simulate_inverter(_design(1.5), duration_s=1.0)
-    assert result.metrics["final_p_pu"] < 0.95 * result.design.p_setpoint_pu / 0.9
+    result = simulate_inverter(
+        _design(1.5, pll_bandwidth_hz=20.0), duration_s=1.0, p_step_pu=0.1, p_step_time_s=0.4
+    )
+    assert result.metrics["final_p_pu"] < 0.95
 
 
 def test_current_limit_holds_during_a_voltage_dip():

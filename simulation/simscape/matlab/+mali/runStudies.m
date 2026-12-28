@@ -1,69 +1,63 @@
-function results = runStudies(outputDir)
-%RUNSTUDIES Run the converter studies and write the same tables as the Python
-%reference implementation, so the two can be compared row for row.
+function runStudies(outputDir)
+%RUNSTUDIES Run the inverter studies in Simscape Electrical.
 %
-%   RESULTS = MALI.RUNSTUDIES() writes to results/ next to this package.
+%   Writes the same tables as the Python version, by default to data/matlab. They
+%   are committed, so the two can be compared on a machine without MATLAB:
+%   "mali-simscape --studies compare".
 
     if nargin < 1 || isempty(outputDir)
         here = fileparts(fileparts(mfilename('fullpath')));
-        outputDir = fullfile(here, '..', 'results', 'matlab');
+        outputDir = fullfile(here, '..', 'data', 'matlab');
     end
     if ~isfolder(outputDir)
         mkdir(outputDir);
     end
+    model = 'mali_solar_plant';
+    mali.buildSimscapeModel(model);
+    cleanup = onCleanup(@() close_system(model, 0));
 
-    data = mali.caseData();
-    points = mali.gridStrength(data);
-
-    fprintf('Connection points\n');
-    strength = table();
+    points = mali.gridStrength(mali.caseData());
+    plants = cell(1, numel(points));
     for k = 1:numel(points)
-        p = points(k);
-        fprintf('  %-16s %-16s SCR %5.2f  %s\n', p.plant, p.bus, p.scr, p.strength);
-        strength = [strength; struct2table(p, 'AsArray', true)]; %#ok<AGROW>
+        plants{k} = mali.inverterParameters(points(k));
     end
-    writetable(strength, fullfile(outputDir, 'grid_strength.csv'));
 
-    % Step response at each connection point, with the design that suits it.
-    rows = table();
-    for k = 1:numel(points)
-        p = mali.inverterParameters(points(k));
-        model = mali.buildSimscapeModel(p);
-        simOut = sim(model, 'StopTime', '1.0');
-        metrics = mali.extractMetrics(simOut, p);
-        rows = [rows; struct2table(metrics, 'AsArray', true)]; %#ok<AGROW>
-        close_system(model, 0);
-    end
-    writetable(rows, fullfile(outputDir, 'step_response.csv'));
+    step = struct('powerStep', 0.1, 'powerTime', 0.4, 'voltageStep', 0, 'voltageTime', 0.5);
+    dip = struct('powerStep', 0, 'powerTime', 0.4, 'voltageStep', -0.4, 'voltageTime', 0.5);
+    study(model, plants, step, 1.0, fullfile(outputDir, 'step_response.csv'));
+    study(model, plants, dip, 1.2, fullfile(outputDir, 'voltage_dip.csv'));
 
-    % Validation sweep: the same converter against a weakening network.
-    ratios = [8 5 3 2 1.5 1.2 1.0];
-    sweep = table();
-    template = points(1);
-    for scr = ratios
-        point = template;
-        point.sk_mva = scr * point.plant_mw;
-        z = point.vn_kv^2 / point.sk_mva;
-        point.grid_r_ohm = z / hypot(1, 6);
-        point.grid_l_h = (point.grid_r_ohm * 6) / (2 * pi * 50);
-        point.scr = scr;
-        p = mali.inverterParameters(point, 'PllBandwidthHz', 20);
-        model = mali.buildSimscapeModel(p, 'mali_sweep');
-        try
-            simOut = sim(model, 'StopTime', '1.0');
-            metrics = mali.extractMetrics(simOut, p);
-        catch err
-            metrics = struct('name', p.name, 'scr', scr, 'stable', false, ...
-                             'diverged', true, 'note', err.identifier);
+    % The same inverter on weaker and weaker grids, and once with a loop that is
+    % twice as fast.
+    ratios = [8 5 3 2 1.5 1.2 1.0 1.5];
+    bandwidths = [20 20 20 20 20 20 20 40];
+    plants = cell(1, numel(ratios));
+    for k = 1:numel(ratios)
+        name = sprintf('scr_%.1f', ratios(k));
+        if bandwidths(k) ~= 20
+            name = sprintf('%s_%d_hz', name, bandwidths(k));
         end
-        metrics.target_scr = scr;
-        sweep = [sweep; struct2table(metrics, 'AsArray', true)]; %#ok<AGROW>
-        close_system(model, 0);
+        point = struct('plant', name, 'vn_kv', 33, ...
+            'plant_mw', 52.6 * 0.95, 'scr', ratios(k), 'pll_bandwidth_hz', bandwidths(k));
+        z = point.vn_kv^2 / (ratios(k) * 52.6);
+        point.grid_r_ohm = z / hypot(1, 6);
+        point.grid_l_h = 6 * point.grid_r_ohm / (2 * pi * 50);
+        plants{k} = mali.inverterParameters(point);
     end
-    writetable(sweep, fullfile(outputDir, 'strength_sweep.csv'));
+    study(model, plants, step, 1.0, fullfile(outputDir, 'strength_sweep.csv'));
+end
 
-    results = struct('strength', strength, 'step', rows, 'sweep', sweep);
-    fprintf('\nTables written to %s\n', outputDir);
-    fprintf(['Compare them against the Python reference with\n' ...
-             '  mali-simscape --studies compare\n']);
+function study(model, plants, event, duration, file)
+    rows = struct([]);
+    for k = 1:numel(plants)
+        mali.setPlant(model, plants{k}, event);
+        out = sim(model, 'StopTime', num2str(duration));
+        metrics = mali.extractMetrics(out, plants{k});
+        fprintf('  %-20s stable %d  power %.4f  angle %6.2f deg  current %.3f\n', ...
+            metrics.design, metrics.stable, metrics.final_p_pu, ...
+            min(metrics.max_angle_error_deg, 999), metrics.max_current_pu);
+        if isempty(rows), rows = metrics; else, rows(end + 1) = metrics; end %#ok<AGROW>
+    end
+    writetable(struct2table(rows, 'AsArray', true), file);
+    fprintf('%s\n', file);
 end

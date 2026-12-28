@@ -1,9 +1,8 @@
 """Converter studies for the Malian photovoltaic fleet.
 
-The deliverable is the Simscape Electrical model in ``matlab/``. The Python
-code here is a second implementation of the same plant and control law, used to
-check it and to produce results where MATLAB is not installed. Every result
-says which implementation produced it.
+The plant exists twice: as a Simscape Electrical model in ``matlab/`` and in Python
+here. The tables come from the Python version, which needs no licence; the results of
+the Simscape model are kept in ``data/matlab`` and compared with them.
 """
 
 from .grid_strength import ConnectionPoint, connection_points, strength_table

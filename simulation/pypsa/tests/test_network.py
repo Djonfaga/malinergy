@@ -87,50 +87,30 @@ def test_a_broken_resource_stops_the_build(catalog, monkeypatch):
         build_network(catalog, step_hours=1, prefer_atlite=False)
 
 
-def test_the_omvs_share_is_not_deducted_twice(build, catalog):
-    """The defect this guards against doubled the published unserved energy.
+def test_the_omvs_share_is_deducted_once(build, catalog):
+    """Manantali, Gouina and Felou are capped at Mali's share at the plants.
 
-    Manantali, Gouina and Felou are already capped at Mali's 52 per cent, so
-    Mali never receives the foreign share. The catalogue describes the Senegal
-    link as the exchange *of that share*, so carrying it as a firm export on
-    top deducts the same entitlement a second time -- and prices it at zero
-    against Malian load valued at the cost of lost load.
+    The Senegal interconnection carries the other shares through the same
+    network. Charging it to Mali again would take the entitlement off twice.
     """
-    assert "EXPORT_XC_SEN" not in build.network.loads.index
     assert list(build.network.loads.index) == ["DEMAND"]
-    assert any("twice" in note for note in build.notes)
+    assert "XC_SEN" not in build.network.generators.index
+    assert any("once" in note for note in build.notes)
+    shares = {"GEN_MANANTALI": 0.52, "GEN_GOUINA": 0.34, "GEN_FELOU": 0.45}
+    for name, share in shares.items():
+        assert catalog.generators[name].mali_share == pytest.approx(share)
 
 
-def test_the_other_reading_is_available_and_says_what_it_assumes(catalog):
-    """The catalogue is ambiguous, so the alternative stays reachable."""
-    both = build_network(
-        catalog, step_hours=12, prefer_atlite=False,
-        omvs_settlement="and_again_on_the_link",
-    )
-    assert "EXPORT_XC_SEN" in both.network.loads.index
-    assert any("export obligation" in note for note in both.notes)
+def test_a_net_export_becomes_a_load(catalog, monkeypatch):
+    """No link exports today, but one that does must not vanish."""
+    from dataclasses import replace
 
-
-def test_the_two_settlements_differ_by_the_export_energy(catalog):
-    plant = build_network(catalog, step_hours=12, prefer_atlite=False)
     link = catalog.interconnections["XC_SEN"]
-    both = build_network(
-        catalog, step_hours=12, prefer_atlite=False,
-        omvs_settlement="and_again_on_the_link",
-    )
-    weights = both.network.snapshot_weightings["objective"]
-    added = float((both.network.loads_t.p_set["EXPORT_XC_SEN"] * weights).sum())
-    assert added == pytest.approx(abs(link.typical_import_mw) * 8784, rel=1e-6)
-    assert float((plant.network.loads_t.p_set.sum(axis=1) * weights).sum()) == pytest.approx(
-        float((both.network.loads_t.p_set.sum(axis=1) * weights).sum()) - added, rel=1e-6
-    )
-
-
-def test_an_unknown_settlement_is_refused(catalog):
-    with pytest.raises(ValueError, match="omvs_settlement"):
-        build_network(
-            catalog, step_hours=24, prefer_atlite=False, omvs_settlement="whichever"
-        )
+    monkeypatch.setitem(catalog.interconnections, "XC_SEN", replace(link, typical_import_mw=-20.0))
+    exporting = build_network(catalog, step_hours=12, prefer_atlite=False)
+    weights = exporting.network.snapshot_weightings["objective"]
+    added = float((exporting.network.loads_t.p_set["EXPORT_XC_SEN"] * weights).sum())
+    assert added == pytest.approx(20.0 * 8784, rel=1e-6)
 
 
 def test_imports_default_to_what_is_contracted_not_what_the_line_can_carry(catalog):

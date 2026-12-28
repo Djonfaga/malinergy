@@ -56,6 +56,29 @@ def test_the_interchange_table_is_held_to_the_same_rule(tmp_path):
         load_interchange_costs(tmp_path)
 
 
+def test_the_fuel_prices_follow_from_the_bills_of_the_utility():
+    """Two years of bills and litres give two prices."""
+    from mali_pypsa.costs import FCFA_PER_USD, KG_PER_LITRE
+
+    from mali_energy.calibration import fuel_prices_fcfa_per_litre
+
+    prices, costs = fuel_prices_fcfa_per_litre(), load_costs()
+    for fuel in ("diesel", "hfo"):
+        per_tonne = prices[fuel] / KG_PER_LITRE[fuel] * 1000.0 / FCFA_PER_USD
+        assert costs[f"thermal_{fuel}"].fuel_price_usd_per_t == pytest.approx(per_tonne, rel=0.002)
+
+
+def test_the_efficiencies_are_the_measured_fuel_use():
+    """207.4 and 198.0 grams per kilowatt hour on the grid in 2024."""
+    from mali_energy.calibration import key_figure
+
+    costs = load_costs()
+    for fuel, item in (("diesel", "specific_diesel_grid"), ("hfo", "specific_heavy_fuel_grid")):
+        cost = costs[f"thermal_{fuel}"]
+        grams = 1000.0 / (cost.fuel_lhv_mwh_per_t * cost.electrical_efficiency)
+        assert grams == pytest.approx(key_figure(item), rel=0.003)
+
+
 def test_marginal_cost_is_fuel_through_the_heat_rate_plus_upkeep():
     cost = load_costs()["thermal_hfo"]
     expected = (

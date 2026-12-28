@@ -23,8 +23,7 @@ def monthly():
             "thermal_gwh": [101, 122, 166, 172, 176, 152, 99, 46, 39, 54, 63, 84],
             "import_gwh": [67, 63, 67, 65, 67, 65, 67, 63, 51, 65, 64, 67],
             "solar_gwh": [12, 12, 13, 13, 13, 12, 12, 12, 12, 13, 12, 13],
-            "hours_shed": [0, 52, 107, 202, 199, 74, 0, 0, 0, 0, 0, 0],
-            "unserved_gwh": [0, 6, 21, 44, 40, 14, 0, 0, 0, 0, 0, 0],
+            "missing_gwh": [0, 6, 21, 44, 40, 14, 0, 0, 0, 0, 0, 0],
         }
     )
 
@@ -43,8 +42,8 @@ def test_frequency_traces_handles_converging_series(tmp_path):
     time = np.arange(0, 60, 0.05)
     traces = pd.DataFrame(
         {
-            "dry_peak_unit_trip": 50 - 1.2 * np.exp(-((time - 10) ** 2) / 30),
-            "dry_peak_interconnection": 50 - 2.0 * np.exp(-((time - 12) ** 2) / 60),
+            "dry_peak_one_engine": 50 - 1.2 * np.exp(-((time - 10) ** 2) / 30),
+            "dry_peak_western_line": 50 - 2.0 * np.exp(-((time - 12) ** 2) / 60),
         },
         index=time,
     )

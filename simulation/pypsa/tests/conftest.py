@@ -38,6 +38,16 @@ def result(build):
     return solve(build)
 
 
+@pytest.fixture(scope="session")
+def as_burnt(catalog):
+    """The same year with the thermal energy that was really produced."""
+    return solve(
+        build_network(
+            catalog, year=YEAR, step_hours=STEP_HOURS, prefer_atlite=False, fuel_basis="as_burnt"
+        )
+    )
+
+
 @pytest.fixture
 def fresh_build(catalog):
     """An unsolved build a test may break on purpose.

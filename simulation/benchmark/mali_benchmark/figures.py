@@ -110,12 +110,10 @@ def _finish(fig, axes, path: Path, data: pd.DataFrame | None) -> Path:
 
 
 def monthly_balance(monthly: pd.DataFrame, path: Path) -> Path:
-    """Where the year's energy comes from, and when the system fails.
+    """What the demand of the year takes, and what was missing.
 
-    Two panels on a shared month axis. Splitting the supply mix from the
-    shedding keeps each panel on one measure: a single chart carrying gigawatt
-    hours and hours-per-month would need two y-scales, and a chart with two
-    y-scales can be made to say anything.
+    Two panels on a shared month axis: the energy each source would have to
+    supply, and the part of it that was missing with the fuel really burnt.
     """
     _style()
     frame = monthly.copy()
@@ -139,33 +137,30 @@ def monthly_balance(monthly: pd.DataFrame, path: Path) -> Path:
             edgecolor=SURFACE, linewidth=1.4, width=0.74,
         )
         bottom += values
-    axes[0].set_ylabel("Energy supplied, GWh")
-    axes[0].set_title("Where the electricity comes from, month by month", pad=26)
+    axes[0].set_ylabel("Energy needed, GWh")
+    axes[0].set_title("What serving everyone in 2024 would have taken (simulated)", pad=26)
     axes[0].legend(ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.005))
     axes[0].set_ylim(0, float(bottom.max()) * 1.08)
 
-    hours = frame["hours_shed"].to_numpy(dtype=float)
-    axes[1].bar(months, hours, color=CRITICAL, width=0.74, edgecolor=SURFACE, linewidth=1.4)
-    axes[1].set_ylabel("Hours of load shedding")
-    axes[1].set_title("When the system cannot serve the load")
-    # The annotation goes above the bars rather than beside them: at the width
-    # this figure is printed, a label placed next to the tallest bar lands on
-    # top of its neighbour.
-    axes[1].set_ylim(0, float(hours.max()) * 1.34)
-    worst = int(np.argmax(hours))
+    missing = frame["missing_gwh"].to_numpy(dtype=float)
+    axes[1].bar(months, missing, color=CRITICAL, width=0.74, edgecolor=SURFACE, linewidth=1.4)
+    axes[1].set_ylabel("Missing, GWh")
+    axes[1].set_title("Missing with the fuel really burnt (simulated)")
+    axes[1].set_ylim(0, max(float(missing.max()), 1.0) * 1.34)
+    worst = int(np.argmax(missing))
     axes[1].annotate(
-        f"{hours[worst]:.0f} hours in {months[worst]}, none from July",
-        xy=(worst, hours[worst]), xytext=(0, 10), textcoords="offset points",
-        color=CRITICAL, fontsize=8, ha="left" if worst < 6 else "right",
+        f"{missing[worst]:.0f} GWh in {months[worst]}",
+        xy=(worst, missing[worst]), xytext=(0, 6), textcoords="offset points",
+        color=INK_SECONDARY, fontsize=8, ha="center",
     )
     axes[1].set_xlabel("2024")
 
-    table = frame.reset_index()[["timestamp", *order, "hours_shed", "unserved_gwh"]]
+    table = frame.reset_index()[["timestamp", *order, "missing_gwh"]]
     return _finish(fig, axes, path, table)
 
 
 def frequency_traces(traces: pd.DataFrame, path: Path) -> Path:
-    """What the frequency does after the largest infeed is lost.
+    """What the frequency does after an engine or the western line is lost.
 
     Four scenarios on one axis. The under-frequency shedding stages are drawn
     as recessive guides because the trace crossing them is the whole story:
@@ -176,10 +171,10 @@ def frequency_traces(traces: pd.DataFrame, path: Path) -> Path:
     fig, ax = plt.subplots(figsize=(7.4, 4.2))
 
     scenarios = {
-        "dry_peak_unit_trip": ("Largest unit, 40 MW", BLUE),
-        "dry_peak_interconnection": ("Interconnection lost, 120 MW", ORANGE),
-        "high_solar": ("...with 250 MW of solar", VIOLET),
-        "high_solar_ffr": ("...with solar holding 10 % headroom", GOOD),
+        "dry_peak_one_engine": ("One engine lost at the April peak", BLUE),
+        "dry_peak_western_line": ("Western line lost at the April peak", ORANGE),
+        "high_solar": ("Western line lost at midday, 250 MW of solar", VIOLET),
+        "high_solar_ffr": ("The same, solar holds 10 % in reserve", GOOD),
     }
 
     for stage in (49.0, 48.6, 48.2, 47.8):
@@ -199,9 +194,9 @@ def frequency_traces(traces: pd.DataFrame, path: Path) -> Path:
 
     ax.set_xlabel("Seconds")
     ax.set_ylabel("System frequency, Hz")
-    ax.set_title("Frequency after the loss of the largest infeed")
+    ax.set_title("Frequency after a sudden loss (simulated)")
     ax.set_xlim(0, float(traces.index.max()))
-    ax.set_ylim(47.6, float(traces.max().max()) + 0.25)
+    ax.set_ylim(min(47.6, float(traces.min().min()) - 0.1), float(traces.max().max()) + 0.25)
     ax.margins(x=0)
     ax.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5, -0.16))
 
@@ -255,10 +250,10 @@ def hosting_headroom(limits: pd.DataFrame, path: Path) -> Path:
 
     fig, ax = plt.subplots(figsize=(7.0, 3.2))
     connected = frame["connected_mw"].to_numpy(dtype=float)
-    headroom = frame["headroom_to_scr_3_mw"].to_numpy(dtype=float)
+    headroom = frame["headroom_to_scr_3_mw"].clip(lower=0).to_numpy(dtype=float)
 
     ax.barh(labels, connected, color=BLUE, height=0.6,
-            edgecolor=SURFACE, linewidth=1.4, label="Connected")
+            edgecolor=SURFACE, linewidth=1.4, label="Built or planned")
     ax.barh(labels, headroom, left=connected, color=AQUA, height=0.6,
             edgecolor=SURFACE, linewidth=1.4, label="Headroom to a short-circuit ratio of 3")
 
@@ -394,17 +389,26 @@ def build_all(output_dir: Path, *, step_hours: int = 3, year: int = 2024) -> lis
     year_result = run_year(
         exchange, load_catalog(), config=StudyConfig(year=year), step_hours=step_hours
     )
-    written.append(
-        monthly_balance(year_result.monthly().reset_index(), output_dir / "fig1_monthly_balance.png")
-    )
+    monthly = year_result.monthly().reset_index()
+    from .findings import Results
+    from .results import AS_BURNT
 
-    from mali_openmodelica.generate import frequency_case, high_solar_case
+    try:
+        monthly["missing_gwh"] = Results().table(AS_BURNT)["unserved"].to_numpy()
+        written.append(monthly_balance(monthly, output_dir / "fig1_monthly_balance.png"))
+    except FileNotFoundError:
+        print("  no figure of the year: run 'mali-pypsa shortage' first")
+
+    from mali_openmodelica.generate import frequency_case, high_solar_case, largest_unit
     from mali_openmodelica.reference import simulate_frequency
 
     traces = {}
     for name, case in (
-        ("dry_peak_unit_trip", frequency_case(exchange, "dry_peak", trip_mw=40.0)),
-        ("dry_peak_interconnection", frequency_case(exchange, "dry_peak")),
+        (
+            "dry_peak_one_engine",
+            frequency_case(exchange, "dry_peak", trip_mw=largest_unit(exchange, "dry_peak")[0]),
+        ),
+        ("dry_peak_western_line", frequency_case(exchange, "dry_peak")),
         ("high_solar", high_solar_case(exchange, solar_mw=250.0)),
         ("high_solar_ffr", high_solar_case(exchange, solar_mw=250.0, solar_response=True)),
     ):

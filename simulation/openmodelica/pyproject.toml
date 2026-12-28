@@ -13,7 +13,8 @@ dependencies = ["mali-energy-core", "numpy>=1.26", "pandas>=2.1", "scipy>=1.11"]
 
 [project.optional-dependencies]
 openmodelica = ["OMPython>=3.5"]
-dev = ["pytest>=8.0"]
+check = ["rumoca>=0.11"]
+dev = ["pytest>=8.0", "rumoca>=0.11"]
 
 [project.scripts]
 mali-openmodelica = "mali_openmodelica.cli:main"

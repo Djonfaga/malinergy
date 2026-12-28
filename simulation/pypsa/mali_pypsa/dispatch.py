@@ -70,11 +70,37 @@ def reservoir_constraints(
                     coords={"snapshot": chosen},
                     dims="snapshot",
                 )
-                produced = (power.loc[chosen, name] * hours).sum()
+                produced = (power.sel(snapshot=chosen, name=name) * hours).sum()
                 n.model.add_constraints(
                     produced <= float(energy_mwh),
                     name=f"reservoir-energy-{name}-{month:02d}",
                 )
+
+    return add
+
+
+def thermal_constraints(
+    budget: dict[int, float], weights: pd.Series
+) -> Callable[[pypsa.Network, pd.Index], None]:
+    """Cap what all thermal plants together produce in each month."""
+
+    def add(n: pypsa.Network, snapshots: pd.Index) -> None:
+        if not budget:
+            return
+        engines = list(n.generators.index[n.generators.carrier == "thermal"])
+        power = n.model["Generator-p"]
+        month_of = pd.DatetimeIndex(snapshots).month
+        for month, energy_mwh in sorted(budget.items()):
+            chosen = snapshots[month_of == month]
+            if not len(chosen):
+                continue
+            hours = xr.DataArray(
+                weights.loc[chosen].to_numpy(), coords={"snapshot": chosen}, dims="snapshot"
+            )
+            produced = (power.sel(snapshot=chosen, name=engines) * hours).sum()
+            n.model.add_constraints(
+                produced <= float(energy_mwh), name=f"thermal-energy-{month:02d}"
+            )
 
     return add
 
@@ -87,12 +113,20 @@ def solve(
 ) -> DispatchResult:
     """Solve the dispatch and reduce it to the quantities a report needs."""
     n = build.network
+    weights = n.snapshot_weightings["objective"]
+    limits = (
+        reservoir_constraints(build.reservoir_budgets, weights),
+        thermal_constraints(build.thermal_budget, weights),
+    )
+
+    def add_limits(network: pypsa.Network, snapshots: pd.Index) -> None:
+        for limit in limits:
+            limit(network, snapshots)
+
     status, condition = n.optimize(
         solver_name=solver_name,
         log_to_console=log_to_console,
-        extra_functionality=reservoir_constraints(
-            build.reservoir_budgets, n.snapshot_weightings["objective"]
-        ),
+        extra_functionality=add_limits,
     )
 
     result = DispatchResult(build=build, status=str(status), condition=str(condition))
@@ -103,7 +137,6 @@ def solve(
         )
         return result
 
-    weights = n.snapshot_weightings["objective"]
     dispatch_mw = n.generators_t.p
     energy_mwh = dispatch_mw.mul(weights, axis=0)
 
@@ -191,9 +224,8 @@ def solve(
     if unserved_mwh > 0:
         result.notes.append(
             f"{unserved_mwh / 1000.0:.0f} GWh unserved over {unserved_hours} hours. "
-            "That hour count is the hours the shedding snapshots stand for, and it "
-            "grows as the sampling coarsens because a short deep shortfall averages "
-            "into a long shallow one; the energy is the quantity to quote."
+            "Quote the energy, not the hours: the hour count depends on the sampling "
+            "interval and on how the optimiser bundles the missing energy."
         )
         result.notes.append(
             f"unserved energy is {result.summary['unserved_share_of_cost_pct']:.0f} % "
@@ -298,6 +330,17 @@ def check_results(result: DispatchResult) -> list[str]:
                     f"{allowed / 1000:,.1f} GWh budget"
                 )
 
+    if result.build.thermal_budget:
+        engines = n.generators.index[n.generators.carrier == "thermal"]
+        produced = energy_by_snapshot[engines].sum(axis=1).groupby(n.snapshots.month).sum()
+        for month, allowed in result.build.thermal_budget.items():
+            got = float(produced.get(month, 0.0))
+            if got > allowed + max(1e-3, 1e-6 * allowed):
+                problems.append(
+                    f"thermal plants produced {got / 1000:,.1f} GWh in month {month}, above "
+                    f"the {allowed / 1000:,.1f} GWh of fuel"
+                )
+
     # The objective must equal the cost of what was dispatched.
     recomputed = float(
         energy_by_snapshot.mul(n.generators.marginal_cost, axis=1).sum().sum()
@@ -320,7 +363,8 @@ def check_results(result: DispatchResult) -> list[str]:
             problems.append("a solar plant generates at night")
 
     # Unserved energy is priced above everything, so it must be the last resort.
-    if UNSERVED in n.generators_t.p:
+    # With the fuel rationed, engines stand still beside it by design.
+    if UNSERVED in n.generators_t.p and not result.build.thermal_budget:
         shedding = n.generators_t.p[UNSERVED] > 0.1
         if shedding.any():
             others = [c for c in n.generators_t.p.columns if c != UNSERVED]

@@ -38,10 +38,11 @@ def test_short_circuit_ratios_are_in_a_credible_range(exchange):
     assert frame["scr"].between(1.0, 40.0).all()
 
 
-def test_the_weakest_point_is_kita(exchange):
-    """50 MW behind the weakest 33 kV busbar in the catalogue."""
-    frame = grid_strength_study(exchange).sort_values("scr")
-    assert frame.iloc[0]["bus"] == "BUS_KITA_33"
+def test_the_planned_plants_in_the_south_meet_a_weaker_grid_than_kita(exchange):
+    """Kita has been running since 2020, so it is the plant to compare with."""
+    ratio = grid_strength_study(exchange).set_index("plant")["scr"]
+    assert ratio["GEN_PV_SIKASSO"] < ratio["GEN_PV_KITA"]
+    assert ratio["GEN_PV_SEGOU"] < ratio["GEN_PV_KITA"]
 
 
 def test_todays_plants_are_stable_as_designed(exchange):

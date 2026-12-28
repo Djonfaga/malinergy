@@ -15,9 +15,10 @@ The Malian specifics worth naming:
 
 * **The landlocked premium.** Mali has no coast. Heavy fuel oil and distillate
   arrive through the Dakar and Abidjan corridors and are then trucked up to
-  1200 km. Distillate at $1000/t is not a world price; it is a world price plus
-  that journey, and it is why the merit order puts the Bamako distillate sets
-  last.
+  1200 km. What the utility paid follows from its fuel bills of 2023 and 2024
+  and the litres it burnt, see ``calibration.fuel_prices_fcfa_per_litre``.
+* **Measured engines.** The efficiencies are the grams of fuel per kilowatt
+  hour the utility reports for 2024, not catalogue values.
 * **Hydro has no fuel cost but is not free.** It is limited by the river and,
   on the OMVS plants, by Mali's share of the output. Those limits live in the
   catalogue, not in this table.
@@ -31,6 +32,11 @@ from pathlib import Path
 import pandas as pd
 
 REFERENCE_DIR = Path(__file__).resolve().parent.parent / "data" / "reference"
+
+#: Average exchange rate of 2024. The CFA franc is fixed at 655.957 to the euro.
+FCFA_PER_USD = 606.0
+#: Density used to turn litres into tonnes.
+KG_PER_LITRE = {"diesel": 0.845, "hfo": 0.96}
 
 #: Value of lost load. The optimiser needs a price for unserved energy that is
 #: above every generator's marginal cost, otherwise it sheds load whenever

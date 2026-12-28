@@ -1,25 +1,18 @@
-"""Average-value EMT reference model of a grid-following photovoltaic inverter.
+"""The solar inverter and its grid, written in Python.
 
-The deliverable of this branch is the Simulink and Simscape Electrical model in
-``matlab/``. This module is the same plant and the same control law written
-again in Python, for the same reason as in the Modelica branch: a control
-design that has only been run in one tool has not been checked, and an unstable
-loop can look perfectly damped if the plant is wrong in a compensating way.
+The same plant exists as a Simscape Electrical model in ``matlab/``. Two versions
+that were written separately and agree are worth more than one: an unstable control
+loop can look perfectly damped if the plant around it is wrong in the right way.
 
-The model is the standard synchronous-reference-frame design used by every
-utility photovoltaic inverter in service:
+The inverter follows the grid, as those of all large solar plants do:
 
-* an averaged converter, so switching is not represented and the step size is
-  set by the control bandwidth rather than the carrier;
-* an L filter in series with the Thevenin impedance of the network, whose value
-  comes from the IEC 60909 fault level at the real connection point;
-* a phase-locked loop on the point of common coupling;
-* proportional-integral current control in the dq frame with decoupling and
-  voltage feed-forward.
+* its switching is averaged, so the control decides the speed of events;
+* a filter and the impedance of the grid lie between it and a fixed voltage; that
+  impedance comes from the fault level at the real connection point;
+* a phase-locked loop finds the angle of the voltage at the connection point;
+* two controllers hold the current in the rotating frame of that loop.
 
-What it is for: showing where the phase-locked loop and the network impedance
-begin to interact. That is a Malian question, not a generic one — Kita sits at
-a short-circuit ratio near 5.
+The question: from what point on does a weak grid upset the loop?
 """
 
 from __future__ import annotations
@@ -31,6 +24,8 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 OMEGA_NOM = 2 * math.pi * 50.0
+#: Time the plant gets to start up before its largest values are recorded.
+SETTLING_TIME_S = 0.3
 
 
 @dataclass
@@ -152,8 +147,6 @@ def simulate_inverter(
     # exactly and makes every connection look strong: the weak-grid problem
     # disappears from the model rather than from the plant.
     l_filter_pu = design.filter_l_h * OMEGA_NOM / base_z
-    lg_pu = design.grid_l_h * OMEGA_NOM / base_z
-    rg_pu = design.grid_r_ohm / base_z
     kp_i = design.current_kp / base_z
     ki_i = design.current_ki / base_z
 
@@ -164,24 +157,34 @@ def simulate_inverter(
         p = design.p_setpoint_pu + (p_step_pu if t >= p_step_time_s else 0.0)
         return p, design.q_setpoint_pu
 
-    def rhs(t, y):
+    def connection_voltage(v_cd, v_cq, i_d, i_q, d_id, d_iq, speed):
+        r = design.filter_r_ohm / base_z
+        w = OMEGA_NOM
+        return (
+            v_cd - r * i_d - l_filter_pu * (d_id - speed * i_q) / w,
+            v_cq - r * i_q - l_filter_pu * (d_iq + speed * i_d) / w,
+        )
+
+    def rhs(t, y, *, voltage: bool = False):
         i_d, i_q, gamma_d, gamma_q, delta, x_pll, vm_d, vm_q = y
         vg = grid_voltage(t)
 
-        # Network voltage seen in the loop's own frame.
+        # Phase-locked loop: turn until the measured voltage has no q part.
+        vm = max(math.hypot(vm_d, vm_q), 0.2)
+        error = vm_q / vm
+        d_x = design.pll_ki * error
+        d_delta = design.pll_kp * error + x_pll
+        speed = OMEGA_NOM + d_delta
+
+        # The grid voltage seen from the frame of the loop.
         vg_d = vg * math.cos(delta)
         vg_q = -vg * math.sin(delta)
 
+        # Current references. The controller knows the delayed voltage only.
         p_ref, q_ref = setpoints(t)
-        # With the loop aligned to the point of common coupling, d carries
-        # active and q reactive power.
-        v_pcc_d = vg_d + rg_pu * i_d - lg_pu * i_q
-        v_pcc_q = vg_q + rg_pu * i_q + lg_pu * i_d
-        v_pcc = math.hypot(v_pcc_d, v_pcc_q)
-
-        id_ref = p_ref / max(v_pcc, 0.2)
-        iq_ref = -q_ref / max(v_pcc, 0.2)
-        # Converter current limit: real plant rides through, it does not trip.
+        id_ref = p_ref / vm
+        iq_ref = -q_ref / vm
+        # A real inverter rides through a dip at its current limit.
         magnitude = math.hypot(id_ref, iq_ref)
         if magnitude > 1.2:
             id_ref *= 1.2 / magnitude
@@ -189,29 +192,25 @@ def simulate_inverter(
 
         err_d = id_ref - i_d
         err_q = iq_ref - i_q
-        # Feed-forward and decoupling use the delayed measurement and the
-        # filter inductance, which is all a real controller has.
         v_cd = kp_i * err_d + gamma_d + vm_d - l_filter_pu * i_q
         v_cq = kp_i * err_q + gamma_q + vm_q + l_filter_pu * i_d
 
-        d_id = (v_cd - vg_d - r_total_pu * i_d + l_total_pu * i_q) * OMEGA_NOM / l_total_pu
-        d_iq = (v_cq - vg_q - r_total_pu * i_q - l_total_pu * i_d) * OMEGA_NOM / l_total_pu
+        d_id = (v_cd - vg_d - r_total_pu * i_d) * OMEGA_NOM / l_total_pu + speed * i_q
+        d_iq = (v_cq - vg_q - r_total_pu * i_q) * OMEGA_NOM / l_total_pu - speed * i_d
 
-        # Phase-locked loop: drive the q axis of the measured voltage to zero.
-        # It sees the delayed measurement, not the instantaneous voltage.
-        vm = math.hypot(vm_d, vm_q)
-        error = vm_q / max(vm, 0.2)
-        d_x = design.pll_ki * error
-        omega_pll = OMEGA_NOM + design.pll_kp * error + x_pll
-        d_delta = omega_pll - OMEGA_NOM
+        # Voltage at the connection point: what is left behind the filter.
+        v_pcc_d, v_pcc_q = connection_voltage(v_cd, v_cq, i_d, i_q, d_id, d_iq, speed)
 
         tau = max(design.control_delay_s, 1e-6)
+        if voltage:
+            return v_pcc_d, v_pcc_q
         d_vm_d = (v_pcc_d - vm_d) / tau
         d_vm_q = (v_pcc_q - vm_q) / tau
 
         return [d_id, d_iq, ki_i * err_d, ki_i * err_q, d_delta, d_x, d_vm_d, d_vm_q]
 
-    y0 = [design.p_setpoint_pu, -design.q_setpoint_pu, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+    # The plant starts without current and settles before anything happens.
+    y0 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
     times = np.arange(0.0, duration_s + step_s, step_s)
     times = times[times <= duration_s]
     solution = solve_ivp(
@@ -222,15 +221,17 @@ def simulate_inverter(
         raise RuntimeError(f"integration failed: {solution.message}")
 
     i_d, i_q, _, _, delta, x_pll, _, _ = solution.y
-    vg = np.array([grid_voltage(t) for t in solution.t])
-    v_pcc_d = vg * np.cos(delta) + rg_pu * i_d - lg_pu * i_q
-    v_pcc_q = -vg * np.sin(delta) + rg_pu * i_q + lg_pu * i_d
+    v_pcc_d, v_pcc_q = np.array(
+        [rhs(t, y, voltage=True) for t, y in zip(solution.t, solution.y.T, strict=True)]
+    ).T
     p = v_pcc_d * i_d + v_pcc_q * i_q
     q = v_pcc_q * i_d - v_pcc_d * i_q
     frequency = (OMEGA_NOM + x_pll) / (2 * math.pi)
 
-    # Stability is judged on the last quarter of the run, after transients.
+    # Stability is judged on the last quarter of the run, the largest values after
+    # the plant has settled.
     tail = solution.t >= solution.t[-1] * 0.75
+    settled = solution.t >= SETTLING_TIME_S
     ripple = float(np.ptp(p[tail]))
     diverged = bool(
         not np.all(np.isfinite(p))
@@ -258,9 +259,9 @@ def simulate_inverter(
         "diverged": diverged,
         "power_ripple_pu": round(ripple, 5) if np.isfinite(ripple) else None,
         "settling_time_ms": round(settling * 1000.0, 1) if np.isfinite(settling) else None,
-        "final_p_pu": round(float(p[-1]), 4) if np.isfinite(p[-1]) else None,
-        "max_angle_error_deg": round(float(np.max(np.abs(delta))) * 180.0 / math.pi, 2),
-        "max_current_pu": round(float(np.max(np.hypot(i_d, i_q))), 3),
+        "final_p_pu": None if diverged else round(float(p[-1]), 4),
+        "max_angle_error_deg": round(float(np.max(np.abs(delta[settled]))) * 180.0 / math.pi, 2),
+        "max_current_pu": round(float(np.max(np.hypot(i_d, i_q)[settled])), 3),
     }
     return EmtResult(
         design=design,

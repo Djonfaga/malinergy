@@ -7,7 +7,7 @@ run and compared; where it is not, the reference is used and every result says
 which tool produced it.
 """
 
-from .driver import openmodelica_available, simulate
+from .driver import compiler, openmodelica_available, simulate
 from .reference import (
     FrequencyCase,
     MinigridDesign,
@@ -20,6 +20,7 @@ __version__ = "1.0.0"
 __all__ = [
     "FrequencyCase",
     "MinigridDesign",
+    "compiler",
     "cross_check",
     "frequency_scenarios",
     "inertia_report",

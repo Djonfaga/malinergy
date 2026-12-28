@@ -84,3 +84,16 @@ def test_solar_model_meets_the_measured_output_of_kita(catalog):
     measured = calibration.monthly_production_gwh("solar")
     assert monthly.sum() == pytest.approx(measured.sum(), rel=0.05)
     assert ((monthly - measured) / measured).abs().max() < 0.30
+
+
+def test_the_two_fuel_prices_reproduce_both_bills():
+    """246.9 billion FCFA in 2023 and 110.2 billion in 2024."""
+    prices = calibration.fuel_prices_fcfa_per_litre()
+    for year in (2023, 2024):
+        diesel = calibration.key_figure("diesel_grid", year) + calibration.key_figure(
+            "fuel_isolated", year
+        )
+        heavy = calibration.key_figure("heavy_fuel_grid", year)
+        bill = diesel * prices["diesel"] + heavy * prices["hfo"]
+        assert bill == pytest.approx(1000.0 * calibration.key_figure("fuel_purchases", year))
+    assert prices["hfo"] < prices["diesel"]

@@ -2,9 +2,8 @@
 
 ## Why a shared dataset
 
-The question this repository exists to answer is what five simulation
-environments do with the same power system. That only works if they receive
-the same system. The exchange file `build/mali_case.json` is therefore the
+Several simulation tools study the same power system. A comparison only works if they
+receive the same system. The exchange file `build/mali_case.json` is therefore the
 contract: it contains the network, the demand at every bus, the dispatch of
 every unit and the interchange with the neighbours, already resolved. A tool
 adapter translates it; it does not decide anything.
@@ -13,29 +12,24 @@ Anything a tool adds beyond that — a solver setting, a dynamic model, a
 protection function — is the tool's own contribution and is exactly what the
 comparison is about.
 
-## The calibration chain
+## From the annual report to the demand of a busbar
 
 ```
-national electricity demand         measured (OWID / Ember / Energy Institute)
-  x utility share                   assumption, documented, validated
-  / (1 - distribution losses)       the share lost below the modelled network
-  x bus weight                      assumption, documented
-  x hourly shape                    modelled from class, calendar, temperature
-  = hourly demand per bus
-  / (1 - transmission losses)       covered by the dispatch, recomputed by the load flow
+delivered + undelivered energy of 2024     official
+  x share of the town in the sales         official, inside Bamako by agency
+  x shape of the hour                      modelled from customers, calendar and heat
+  / (1 - losses down to 15 kV)             official
+  = hourly demand per busbar
+  / (1 - losses of the modelled network)   first guess, then taken from the load flow
   = generation to schedule
 ```
 
-The loss fraction is split rather than applied whole. The catalogue represents
-the network down to 33 kV, so only about four points of the eighteen and a half
-per cent of total losses occur inside it. Grossing the bus demands up by the
-distribution share and letting the dispatch cover only the transmission share
-keeps the load flow self-consistent: the losses it computes are the losses the
-dispatch scheduled.
+The losses are split because the network is modelled down to 30 kV. What is lost below
+that is part of the demand of a busbar; what is lost above it is calculated.
 
-The level comes from measurement and the shape from a model. Inverting that —
-taking a peak figure from a report and inventing an annual energy — hides the
-assumptions inside one number and cannot be audited.
+The energy comes from the meters and the shape from a model. Doing it the other way
+round, a peak from a report and an invented energy, hides the assumptions in one
+number.
 
 ## Line parameters
 
@@ -65,11 +59,9 @@ Preference order, recorded in every result:
 2. NASA POWER hourly series, if cached;
 3. a physical clear-sky model.
 
-The fallback is not a guess about irradiance. Solar geometry is exact and
-aerosol attenuation comes from the SoDa Linke turbidity climatology shipped
-with pvlib, which over Bamako returns 4.9 in December rising to 6.6 in July —
-the harmattan signal. Only cloud attenuation is supplied by a monthly table.
-Results built on the fallback carry a warning and the provider name.
+The third one is what the committed results use. The position of the sun is exact and
+the dust comes from measured turbidity; only the clouds are a monthly table. Every
+result names the source of its sun.
 
 ## Dispatch
 
@@ -98,13 +90,10 @@ functions of the reference tables and the `StudyConfig`.
 
 ## Known limitations
 
-- Distribution below 33 kV is not modelled. Losses at that level are carried
-  by the aggregate loss fraction.
-- Isolated centres outside the interconnected network are represented only
-  through the utility share; Mopti is in the catalogue but out of service.
-- The dispatch is a merit order, not a unit-commitment optimisation: start-up
-  costs, minimum up and down times, and reserve constraints are absent.
-- Reactive dispatch is not optimised. Generators hold a voltage target and the
-  load flow settles reactive flows.
-- The demand model has no price or income elasticity, so multi-year scenarios
-  need a separate growth assumption.
+- The network below 30 kV is not modelled.
+- The isolated centres, such as Mopti, Gao and Tombouctou, are not part of the grid
+  and not simulated.
+- The plants are scheduled by cost alone: no start-up costs, no minimum running times,
+  no reserve.
+- Reactive power is regulated, not optimised.
+- The demand does not react to prices.

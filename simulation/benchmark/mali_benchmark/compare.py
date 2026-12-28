@@ -1,11 +1,8 @@
 """Numerical comparison of the tools on the same operating point.
 
 The comparison is only meaningful because every tool is given the same file.
-What it can report depends on what is installed: pandapower and pandapipes run
-anywhere, and the results below were produced by running them. PowerFactory,
-MATLAB and OpenModelica need licences or installations that this repository's
-checks do not have, so their columns are filled from result files if those
-exist and are reported as absent if they do not.
+pandapower runs here. The others are read from the result files they left, and a tool
+without one is reported as absent.
 
 Nothing here fills a gap with an estimate. A tool that was not run is shown as
 not run.
@@ -24,7 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RESULT_PATHS = {
     "pandapower": Path("pandapower/results/loadflow_summary.csv"),
     "PowerFactory": Path("powerfactory/results/pf_loadflow_summary.csv"),
-    "Simscape Electrical": Path("simscape/results/matlab/step_response.csv"),
+    "Simscape Electrical": Path("simscape/data/matlab/step_response.csv"),
     "OpenModelica": Path("openmodelica/results/frequency_scenarios.csv"),
 }
 
@@ -174,13 +171,13 @@ def provenance() -> pd.DataFrame:
                 "result_file": str(path),
                 "present": full.exists(),
                 "how_verified": {
-                    "pandapower": "executed, 20 automated checks",
+                    "pandapower": "executed by the automated checks",
                     "PowerFactory": "export verified against source; studies run "
                                     "inside a licensed installation",
-                    "Simscape Electrical": "second implementation in Python, "
-                                           "executed and tested",
-                    "OpenModelica": "second implementation in Python, executed "
-                                    "and tested; library checked structurally",
+                    "Simscape Electrical": "run in MATLAB R2026a; a second version in "
+                                           "Python agrees and is tested",
+                    "OpenModelica": "compiled and run with rumoca; a second version "
+                                    "in Python agrees and produced this file",
                 }[tool],
             }
         )
@@ -189,7 +186,7 @@ def provenance() -> pd.DataFrame:
             "tool": "pandapipes",
             "result_file": "pandapipes/results/water_cases.csv",
             "present": (REPO_ROOT / "pandapipes" / "results" / "water_cases.csv").exists(),
-            "how_verified": "executed, 18 automated checks",
+            "how_verified": "executed by the automated checks",
         }
     )
     return pd.DataFrame(rows)

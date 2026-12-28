@@ -39,9 +39,17 @@ def test_validate_writes_the_comparison_and_the_findings(tmp_path):
     )
     assert code == 0
     payload = json.loads((tmp_path / "validation.json").read_text(encoding="utf-8"))
-    assert payload["national"]
+    assert payload["official"]
     assert payload["findings"]
     assert payload["sibling"]["status"] in {"compared", "not run"}
+
+
+def test_shortage_writes_what_the_year_would_have_taken(tmp_path):
+    code = main(
+        ["shortage", "--step-hours", "12", "--no-atlite", "--output", str(tmp_path)]
+    )
+    assert code == 0
+    assert "running_cost" in (tmp_path / "fuel_shortage.csv").read_text(encoding="utf-8")
 
 
 def test_the_cutout_command_reports_a_missing_copernicus_account(capsys):

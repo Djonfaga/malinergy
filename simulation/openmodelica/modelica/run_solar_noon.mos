@@ -3,6 +3,6 @@ loadModel(Modelica); getErrorString();
 loadFile("MaliEnergy/package.mo"); getErrorString();
 simulate(MaliEnergy.Systems.InterconnectedFrequency,
   startTime=0, stopTime=60, numberOfIntervals=6000, tolerance=1e-8,
-  simflags="-override Sbase=500000000.0,Hsys=4.433900,Pdemand=454040000.0,Phydro=74380000.0,Pthermal=224150000.0,Psolar=65519999.99999999,Pimport=90000000.0,Ptrip=120000000.0,tTrip=5.0,solarProvidesResponse=false",
+  simflags="-override Sbase=500000000.0,Hsys=1.48548,Pdemand=455220000.0,Phydro=20590000.0,Pthermal=239210000.0,Psolar=0.0,Pimport=195420000.0,hydroCapacity=20590000.0,thermalCapacity=293600000.0,Ptrip=182720000.0,tTrip=5.0,solarProvidesResponse=false",
   fileNamePrefix="solar_noon");
 getErrorString();

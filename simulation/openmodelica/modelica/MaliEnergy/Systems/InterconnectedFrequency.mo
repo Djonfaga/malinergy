@@ -1,61 +1,62 @@
 within MaliEnergy.Systems;
 model InterconnectedFrequency
-  "Frequency response of the Malian interconnected network to a unit trip"
+  "Frequency of the Malian grid after a sudden loss of power"
 
-  // Parameters below are written by mali_openmodelica.generate from
-  // build/mali_case.json, so this model and the load flows describe the same
-  // dispatch. The defaults reproduce the dry season evening peak of 2024.
+  // The defaults are the April evening peak of 2024 and the loss of the line from
+  // the west. MaliEnergy.Studies holds the cases that were studied; both are
+  // written from build/mali_case.json by mali_openmodelica.generate.
 
   parameter Modelica.Units.SI.Power Sbase = 500e6 "System base";
-  parameter Real Hsys(unit = "s") = 4.2 "Inertia constant of the running fleet";
-  parameter Modelica.Units.SI.Power Pdemand = 385e6 "Demand at the operating point";
-  parameter Modelica.Units.SI.Power Phydro = 74.4e6 "Hydro output";
-  parameter Modelica.Units.SI.Power Pthermal = 245e6 "Thermal output";
-  parameter Modelica.Units.SI.Power Psolar = 0 "Photovoltaic output";
-  parameter Modelica.Units.SI.Power Pimport = 90e6 "Net import, held constant";
-  parameter Modelica.Units.SI.Power Ptrip = 40e6 "Generation lost in the event";
-  parameter Modelica.Units.SI.Time tTrip = 5 "Time of the trip";
+  parameter Real Hsys(unit = "s") = 1.84 "Inertia constant of the running machines";
+  parameter Modelica.Units.SI.Power Pdemand = 538e6 "Demand";
+  parameter Modelica.Units.SI.Power Phydro = 20.6e6 "Hydro output";
+  parameter Modelica.Units.SI.Power Pthermal = 350.1e6 "Engine output";
+  parameter Modelica.Units.SI.Power Psolar = 0 "Solar output";
+  parameter Modelica.Units.SI.Power Pimport = 167.4e6 "Power arriving over lines";
+  parameter Modelica.Units.SI.Power hydroCapacity = 20.6e6
+    "What the running hydro machines could give";
+  parameter Modelica.Units.SI.Power thermalCapacity = 396e6
+    "What the running engines could give";
+  parameter Modelica.Units.SI.Power Ptrip = 154.7e6 "Power that is lost";
+  parameter Modelica.Units.SI.Time tTrip = 5 "Time of the loss";
   parameter Boolean solarProvidesResponse = false
-    "Whether the photovoltaic plant is curtailed so it can respond";
+    "Whether the solar plants hold a reserve";
+  parameter Real solarHeadroom(unit = "1") = 0.10 "Size of that reserve";
 
   Components.SystemFrequency grid(Sbase = Sbase, Hsys = Hsys);
   Components.SynchronousUnit hydro(
-    Prated = Phydro, Pinit = 1.0, droop = 0.04, Tt = 2.0, rampLimit = 0.05);
+    Prated = hydroCapacity, Pinit = Phydro / hydroCapacity, Tt = 2.0, rampLimit = 0.05);
   Components.SynchronousUnit thermal(
-    Prated = Pthermal, Pinit = 1.0, droop = 0.04, Tt = 6.0, rampLimit = 0.01);
+    Prated = thermalCapacity, Pinit = Pthermal / thermalCapacity, Tt = 6.0, rampLimit = 0.01);
   Components.PhotovoltaicPlant solar(
-    Prated = max(Psolar, 1), irradianceScale = if Psolar > 0 then 1.0 else 0.0,
-    fastFrequencyResponse = solarProvidesResponse);
+    Prated = if solarProvidesResponse then Psolar / (1 - solarHeadroom) else Psolar,
+    headroom = solarHeadroom, fastFrequencyResponse = solarProvidesResponse);
   Components.AggregateLoad demand(Pnom = Pdemand);
 
-  Modelica.Units.SI.Power Ptripped "Generation removed by the event";
-  Modelica.Units.SI.Power Pgen "Total generation";
-  Modelica.Units.SI.Frequency fNadir(start = 50, fixed = true) "Lowest frequency reached";
+  Modelica.Units.SI.Power Plost "Power removed by the event";
 
 equation
-  Ptripped = if time < tTrip then 0 else Ptrip;
+  Plost = if time < tTrip then 0 else Ptrip;
+  solar.irradiance = 1;
+  grid.Pgen = hydro.P + thermal.P + solar.P + Pimport - Plost;
 
+  connect(demand.P, grid.Pload);
   connect(grid.f, hydro.f);
   connect(grid.f, thermal.f);
   connect(grid.f, solar.f);
   connect(grid.f, demand.f);
 
-  Pgen = hydro.P + thermal.P + solar.P + Pimport - Ptripped;
-  connect(Pgen, grid.Pgen);
-  connect(demand.P, grid.Pload);
-
-  der(fNadir) = if grid.f < fNadir then der(grid.f) else 0;
-
   annotation (
     experiment(StartTime = 0, StopTime = 60, Tolerance = 1e-6, Interval = 0.01),
     Documentation(info = "<html>
 <p>
-The question this model exists to answer: the Malian system carries roughly
-2 200 MW.s of stored kinetic energy at the dry season peak. Losing a 40 MW unit
-from that base gives an initial rate of change of frequency near
-0.45 Hz/s. Replace running machines with photovoltaic capacity and the stored
-energy falls while the largest single infeed does not, so the same trip becomes
-progressively harder to ride through.
+Everything is in balance until <code>tTrip</code>. Then the frequency falls at a
+speed set by the energy in the rotating machines, the governors add what is left
+of their capacity, and the relays cut demand in steps.
+</p>
+<p>
+A group of machines that gives nothing needs a capacity above zero all the same;
+the generated cases use one kilowatt.
 </p>
 </html>"));
 end InterconnectedFrequency;

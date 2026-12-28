@@ -1,4 +1,4 @@
-"""Capability matrix across the five environments.
+"""Capability matrix across the five network and dynamics environments.
 
 Every row is a claim about what a tool did or did not do during this study, and
 every claim carries the evidence for it: the module that had to be written by
@@ -11,6 +11,9 @@ of the box, and a tool that cannot be run without a licence is not comparable
 to one that installs with pip. Those distinctions are recorded here because
 they are the ones that decide what a Malian engineering office can actually
 use.
+
+PyPSA is not scored. It joined the study later, for a question none of these
+five answers: what serving the demand costs.
 """
 
 from __future__ import annotations
@@ -70,11 +73,11 @@ CAPABILITIES: list[Capability] = [
             "pandapower": SCRIPTED, "pandapipes": NOT_APPLICABLE, "PowerFactory": NATIVE,
             "OpenModelica": ABSENT, "Simscape Electrical": ABSENT,
         },
-        evidence="mali_pandapower/operations.py::switch_shunts, 90 lines "
-                 "including oscillation detection",
-        note="Capacitor banks sized for the evening peak drive the network to "
-             "1.32 pu at four in the morning. This had to be written out for "
-             "pandapower; PowerFactory has a station controller.",
+        evidence="mali_pandapower/operations.py::regulate_voltage, with "
+                 "capacitors, tap changers and reactors in turn",
+        note="Without them the long 225 kV lines push the voltage far above its "
+             "limit at night. This had to be written out for pandapower; "
+             "PowerFactory has a station controller.",
         weight=2,
     ),
     Capability(
@@ -85,8 +88,8 @@ CAPABILITIES: list[Capability] = [
             "OpenModelica": NOT_APPLICABLE, "Simscape Electrical": NOT_APPLICABLE,
         },
         evidence="mali_pandapower/operations.py::rebalance_dispatch",
-        note="Losses vary from 3.6 % to 7.3 % across the four cases; the "
-             "difference lands on the slack machine unless it is corrected.",
+        note="Losses change from case to case; the difference lands on the "
+             "slack machine unless it is corrected.",
         weight=2,
     ),
     Capability(
@@ -98,7 +101,7 @@ CAPABILITIES: list[Capability] = [
         },
         evidence="mali_pandapower/operations.py::reactive_shortfall",
         note="Both tools stop at non-convergence by default. Turning that into "
-             "'Bamako is 71 Mvar short' was work in either.",
+             "'Bamako is so many Mvar short' was work in either.",
     ),
     Capability(
         area="Fault analysis",
@@ -137,7 +140,7 @@ CAPABILITIES: list[Capability] = [
             "pandapower": ABSENT, "pandapipes": NOT_APPLICABLE, "PowerFactory": NATIVE,
             "OpenModelica": PARTIAL, "Simscape Electrical": NATIVE,
         },
-        evidence="matlab/+mali/addControlSubsystem.m and mali_simscape/reference.py",
+        evidence="matlab/+mali/buildSimscapeModel.m, control.m and mali_simscape/reference.py",
     ),
     Capability(
         area="Dynamics",
@@ -188,12 +191,13 @@ CAPABILITIES: list[Capability] = [
         capability="Runs in this repository's automated checks",
         support={
             "pandapower": NATIVE, "pandapipes": NATIVE, "PowerFactory": ABSENT,
-            "OpenModelica": ABSENT, "Simscape Electrical": ABSENT,
+            "OpenModelica": PARTIAL, "Simscape Electrical": ABSENT,
         },
-        evidence="20 and 18 tests respectively, executed on every change",
-        note="This is the sharpest division in the table. Two of the five were "
-             "verified by running them; three were verified by writing a second "
-             "implementation and checking the export.",
+        evidence="executed on every change",
+        note="The Modelica files are compiled and run on every change, by the "
+             "compiler rumoca and not by OpenModelica itself. The Simscape model "
+             "ran in MATLAB R2026a and its results are kept for comparison. "
+             "PowerFactory was never run; its import file is checked.",
         weight=3,
     ),
     Capability(

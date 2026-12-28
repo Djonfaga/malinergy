@@ -13,10 +13,11 @@
   ],
   "notes": [],
   "lignes": [
-    {"annee": 2000, "date": "15 mars 2000", "titre": "Un régulateur", "texte": "Une ordonnance crée la Commission de régulation de l’électricité et de l’eau.", "source": "loi-cree-2000", "page": null},
+    {"annee": 2000, "date": "15 mars 2000", "titre": "Un régulateur", "texte": "Une ordonnance crée la Commission de régulation de l’électricité et de l’eau.", "source": "loi-cree-2000", "page": "24"},
     {"annee": 2000, "date": "20 décembre 2000", "titre": "EDM privatisée", "texte": "La société passe au groupement formé par SAUR (groupe Bouygues) et IPS (groupe Aga Khan).", "source": "akdn-2005", "page": null},
+    {"annee": 2002, "date": "1er janvier 2002", "titre": "Le régulateur relève les prix", "texte": "Hausse moyenne de 4,5 %. La première tranche du tarif normal passe à 128 FCFA par kilowattheure ; elle est à 109 aujourd’hui.", "source": "tarifs-2002", "page": "47"},
     {"annee": 2002, "date": "2002", "titre": "Manantali produit", "texte": "Les 200 MW de la centrale entrent en exploitation ; 52 % de l’énergie revient au Mali.", "source": "sogem-2017", "page": null},
-    {"annee": 2003, "date": "21 mai 2003", "titre": "Une agence pour les villages", "texte": "La loi crée l’AMADER, chargée de l’électrification rurale.", "source": "loi-amader-2003", "page": null},
+    {"annee": 2003, "date": "21 mai 2003", "titre": "Une agence pour les villages", "texte": "La loi crée l’AMADER, chargée de l’électrification rurale.", "source": "loi-amader-2003", "page": "4"},
     {"annee": 2005, "date": "14 octobre 2005", "titre": "L’État revient", "texte": "Bouygues vend ses 39 %. L’État monte à 66 % du capital, IPS à 34 %.", "source": "akdn-2005", "page": null},
     {"annee": 2012, "date": "2012", "titre": "La Côte d’Ivoire au bout du fil", "texte": "Le premier contrat d’achat porte sur 30 MW. Il montera à 100 MW en 2019, puis retombera à 10 MW en 2024.", "source": "edm-2024", "page": "12, 148, 149"},
     {"annee": 2013, "date": "2013", "titre": "Félou", "texte": "La deuxième centrale du fleuve Sénégal ajoute 60 MW.", "source": "sogem-2017", "page": null},

@@ -24,7 +24,7 @@ DOSSIER = Path(__file__).resolve().parent / "data"
 THEMES: dict[str, tuple[str, ...]] = {
     "Production": ("historique", "production_mensuelle", "bilan_energie", "centrales", "soleil"),
     "Villes et clients": ("villes_du_reseau", "villes_isolees", "acces", "interruptions"),
-    "Argent": ("tarifs", "charges"),
+    "Argent": ("tarifs", "tarifs_2002", "charges"),
     "Projets et histoire": ("projets", "centrales_solaires", "chronologie"),
     "Repères et contrôle": ("reperes", "comparaisons", "contradictions", "sources"),
 }
@@ -34,7 +34,7 @@ AUTRES = ("institutions", "carte")
 
 TYPES_DE_SOURCE = ("officiel", "institution", "presse", "recherche", "encyclopédie", "mesure", "calcul")
 #: Nombre de pages des documents dont le numéro de page est cité.
-PAGES = {"edm-2024": 158}
+PAGES = {"edm-2024": 158, "loi-cree-2000": 52, "tarifs-2002": 52, "loi-amader-2003": 40}
 _CHAMPS_DE_SOURCE = ("source", "source_depuis", "source_a", "source_b")
 
 

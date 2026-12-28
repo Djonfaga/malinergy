@@ -51,6 +51,18 @@ class Factures(unittest.TestCase):
                 facture.calculer(self.d, "2F 10A", kwh)
 
 
+class PrixDe2002(unittest.TestCase):
+    def test_les_prix_d_aujourd_hui_sont_ceux_du_simulateur(self):
+        d = Donnees()
+        for tarif, tranches in d["tarifs"].reste["tranches"].items():
+            memes = [r for r in d["tarifs_2002"] if r["tarif"] == tarif]
+            self.assertEqual([r["prix_2026_fcfa"] for r in memes], [t["prix"] for t in tranches], tarif)
+
+    def test_les_ecarts_sont_recalcules(self):
+        for r in Donnees()["tarifs_2002"]:
+            self.assertAlmostEqual(r["ecart_pct"], 100 * (r["prix_2026_fcfa"] / r["prix_2002_fcfa"] - 1), delta=0.05)
+
+
 class Solaire(unittest.TestCase):
     def setUp(self):
         self.d = Donnees()

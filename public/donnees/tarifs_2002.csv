@@ -1,0 +1,7 @@
+﻿Tarif;Tranche du mois;Janvier 2002 (FCFA par kWh, hors taxes);Décembre 2026 (FCFA par kWh, hors taxes);Écart (%)
+social;de 1 à 50 kWh;67;59;-11,9
+social;de 51 à 100 kWh;103;94;-8,7
+social;de 101 à 200 kWh;103;109;5,8
+social;au-delà de 200 kWh;121;130;7,4
+normal;de 1 à 200 kWh;128;109;-14,8
+normal;au-delà de 200 kWh;149;130;-12,8

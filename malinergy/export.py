@@ -38,6 +38,11 @@ def _json(contenu: Any) -> str:
     return json.dumps(contenu, ensure_ascii=False, indent=1) + "\n"
 
 
+def _serre(contenu: Any) -> str:
+    """Le même JSON sans espaces, pour les fichiers que personne ne relit."""
+    return json.dumps(contenu, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def calculs(donnees: Donnees) -> dict[str, Any]:
     """Les grandeurs calculées dont le site a besoin."""
     annees = donnees["historique"].colonne("annee")
@@ -98,9 +103,13 @@ def _cellule(valeur: Any) -> str:
 
 def fichiers(donnees: Donnees) -> dict[str, str]:
     """Chemin et contenu de chaque fichier produit."""
+    modele = reseau.lire()
+    # La carte se charge dès l'accueil : elle n'emporte pas les résultats des calculs.
+    carte = {cle: modele.pop(cle) for cle in ("postes", "lignes", "centrales")}
     produits = {
         "src/data/calculs.json": _json(calculs(donnees)),
-        "src/data/reseau.json": json.dumps(reseau.lire(), ensure_ascii=False, separators=(",", ":")) + "\n",
+        "src/data/reseau.json": _serre(carte),
+        "src/data/modele.json": _serre(modele),
         "src/data/tableaux.json": _json(index_des_tableaux(donnees)),
         "docs/chiffres.md": rediger(donnees),
     }

@@ -24,19 +24,29 @@
   {
    "id": "loi-cree-2000",
    "titre": "Ordonnance n° 00-021/P-RM du 15 mars 2000 portant création et organisation de la Commission de régulation de l’électricité et de l’eau",
-   "editeur": "République du Mali, base LEAP du PNUE",
+   "editeur": "Journal officiel du Mali, numéro spécial 7 du 5 août 2002",
    "date": "2000-03-15",
-   "url": "https://leap.unep.org/en/countries/ml/national-legislation/ordonnance-ndeg00-021p-rm-portant-creation-et-organisation-de-la",
+   "url": "https://sgg-mali.ml/JO/2002/mali-jo-2002-07-sp.pdf",
    "type": "officiel",
    "consulte": "2026-12-28",
    "note": null
   },
   {
+   "id": "tarifs-2002",
+   "titre": "Directive n° 02-001/PC-CREE du 30 janvier 2002 portant fixation des tarifs de l’électricité",
+   "editeur": "Journal officiel du Mali, numéro spécial 7 du 5 août 2002",
+   "date": "2002-01-30",
+   "url": "https://sgg-mali.ml/JO/2002/mali-jo-2002-07-sp.pdf",
+   "type": "officiel",
+   "consulte": "2026-12-28",
+   "note": "Appliquée à partir du 1er janvier 2002."
+  },
+  {
    "id": "loi-amader-2003",
    "titre": "Loi n° 03-006 du 21 mai 2003 portant création de l’AMADER",
-   "editeur": "République du Mali, bibliothèque RISE de la Banque mondiale",
+   "editeur": "Journal officiel du Mali, n° 15 du 31 mai 2003",
    "date": "2003-05-21",
-   "url": "https://rise.esmap.org/data/files/library/mali/Electricity%20Access/Mali_AMADER%202003.pdf",
+   "url": "https://sgg-mali.ml/JO/2003/mali-jo-2003-15.pdf",
    "type": "officiel",
    "consulte": "2026-12-28",
    "note": null
@@ -123,13 +133,13 @@
   },
   {
    "id": "irena-2025",
-   "titre": "Renewable Power Generation Costs in 2024",
-   "editeur": "IRENA",
-   "date": "2025-07",
-   "url": "https://www.irena.org/Publications/2025/Jun/Renewable-Power-Generation-Costs-in-2024",
-   "type": "institution",
+   "titre": "Global average solar LCOE stood at $0.043/kWh in 2024, says IRENA",
+   "editeur": "pv magazine",
+   "date": "2025-07-23",
+   "url": "https://www.pv-magazine.com/2025/07/23/global-average-solar-lcoe-stood-at-0-043-kwh-in-2024-says-irena/",
+   "type": "presse",
    "consulte": "2026-12-28",
-   "note": null
+   "note": "Résumé du rapport annuel de l’IRENA sur les coûts des énergies renouvelables."
   },
   {
    "id": "boucle-nord-2026",

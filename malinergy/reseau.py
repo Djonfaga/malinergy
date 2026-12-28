@@ -176,5 +176,4 @@ def lire(chemin: Path | str = RESULTATS) -> dict[str, Any]:
             "ecart_modelica_hz": r["checks"]["modelica"]["largest_difference_hz"],
             "compilateur_modelica": r["checks"]["modelica"]["compiler"],
         },
-        "attribution": "Positions et tracés : contributeurs d’OpenStreetMap, licence ODbL",
     }

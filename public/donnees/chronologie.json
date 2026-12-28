@@ -37,7 +37,7 @@
    "titre": "Un régulateur",
    "texte": "Une ordonnance crée la Commission de régulation de l’électricité et de l’eau.",
    "source": "loi-cree-2000",
-   "page": null
+   "page": "24"
   },
   {
    "annee": 2000,
@@ -46,6 +46,14 @@
    "texte": "La société passe au groupement formé par SAUR (groupe Bouygues) et IPS (groupe Aga Khan).",
    "source": "akdn-2005",
    "page": null
+  },
+  {
+   "annee": 2002,
+   "date": "1er janvier 2002",
+   "titre": "Le régulateur relève les prix",
+   "texte": "Hausse moyenne de 4,5 %. La première tranche du tarif normal passe à 128 FCFA par kilowattheure ; elle est à 109 aujourd’hui.",
+   "source": "tarifs-2002",
+   "page": "47"
   },
   {
    "annee": 2002,
@@ -61,7 +69,7 @@
    "titre": "Une agence pour les villages",
    "texte": "La loi crée l’AMADER, chargée de l’électrification rurale.",
    "source": "loi-amader-2003",
-   "page": null
+   "page": "4"
   },
   {
    "annee": 2005,

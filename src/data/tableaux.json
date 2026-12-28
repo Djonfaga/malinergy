@@ -100,6 +100,16 @@
   "colonnes": 4
  },
  {
+  "cle": "tarifs_2002",
+  "theme": "Argent",
+  "titre": "Les prix de 2002 et ceux d’aujourd’hui",
+  "resume": "Le kilowattheure en basse tension, tranche par tranche, en janvier 2002 et en décembre 2026.",
+  "source": "tarifs-2002",
+  "pages": "47",
+  "lignes": 6,
+  "colonnes": 5
+ },
+ {
   "cle": "charges",
   "theme": "Argent",
   "titre": "Où va l’argent d’EDM-SA",
@@ -136,7 +146,7 @@
   "resume": "Les moments qui ont fait le secteur d’aujourd’hui.",
   "source": null,
   "pages": null,
-  "lignes": 21,
+  "lignes": 22,
   "colonnes": 6
  },
  {
@@ -176,7 +186,7 @@
   "resume": null,
   "source": null,
   "pages": null,
-  "lignes": 30,
+  "lignes": 31,
   "colonnes": 8
  }
 ]

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import pandapower as pp
 import pandas as pd
 
-import pandapower as pp
 from mali_energy.config import LOADING_LIMIT_NORMAL_PCT, VOLTAGE_LIMITS_PU
 
 from ..builder import BuildResult, apply_load_shedding, build

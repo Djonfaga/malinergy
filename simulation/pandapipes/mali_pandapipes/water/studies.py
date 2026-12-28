@@ -4,9 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-import pandas as pd
-
 import pandapipes as ppipes
+import pandas as pd
 
 from .builder import MIN_SERVICE_PRESSURE_BAR, WaterBuildResult, build_water_network
 from .catalog import WaterCatalog, load_water_catalog

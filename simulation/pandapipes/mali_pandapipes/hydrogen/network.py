@@ -15,9 +15,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-import pandas as pd
-
 import pandapipes as ppipes
+import pandas as pd
 
 #: Lower heating value of hydrogen.
 LHV_H2_KWH_KG = 33.33

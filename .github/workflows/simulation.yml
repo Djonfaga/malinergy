@@ -1,26 +1,29 @@
 name: simulation
 
-# Runs on every simulation branch. Each branch carries a different subset of
-# the tools, so the job discovers what is present rather than assuming a fixed
-# layout: on sim/core-data it tests the data layer alone, on sim/benchmark it
-# tests all five environments together.
+# Checks the simulation tools. The job looks for the tools that are present
+# instead of assuming a fixed layout, so it also works on a branch that carries
+# only some of them.
 
 on:
   push:
-    branches: ["sim/**"]
+    branches: [main, "sim/**"]
+    paths: ["simulation/**", ".github/workflows/simulation.yml"]
   pull_request:
-    branches: ["sim/**", main]
+    paths: ["simulation/**", ".github/workflows/simulation.yml"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -34,7 +37,8 @@ jobs:
               pip install -e "simulation/$package"
             fi
           done
-          pip install pytest ruff
+          # A fixed version: a newer one may bring new rules and fail old code.
+          pip install pytest pytest-xdist ruff==0.17.8
 
       - name: Lint
         run: ruff check --config simulation/ruff.toml simulation
@@ -56,7 +60,7 @@ jobs:
             fi
           done
           echo "testing:$paths"
-          pytest -q --import-mode=importlib $paths
+          pytest -q -n auto --dist loadfile --import-mode=importlib $paths
 
       - name: Report what could not be run here
         if: always()

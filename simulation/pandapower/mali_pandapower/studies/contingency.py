@@ -18,10 +18,10 @@ the demand isolated by each outage.
 
 from __future__ import annotations
 
+import pandapower as pp
 import pandapower.topology as top
 import pandas as pd
 
-import pandapower as pp
 from mali_energy.config import (
     LOADING_LIMIT_CONTINGENCY_PCT,
     VOLTAGE_LIMITS_PU_EMERGENCY,

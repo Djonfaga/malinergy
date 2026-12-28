@@ -137,13 +137,13 @@
    "key": "solar_response",
    "area": "Dynamics",
    "finding": "Solar plants that keep a tenth in reserve can catch part of such a fall",
-   "value": "with 250 MW of solar near Bamako the automatic cuts shrink from 159 to 137 MW",
+   "value": "with 250 MW of solar near Bamako the automatic cuts shrink from 182 to 137 MW",
    "tool": "OpenModelica (Python reference)",
    "evidence": "openmodelica/results/frequency_scenarios.csv",
    "sensitive_to": "the reserve of 10 % and the speed of the inverters",
    "confidence": "modelled",
    "numbers": {
-    "shed_without_mw": 159.33,
+    "shed_without_mw": 182.09,
     "shed_with_mw": 136.57
    }
   },
@@ -1697,27 +1697,27 @@
    "scenario": "western line lost, midday with 250 MW of solar",
    "tool": "scipy reference",
    "demand_mw": 455.22,
-   "stored_energy_mws": 165.8,
-   "primary_reserve_mw": 54.39,
+   "stored_energy_mws": 272.7,
+   "primary_reserve_mw": 65.18,
    "trip_mw": 182.72,
-   "rocof_hz_s": -5.3301,
-   "nadir_hz": 47.8,
-   "nadir_time_s": 5.22,
-   "settled_hz": 49.6506,
-   "shed_mw": 159.33,
+   "rocof_hz_s": -4.5442,
+   "nadir_hz": 47.6007,
+   "nadir_time_s": 6.07,
+   "settled_hz": 49.9862,
+   "shed_mw": 182.09,
    "collapsed": false
   },
   {
    "scenario": "the same, solar plants help to hold the frequency",
    "tool": "scipy reference",
    "demand_mw": 455.22,
-   "stored_energy_mws": 165.8,
-   "primary_reserve_mw": 54.39,
+   "stored_energy_mws": 272.7,
+   "primary_reserve_mw": 65.18,
    "trip_mw": 182.72,
-   "rocof_hz_s": -3.3822,
-   "nadir_hz": 48.0026,
-   "nadir_time_s": 5.22,
-   "settled_hz": 49.7936,
+   "rocof_hz_s": -3.9722,
+   "nadir_hz": 48.0005,
+   "nadir_time_s": 5.29,
+   "settled_hz": 49.6094,
    "shed_mw": 136.57,
    "collapsed": false
   }
@@ -1734,2101 +1734,2101 @@
    "time_s": 0.1,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.147,
-   "high_solar_ffr": 50.092
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.2,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.267,
-   "high_solar_ffr": 50.075
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.3,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.364,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.4,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.443,
-   "high_solar_ffr": 50.071
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.5,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.507,
-   "high_solar_ffr": 50.071
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.6,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.558,
-   "high_solar_ffr": 50.07
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.7,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.6,
-   "high_solar_ffr": 50.07
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.8,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.634,
-   "high_solar_ffr": 50.07
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 0.9,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.661,
-   "high_solar_ffr": 50.07
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.0,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.682,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.1,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.699,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.2,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.712,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.3,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.722,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.4,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.73,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.5,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.735,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.6,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.739,
-   "high_solar_ffr": 50.069
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.7,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.741,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.8,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.742,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 1.9,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.742,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.0,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.741,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.1,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.739,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.2,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.737,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.3,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.734,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.4,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.731,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.5,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.728,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.6,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.724,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.7,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.72,
-   "high_solar_ffr": 50.068
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.8,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.715,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 2.9,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.71,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.0,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.706,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.1,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.701,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.2,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.695,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.3,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.69,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.4,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.684,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.5,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.679,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.6,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.673,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.7,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.667,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.8,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.661,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 3.9,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.655,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.0,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.649,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.1,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.643,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.2,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.637,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.3,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.63,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.4,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.624,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.5,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.618,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.6,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.611,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.7,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.605,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.8,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.598,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 4.9,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.591,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 5.0,
    "dry_peak_one_engine": 50.0,
    "dry_peak_western_line": 50.0,
-   "high_solar": 50.585,
-   "high_solar_ffr": 50.067
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
   },
   {
    "time_s": 5.1,
    "dry_peak_one_engine": 49.989,
    "dry_peak_western_line": 49.588,
-   "high_solar": 48.371,
-   "high_solar_ffr": 48.317
+   "high_solar": 48.555,
+   "high_solar_ffr": 48.651
   },
   {
    "time_s": 5.2,
    "dry_peak_one_engine": 49.977,
    "dry_peak_western_line": 49.193,
-   "high_solar": 47.854,
-   "high_solar_ffr": 48.037
+   "high_solar": 47.979,
+   "high_solar_ffr": 48.163
   },
   {
    "time_s": 5.3,
    "dry_peak_one_engine": 49.966,
    "dry_peak_western_line": 48.851,
-   "high_solar": 47.84,
-   "high_solar_ffr": 48.119
+   "high_solar": 47.791,
+   "high_solar_ffr": 48.001
   },
   {
    "time_s": 5.4,
    "dry_peak_one_engine": 49.955,
    "dry_peak_western_line": 48.614,
-   "high_solar": 47.883,
-   "high_solar_ffr": 48.256
+   "high_solar": 47.758,
+   "high_solar_ffr": 48.008
   },
   {
    "time_s": 5.5,
    "dry_peak_one_engine": 49.944,
    "dry_peak_western_line": 48.463,
-   "high_solar": 47.92,
-   "high_solar_ffr": 48.376
+   "high_solar": 47.728,
+   "high_solar_ffr": 48.014
   },
   {
    "time_s": 5.6,
    "dry_peak_one_engine": 49.934,
    "dry_peak_western_line": 48.361,
-   "high_solar": 47.951,
-   "high_solar_ffr": 48.479
+   "high_solar": 47.7,
+   "high_solar_ffr": 48.02
   },
   {
    "time_s": 5.7,
    "dry_peak_one_engine": 49.923,
    "dry_peak_western_line": 48.292,
-   "high_solar": 47.978,
-   "high_solar_ffr": 48.569
+   "high_solar": 47.675,
+   "high_solar_ffr": 48.026
   },
   {
    "time_s": 5.8,
    "dry_peak_one_engine": 49.913,
    "dry_peak_western_line": 48.225,
-   "high_solar": 48.002,
-   "high_solar_ffr": 48.648
+   "high_solar": 47.652,
+   "high_solar_ffr": 48.032
   },
   {
    "time_s": 5.9,
    "dry_peak_one_engine": 49.903,
    "dry_peak_western_line": 48.203,
-   "high_solar": 48.022,
-   "high_solar_ffr": 48.716
+   "high_solar": 47.631,
+   "high_solar_ffr": 48.037
   },
   {
    "time_s": 6.0,
    "dry_peak_one_engine": 49.893,
    "dry_peak_western_line": 48.208,
-   "high_solar": 48.039,
-   "high_solar_ffr": 48.776
+   "high_solar": 47.613,
+   "high_solar_ffr": 48.043
   },
   {
    "time_s": 6.1,
    "dry_peak_one_engine": 49.884,
    "dry_peak_western_line": 48.213,
-   "high_solar": 48.054,
-   "high_solar_ffr": 48.828
+   "high_solar": 47.645,
+   "high_solar_ffr": 48.048
   },
   {
    "time_s": 6.2,
    "dry_peak_one_engine": 49.874,
    "dry_peak_western_line": 48.218,
-   "high_solar": 48.067,
-   "high_solar_ffr": 48.874
+   "high_solar": 47.813,
+   "high_solar_ffr": 48.054
   },
   {
    "time_s": 6.3,
    "dry_peak_one_engine": 49.865,
    "dry_peak_western_line": 48.223,
-   "high_solar": 48.079,
-   "high_solar_ffr": 48.913
+   "high_solar": 47.97,
+   "high_solar_ffr": 48.059
   },
   {
    "time_s": 6.4,
    "dry_peak_one_engine": 49.856,
    "dry_peak_western_line": 48.228,
-   "high_solar": 48.089,
-   "high_solar_ffr": 48.948
+   "high_solar": 48.115,
+   "high_solar_ffr": 48.065
   },
   {
    "time_s": 6.5,
    "dry_peak_one_engine": 49.848,
    "dry_peak_western_line": 48.233,
-   "high_solar": 48.098,
-   "high_solar_ffr": 48.979
+   "high_solar": 48.25,
+   "high_solar_ffr": 48.07
   },
   {
    "time_s": 6.6,
    "dry_peak_one_engine": 49.839,
    "dry_peak_western_line": 48.239,
-   "high_solar": 48.106,
-   "high_solar_ffr": 49.006
+   "high_solar": 48.376,
+   "high_solar_ffr": 48.076
   },
   {
    "time_s": 6.7,
    "dry_peak_one_engine": 49.831,
    "dry_peak_western_line": 48.244,
-   "high_solar": 48.114,
-   "high_solar_ffr": 49.03
+   "high_solar": 48.494,
+   "high_solar_ffr": 48.082
   },
   {
    "time_s": 6.8,
    "dry_peak_one_engine": 49.823,
    "dry_peak_western_line": 48.249,
-   "high_solar": 48.121,
-   "high_solar_ffr": 49.051
+   "high_solar": 48.604,
+   "high_solar_ffr": 48.088
   },
   {
    "time_s": 6.9,
    "dry_peak_one_engine": 49.815,
    "dry_peak_western_line": 48.255,
-   "high_solar": 48.128,
-   "high_solar_ffr": 49.069
+   "high_solar": 48.707,
+   "high_solar_ffr": 48.094
   },
   {
    "time_s": 7.0,
    "dry_peak_one_engine": 49.808,
    "dry_peak_western_line": 48.261,
-   "high_solar": 48.134,
-   "high_solar_ffr": 49.086
+   "high_solar": 48.802,
+   "high_solar_ffr": 48.101
   },
   {
    "time_s": 7.1,
    "dry_peak_one_engine": 49.801,
    "dry_peak_western_line": 48.266,
-   "high_solar": 48.141,
-   "high_solar_ffr": 49.101
+   "high_solar": 48.892,
+   "high_solar_ffr": 48.107
   },
   {
    "time_s": 7.2,
    "dry_peak_one_engine": 49.794,
    "dry_peak_western_line": 48.272,
-   "high_solar": 48.147,
-   "high_solar_ffr": 49.114
+   "high_solar": 48.976,
+   "high_solar_ffr": 48.114
   },
   {
    "time_s": 7.3,
    "dry_peak_one_engine": 49.787,
    "dry_peak_western_line": 48.278,
-   "high_solar": 48.153,
-   "high_solar_ffr": 49.125
+   "high_solar": 49.054,
+   "high_solar_ffr": 48.121
   },
   {
    "time_s": 7.4,
    "dry_peak_one_engine": 49.781,
    "dry_peak_western_line": 48.284,
-   "high_solar": 48.159,
-   "high_solar_ffr": 49.136
+   "high_solar": 49.128,
+   "high_solar_ffr": 48.128
   },
   {
    "time_s": 7.5,
    "dry_peak_one_engine": 49.774,
    "dry_peak_western_line": 48.291,
-   "high_solar": 48.166,
-   "high_solar_ffr": 49.146
+   "high_solar": 49.197,
+   "high_solar_ffr": 48.135
   },
   {
    "time_s": 7.6,
    "dry_peak_one_engine": 49.768,
    "dry_peak_western_line": 48.297,
-   "high_solar": 48.172,
-   "high_solar_ffr": 49.154
+   "high_solar": 49.262,
+   "high_solar_ffr": 48.142
   },
   {
    "time_s": 7.7,
    "dry_peak_one_engine": 49.763,
    "dry_peak_western_line": 48.304,
-   "high_solar": 48.179,
-   "high_solar_ffr": 49.162
+   "high_solar": 49.323,
+   "high_solar_ffr": 48.15
   },
   {
    "time_s": 7.8,
    "dry_peak_one_engine": 49.757,
    "dry_peak_western_line": 48.31,
-   "high_solar": 48.186,
-   "high_solar_ffr": 49.17
+   "high_solar": 49.38,
+   "high_solar_ffr": 48.158
   },
   {
    "time_s": 7.9,
    "dry_peak_one_engine": 49.752,
    "dry_peak_western_line": 48.317,
-   "high_solar": 48.193,
-   "high_solar_ffr": 49.177
+   "high_solar": 49.434,
+   "high_solar_ffr": 48.166
   },
   {
    "time_s": 8.0,
    "dry_peak_one_engine": 49.747,
    "dry_peak_western_line": 48.324,
-   "high_solar": 48.2,
-   "high_solar_ffr": 49.183
+   "high_solar": 49.486,
+   "high_solar_ffr": 48.174
   },
   {
    "time_s": 8.1,
    "dry_peak_one_engine": 49.742,
    "dry_peak_western_line": 48.332,
-   "high_solar": 48.207,
-   "high_solar_ffr": 49.189
+   "high_solar": 49.534,
+   "high_solar_ffr": 48.183
   },
   {
    "time_s": 8.2,
    "dry_peak_one_engine": 49.738,
    "dry_peak_western_line": 48.339,
-   "high_solar": 48.215,
-   "high_solar_ffr": 49.194
+   "high_solar": 49.58,
+   "high_solar_ffr": 48.191
   },
   {
    "time_s": 8.3,
    "dry_peak_one_engine": 49.734,
    "dry_peak_western_line": 48.347,
-   "high_solar": 48.223,
-   "high_solar_ffr": 49.199
+   "high_solar": 49.623,
+   "high_solar_ffr": 48.2
   },
   {
    "time_s": 8.4,
    "dry_peak_one_engine": 49.73,
    "dry_peak_western_line": 48.355,
-   "high_solar": 48.231,
-   "high_solar_ffr": 49.204
+   "high_solar": 49.664,
+   "high_solar_ffr": 48.209
   },
   {
    "time_s": 8.5,
    "dry_peak_one_engine": 49.726,
    "dry_peak_western_line": 48.363,
-   "high_solar": 48.239,
-   "high_solar_ffr": 49.209
+   "high_solar": 49.703,
+   "high_solar_ffr": 48.219
   },
   {
    "time_s": 8.6,
    "dry_peak_one_engine": 49.722,
    "dry_peak_western_line": 48.371,
-   "high_solar": 48.248,
-   "high_solar_ffr": 49.213
+   "high_solar": 49.74,
+   "high_solar_ffr": 48.228
   },
   {
    "time_s": 8.7,
    "dry_peak_one_engine": 49.719,
    "dry_peak_western_line": 48.38,
-   "high_solar": 48.257,
-   "high_solar_ffr": 49.218
+   "high_solar": 49.776,
+   "high_solar_ffr": 48.238
   },
   {
    "time_s": 8.8,
    "dry_peak_one_engine": 49.716,
    "dry_peak_western_line": 48.389,
-   "high_solar": 48.266,
-   "high_solar_ffr": 49.222
+   "high_solar": 49.809,
+   "high_solar_ffr": 48.247
   },
   {
    "time_s": 8.9,
    "dry_peak_one_engine": 49.714,
    "dry_peak_western_line": 48.398,
-   "high_solar": 48.275,
-   "high_solar_ffr": 49.226
+   "high_solar": 49.841,
+   "high_solar_ffr": 48.257
   },
   {
    "time_s": 9.0,
    "dry_peak_one_engine": 49.711,
    "dry_peak_western_line": 48.407,
-   "high_solar": 48.285,
-   "high_solar_ffr": 49.23
+   "high_solar": 49.871,
+   "high_solar_ffr": 48.267
   },
   {
    "time_s": 9.1,
    "dry_peak_one_engine": 49.709,
    "dry_peak_western_line": 48.416,
-   "high_solar": 48.295,
-   "high_solar_ffr": 49.234
+   "high_solar": 49.899,
+   "high_solar_ffr": 48.278
   },
   {
    "time_s": 9.2,
    "dry_peak_one_engine": 49.707,
    "dry_peak_western_line": 48.426,
-   "high_solar": 48.305,
-   "high_solar_ffr": 49.238
+   "high_solar": 49.926,
+   "high_solar_ffr": 48.288
   },
   {
    "time_s": 9.3,
    "dry_peak_one_engine": 49.706,
    "dry_peak_western_line": 48.436,
-   "high_solar": 48.316,
-   "high_solar_ffr": 49.241
+   "high_solar": 49.951,
+   "high_solar_ffr": 48.299
   },
   {
    "time_s": 9.4,
    "dry_peak_one_engine": 49.704,
    "dry_peak_western_line": 48.446,
-   "high_solar": 48.326,
-   "high_solar_ffr": 49.245
+   "high_solar": 49.975,
+   "high_solar_ffr": 48.309
   },
   {
    "time_s": 9.5,
    "dry_peak_one_engine": 49.703,
    "dry_peak_western_line": 48.456,
-   "high_solar": 48.337,
-   "high_solar_ffr": 49.249
+   "high_solar": 49.997,
+   "high_solar_ffr": 48.32
   },
   {
    "time_s": 9.6,
    "dry_peak_one_engine": 49.702,
    "dry_peak_western_line": 48.466,
-   "high_solar": 48.348,
-   "high_solar_ffr": 49.252
+   "high_solar": 50.019,
+   "high_solar_ffr": 48.331
   },
   {
    "time_s": 9.7,
    "dry_peak_one_engine": 49.702,
    "dry_peak_western_line": 48.477,
-   "high_solar": 48.359,
-   "high_solar_ffr": 49.256
+   "high_solar": 50.038,
+   "high_solar_ffr": 48.343
   },
   {
    "time_s": 9.8,
    "dry_peak_one_engine": 49.701,
    "dry_peak_western_line": 48.488,
-   "high_solar": 48.37,
-   "high_solar_ffr": 49.259
+   "high_solar": 50.057,
+   "high_solar_ffr": 48.354
   },
   {
    "time_s": 9.9,
    "dry_peak_one_engine": 49.701,
    "dry_peak_western_line": 48.499,
-   "high_solar": 48.382,
-   "high_solar_ffr": 49.263
+   "high_solar": 50.074,
+   "high_solar_ffr": 48.365
   },
   {
    "time_s": 10.0,
    "dry_peak_one_engine": 49.701,
    "dry_peak_western_line": 48.511,
-   "high_solar": 48.394,
-   "high_solar_ffr": 49.267
+   "high_solar": 50.09,
+   "high_solar_ffr": 48.377
   },
   {
    "time_s": 10.1,
    "dry_peak_one_engine": 49.702,
    "dry_peak_western_line": 48.522,
-   "high_solar": 48.406,
-   "high_solar_ffr": 49.27
+   "high_solar": 50.105,
+   "high_solar_ffr": 48.389
   },
   {
    "time_s": 10.2,
    "dry_peak_one_engine": 49.702,
    "dry_peak_western_line": 48.534,
-   "high_solar": 48.418,
-   "high_solar_ffr": 49.274
+   "high_solar": 50.118,
+   "high_solar_ffr": 48.4
   },
   {
    "time_s": 10.3,
    "dry_peak_one_engine": 49.703,
    "dry_peak_western_line": 48.546,
-   "high_solar": 48.43,
-   "high_solar_ffr": 49.277
+   "high_solar": 50.131,
+   "high_solar_ffr": 48.412
   },
   {
    "time_s": 10.4,
    "dry_peak_one_engine": 49.704,
    "dry_peak_western_line": 48.559,
-   "high_solar": 48.442,
-   "high_solar_ffr": 49.281
+   "high_solar": 50.142,
+   "high_solar_ffr": 48.425
   },
   {
    "time_s": 10.5,
    "dry_peak_one_engine": 49.706,
    "dry_peak_western_line": 48.571,
-   "high_solar": 48.454,
-   "high_solar_ffr": 49.284
+   "high_solar": 50.153,
+   "high_solar_ffr": 48.437
   },
   {
    "time_s": 10.6,
    "dry_peak_one_engine": 49.707,
    "dry_peak_western_line": 48.584,
-   "high_solar": 48.466,
-   "high_solar_ffr": 49.288
+   "high_solar": 50.162,
+   "high_solar_ffr": 48.449
   },
   {
    "time_s": 10.7,
    "dry_peak_one_engine": 49.709,
    "dry_peak_western_line": 48.597,
-   "high_solar": 48.477,
-   "high_solar_ffr": 49.292
+   "high_solar": 50.171,
+   "high_solar_ffr": 48.461
   },
   {
    "time_s": 10.8,
    "dry_peak_one_engine": 49.712,
    "dry_peak_western_line": 48.611,
-   "high_solar": 48.489,
-   "high_solar_ffr": 49.295
+   "high_solar": 50.178,
+   "high_solar_ffr": 48.474
   },
   {
    "time_s": 10.9,
    "dry_peak_one_engine": 49.714,
    "dry_peak_western_line": 48.624,
-   "high_solar": 48.5,
-   "high_solar_ffr": 49.299
+   "high_solar": 50.185,
+   "high_solar_ffr": 48.487
   },
   {
    "time_s": 11.0,
    "dry_peak_one_engine": 49.717,
    "dry_peak_western_line": 48.638,
-   "high_solar": 48.512,
-   "high_solar_ffr": 49.302
+   "high_solar": 50.191,
+   "high_solar_ffr": 48.499
   },
   {
    "time_s": 11.1,
    "dry_peak_one_engine": 49.719,
    "dry_peak_western_line": 48.652,
-   "high_solar": 48.523,
-   "high_solar_ffr": 49.306
+   "high_solar": 50.196,
+   "high_solar_ffr": 48.512
   },
   {
    "time_s": 11.2,
    "dry_peak_one_engine": 49.723,
    "dry_peak_western_line": 48.666,
-   "high_solar": 48.534,
-   "high_solar_ffr": 49.31
+   "high_solar": 50.2,
+   "high_solar_ffr": 48.525
   },
   {
    "time_s": 11.3,
    "dry_peak_one_engine": 49.726,
    "dry_peak_western_line": 48.68,
-   "high_solar": 48.544,
-   "high_solar_ffr": 49.314
+   "high_solar": 50.203,
+   "high_solar_ffr": 48.538
   },
   {
    "time_s": 11.4,
    "dry_peak_one_engine": 49.73,
    "dry_peak_western_line": 48.695,
-   "high_solar": 48.555,
-   "high_solar_ffr": 49.317
+   "high_solar": 50.206,
+   "high_solar_ffr": 48.551
   },
   {
    "time_s": 11.5,
    "dry_peak_one_engine": 49.733,
    "dry_peak_western_line": 48.71,
-   "high_solar": 48.565,
-   "high_solar_ffr": 49.321
+   "high_solar": 50.208,
+   "high_solar_ffr": 48.564
   },
   {
    "time_s": 11.6,
    "dry_peak_one_engine": 49.738,
    "dry_peak_western_line": 48.725,
-   "high_solar": 48.575,
-   "high_solar_ffr": 49.325
+   "high_solar": 50.209,
+   "high_solar_ffr": 48.577
   },
   {
    "time_s": 11.7,
    "dry_peak_one_engine": 49.742,
    "dry_peak_western_line": 48.74,
-   "high_solar": 48.585,
-   "high_solar_ffr": 49.329
+   "high_solar": 50.21,
+   "high_solar_ffr": 48.591
   },
   {
    "time_s": 11.8,
    "dry_peak_one_engine": 49.746,
    "dry_peak_western_line": 48.756,
-   "high_solar": 48.595,
-   "high_solar_ffr": 49.332
+   "high_solar": 50.21,
+   "high_solar_ffr": 48.604
   },
   {
    "time_s": 11.9,
    "dry_peak_one_engine": 49.751,
    "dry_peak_western_line": 48.771,
-   "high_solar": 48.604,
-   "high_solar_ffr": 49.336
+   "high_solar": 50.209,
+   "high_solar_ffr": 48.617
   },
   {
    "time_s": 12.0,
    "dry_peak_one_engine": 49.756,
    "dry_peak_western_line": 48.787,
-   "high_solar": 48.614,
-   "high_solar_ffr": 49.34
+   "high_solar": 50.208,
+   "high_solar_ffr": 48.631
   },
   {
    "time_s": 12.1,
    "dry_peak_one_engine": 49.762,
    "dry_peak_western_line": 48.803,
-   "high_solar": 48.623,
-   "high_solar_ffr": 49.344
+   "high_solar": 50.206,
+   "high_solar_ffr": 48.645
   },
   {
    "time_s": 12.2,
    "dry_peak_one_engine": 49.767,
    "dry_peak_western_line": 48.82,
-   "high_solar": 48.632,
-   "high_solar_ffr": 49.348
+   "high_solar": 50.204,
+   "high_solar_ffr": 48.658
   },
   {
    "time_s": 12.3,
    "dry_peak_one_engine": 49.773,
    "dry_peak_western_line": 48.836,
-   "high_solar": 48.641,
-   "high_solar_ffr": 49.352
+   "high_solar": 50.201,
+   "high_solar_ffr": 48.672
   },
   {
    "time_s": 12.4,
    "dry_peak_one_engine": 49.779,
    "dry_peak_western_line": 48.853,
-   "high_solar": 48.649,
-   "high_solar_ffr": 49.356
+   "high_solar": 50.197,
+   "high_solar_ffr": 48.686
   },
   {
    "time_s": 12.5,
    "dry_peak_one_engine": 49.785,
    "dry_peak_western_line": 48.87,
-   "high_solar": 48.658,
-   "high_solar_ffr": 49.36
+   "high_solar": 50.193,
+   "high_solar_ffr": 48.7
   },
   {
    "time_s": 12.6,
    "dry_peak_one_engine": 49.791,
    "dry_peak_western_line": 48.887,
-   "high_solar": 48.666,
-   "high_solar_ffr": 49.364
+   "high_solar": 50.189,
+   "high_solar_ffr": 48.714
   },
   {
    "time_s": 12.7,
    "dry_peak_one_engine": 49.798,
    "dry_peak_western_line": 48.905,
-   "high_solar": 48.674,
-   "high_solar_ffr": 49.368
+   "high_solar": 50.184,
+   "high_solar_ffr": 48.728
   },
   {
    "time_s": 12.8,
    "dry_peak_one_engine": 49.805,
    "dry_peak_western_line": 48.922,
-   "high_solar": 48.682,
-   "high_solar_ffr": 49.372
+   "high_solar": 50.179,
+   "high_solar_ffr": 48.742
   },
   {
    "time_s": 12.9,
    "dry_peak_one_engine": 49.812,
    "dry_peak_western_line": 48.94,
-   "high_solar": 48.69,
-   "high_solar_ffr": 49.376
+   "high_solar": 50.173,
+   "high_solar_ffr": 48.756
   },
   {
    "time_s": 13.0,
    "dry_peak_one_engine": 49.819,
    "dry_peak_western_line": 48.958,
-   "high_solar": 48.698,
-   "high_solar_ffr": 49.38
+   "high_solar": 50.167,
+   "high_solar_ffr": 48.77
   },
   {
    "time_s": 13.1,
    "dry_peak_one_engine": 49.827,
    "dry_peak_western_line": 48.976,
-   "high_solar": 48.705,
-   "high_solar_ffr": 49.384
+   "high_solar": 50.16,
+   "high_solar_ffr": 48.784
   },
   {
    "time_s": 13.2,
    "dry_peak_one_engine": 49.835,
    "dry_peak_western_line": 48.995,
-   "high_solar": 48.713,
-   "high_solar_ffr": 49.388
+   "high_solar": 50.153,
+   "high_solar_ffr": 48.798
   },
   {
    "time_s": 13.3,
    "dry_peak_one_engine": 49.843,
    "dry_peak_western_line": 49.013,
-   "high_solar": 48.72,
-   "high_solar_ffr": 49.393
+   "high_solar": 50.146,
+   "high_solar_ffr": 48.813
   },
   {
    "time_s": 13.4,
    "dry_peak_one_engine": 49.851,
    "dry_peak_western_line": 49.032,
-   "high_solar": 48.727,
-   "high_solar_ffr": 49.397
+   "high_solar": 50.138,
+   "high_solar_ffr": 48.827
   },
   {
    "time_s": 13.5,
    "dry_peak_one_engine": 49.859,
    "dry_peak_western_line": 49.051,
-   "high_solar": 48.734,
-   "high_solar_ffr": 49.401
+   "high_solar": 50.131,
+   "high_solar_ffr": 48.841
   },
   {
    "time_s": 13.6,
    "dry_peak_one_engine": 49.868,
    "dry_peak_western_line": 49.07,
-   "high_solar": 48.741,
-   "high_solar_ffr": 49.405
+   "high_solar": 50.122,
+   "high_solar_ffr": 48.856
   },
   {
    "time_s": 13.7,
    "dry_peak_one_engine": 49.876,
    "dry_peak_western_line": 49.09,
-   "high_solar": 48.748,
-   "high_solar_ffr": 49.409
+   "high_solar": 50.114,
+   "high_solar_ffr": 48.87
   },
   {
    "time_s": 13.8,
    "dry_peak_one_engine": 49.885,
    "dry_peak_western_line": 49.109,
-   "high_solar": 48.755,
-   "high_solar_ffr": 49.414
+   "high_solar": 50.106,
+   "high_solar_ffr": 48.885
   },
   {
    "time_s": 13.9,
    "dry_peak_one_engine": 49.894,
    "dry_peak_western_line": 49.129,
-   "high_solar": 48.762,
-   "high_solar_ffr": 49.418
+   "high_solar": 50.098,
+   "high_solar_ffr": 48.899
   },
   {
    "time_s": 14.0,
    "dry_peak_one_engine": 49.903,
    "dry_peak_western_line": 49.149,
-   "high_solar": 48.769,
-   "high_solar_ffr": 49.422
+   "high_solar": 50.09,
+   "high_solar_ffr": 48.914
   },
   {
    "time_s": 14.1,
    "dry_peak_one_engine": 49.912,
    "dry_peak_western_line": 49.169,
-   "high_solar": 48.775,
-   "high_solar_ffr": 49.427
+   "high_solar": 50.081,
+   "high_solar_ffr": 48.929
   },
   {
    "time_s": 14.2,
    "dry_peak_one_engine": 49.922,
    "dry_peak_western_line": 49.189,
-   "high_solar": 48.782,
-   "high_solar_ffr": 49.431
+   "high_solar": 50.074,
+   "high_solar_ffr": 48.943
   },
   {
    "time_s": 14.3,
    "dry_peak_one_engine": 49.931,
    "dry_peak_western_line": 49.21,
-   "high_solar": 48.788,
-   "high_solar_ffr": 49.435
+   "high_solar": 50.066,
+   "high_solar_ffr": 48.958
   },
   {
    "time_s": 14.4,
    "dry_peak_one_engine": 49.94,
    "dry_peak_western_line": 49.23,
-   "high_solar": 48.795,
-   "high_solar_ffr": 49.44
+   "high_solar": 50.058,
+   "high_solar_ffr": 48.973
   },
   {
    "time_s": 14.5,
    "dry_peak_one_engine": 49.95,
    "dry_peak_western_line": 49.251,
-   "high_solar": 48.801,
-   "high_solar_ffr": 49.444
+   "high_solar": 50.051,
+   "high_solar_ffr": 48.987
   },
   {
    "time_s": 14.6,
    "dry_peak_one_engine": 49.959,
    "dry_peak_western_line": 49.272,
-   "high_solar": 48.807,
-   "high_solar_ffr": 49.449
+   "high_solar": 50.044,
+   "high_solar_ffr": 49.002
   },
   {
    "time_s": 14.7,
    "dry_peak_one_engine": 49.969,
    "dry_peak_western_line": 49.293,
-   "high_solar": 48.814,
-   "high_solar_ffr": 49.453
+   "high_solar": 50.038,
+   "high_solar_ffr": 49.017
   },
   {
    "time_s": 14.8,
    "dry_peak_one_engine": 49.978,
    "dry_peak_western_line": 49.314,
-   "high_solar": 48.82,
-   "high_solar_ffr": 49.458
+   "high_solar": 50.032,
+   "high_solar_ffr": 49.032
   },
   {
    "time_s": 14.9,
    "dry_peak_one_engine": 49.988,
    "dry_peak_western_line": 49.336,
-   "high_solar": 48.826,
-   "high_solar_ffr": 49.462
+   "high_solar": 50.026,
+   "high_solar_ffr": 49.047
   },
   {
    "time_s": 15.0,
    "dry_peak_one_engine": 49.997,
    "dry_peak_western_line": 49.358,
-   "high_solar": 48.832,
-   "high_solar_ffr": 49.466
+   "high_solar": 50.02,
+   "high_solar_ffr": 49.062
   },
   {
    "time_s": 15.1,
    "dry_peak_one_engine": 50.007,
    "dry_peak_western_line": 49.379,
-   "high_solar": 48.838,
-   "high_solar_ffr": 49.471
+   "high_solar": 50.015,
+   "high_solar_ffr": 49.076
   },
   {
    "time_s": 15.2,
    "dry_peak_one_engine": 50.017,
    "dry_peak_western_line": 49.401,
-   "high_solar": 48.844,
-   "high_solar_ffr": 49.476
+   "high_solar": 50.01,
+   "high_solar_ffr": 49.091
   },
   {
    "time_s": 15.3,
    "dry_peak_one_engine": 50.026,
    "dry_peak_western_line": 49.423,
-   "high_solar": 48.85,
-   "high_solar_ffr": 49.48
+   "high_solar": 50.005,
+   "high_solar_ffr": 49.105
   },
   {
    "time_s": 15.4,
    "dry_peak_one_engine": 50.035,
    "dry_peak_western_line": 49.446,
-   "high_solar": 48.856,
-   "high_solar_ffr": 49.485
+   "high_solar": 50.001,
+   "high_solar_ffr": 49.119
   },
   {
    "time_s": 15.5,
    "dry_peak_one_engine": 50.045,
    "dry_peak_western_line": 49.468,
-   "high_solar": 48.862,
-   "high_solar_ffr": 49.489
+   "high_solar": 49.997,
+   "high_solar_ffr": 49.133
   },
   {
    "time_s": 15.6,
    "dry_peak_one_engine": 50.054,
    "dry_peak_western_line": 49.491,
-   "high_solar": 48.868,
-   "high_solar_ffr": 49.494
+   "high_solar": 49.994,
+   "high_solar_ffr": 49.146
   },
   {
    "time_s": 15.7,
    "dry_peak_one_engine": 50.063,
    "dry_peak_western_line": 49.513,
-   "high_solar": 48.874,
-   "high_solar_ffr": 49.499
+   "high_solar": 49.991,
+   "high_solar_ffr": 49.158
   },
   {
    "time_s": 15.8,
    "dry_peak_one_engine": 50.072,
    "dry_peak_western_line": 49.536,
-   "high_solar": 48.88,
-   "high_solar_ffr": 49.503
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.171
   },
   {
    "time_s": 15.9,
    "dry_peak_one_engine": 50.08,
    "dry_peak_western_line": 49.559,
-   "high_solar": 48.885,
-   "high_solar_ffr": 49.508
+   "high_solar": 49.985,
+   "high_solar_ffr": 49.183
   },
   {
    "time_s": 16.0,
    "dry_peak_one_engine": 50.089,
    "dry_peak_western_line": 49.582,
-   "high_solar": 48.891,
-   "high_solar_ffr": 49.513
+   "high_solar": 49.983,
+   "high_solar_ffr": 49.194
   },
   {
    "time_s": 16.1,
    "dry_peak_one_engine": 50.097,
    "dry_peak_western_line": 49.606,
-   "high_solar": 48.897,
-   "high_solar_ffr": 49.517
+   "high_solar": 49.981,
+   "high_solar_ffr": 49.205
   },
   {
    "time_s": 16.2,
    "dry_peak_one_engine": 50.105,
    "dry_peak_western_line": 49.629,
-   "high_solar": 48.903,
-   "high_solar_ffr": 49.522
+   "high_solar": 49.979,
+   "high_solar_ffr": 49.216
   },
   {
    "time_s": 16.3,
    "dry_peak_one_engine": 50.113,
    "dry_peak_western_line": 49.653,
-   "high_solar": 48.909,
-   "high_solar_ffr": 49.527
+   "high_solar": 49.978,
+   "high_solar_ffr": 49.226
   },
   {
    "time_s": 16.4,
    "dry_peak_one_engine": 50.12,
    "dry_peak_western_line": 49.676,
-   "high_solar": 48.914,
-   "high_solar_ffr": 49.531
+   "high_solar": 49.977,
+   "high_solar_ffr": 49.235
   },
   {
    "time_s": 16.5,
    "dry_peak_one_engine": 50.128,
    "dry_peak_western_line": 49.7,
-   "high_solar": 48.92,
-   "high_solar_ffr": 49.536
+   "high_solar": 49.976,
+   "high_solar_ffr": 49.244
   },
   {
    "time_s": 16.6,
    "dry_peak_one_engine": 50.135,
    "dry_peak_western_line": 49.724,
-   "high_solar": 48.926,
-   "high_solar_ffr": 49.541
+   "high_solar": 49.975,
+   "high_solar_ffr": 49.253
   },
   {
    "time_s": 16.7,
    "dry_peak_one_engine": 50.141,
    "dry_peak_western_line": 49.748,
-   "high_solar": 48.931,
-   "high_solar_ffr": 49.546
+   "high_solar": 49.975,
+   "high_solar_ffr": 49.261
   },
   {
    "time_s": 16.8,
    "dry_peak_one_engine": 50.147,
    "dry_peak_western_line": 49.772,
-   "high_solar": 48.937,
-   "high_solar_ffr": 49.55
+   "high_solar": 49.975,
+   "high_solar_ffr": 49.268
   },
   {
    "time_s": 16.9,
    "dry_peak_one_engine": 50.153,
    "dry_peak_western_line": 49.797,
-   "high_solar": 48.943,
-   "high_solar_ffr": 49.555
+   "high_solar": 49.975,
+   "high_solar_ffr": 49.275
   },
   {
    "time_s": 17.0,
    "dry_peak_one_engine": 50.159,
    "dry_peak_western_line": 49.821,
-   "high_solar": 48.948,
-   "high_solar_ffr": 49.56
+   "high_solar": 49.975,
+   "high_solar_ffr": 49.282
   },
   {
    "time_s": 17.1,
    "dry_peak_one_engine": 50.164,
    "dry_peak_western_line": 49.845,
-   "high_solar": 48.954,
-   "high_solar_ffr": 49.565
+   "high_solar": 49.975,
+   "high_solar_ffr": 49.288
   },
   {
    "time_s": 17.2,
    "dry_peak_one_engine": 50.169,
    "dry_peak_western_line": 49.87,
-   "high_solar": 48.96,
-   "high_solar_ffr": 49.57
+   "high_solar": 49.976,
+   "high_solar_ffr": 49.294
   },
   {
    "time_s": 17.3,
    "dry_peak_one_engine": 50.174,
    "dry_peak_western_line": 49.894,
-   "high_solar": 48.965,
-   "high_solar_ffr": 49.575
+   "high_solar": 49.976,
+   "high_solar_ffr": 49.299
   },
   {
    "time_s": 17.4,
    "dry_peak_one_engine": 50.178,
    "dry_peak_western_line": 49.919,
-   "high_solar": 48.971,
-   "high_solar_ffr": 49.58
+   "high_solar": 49.977,
+   "high_solar_ffr": 49.304
   },
   {
    "time_s": 17.5,
    "dry_peak_one_engine": 50.182,
    "dry_peak_western_line": 49.943,
-   "high_solar": 48.976,
-   "high_solar_ffr": 49.584
+   "high_solar": 49.978,
+   "high_solar_ffr": 49.308
   },
   {
    "time_s": 17.6,
    "dry_peak_one_engine": 50.185,
    "dry_peak_western_line": 49.967,
-   "high_solar": 48.982,
-   "high_solar_ffr": 49.589
+   "high_solar": 49.979,
+   "high_solar_ffr": 49.313
   },
   {
    "time_s": 17.7,
    "dry_peak_one_engine": 50.188,
    "dry_peak_western_line": 49.991,
-   "high_solar": 48.988,
-   "high_solar_ffr": 49.594
+   "high_solar": 49.979,
+   "high_solar_ffr": 49.316
   },
   {
    "time_s": 17.8,
    "dry_peak_one_engine": 50.191,
    "dry_peak_western_line": 50.015,
-   "high_solar": 48.993,
-   "high_solar_ffr": 49.599
+   "high_solar": 49.98,
+   "high_solar_ffr": 49.32
   },
   {
    "time_s": 17.9,
    "dry_peak_one_engine": 50.194,
    "dry_peak_western_line": 50.038,
-   "high_solar": 48.999,
-   "high_solar_ffr": 49.604
+   "high_solar": 49.981,
+   "high_solar_ffr": 49.323
   },
   {
    "time_s": 18.0,
    "dry_peak_one_engine": 50.196,
    "dry_peak_western_line": 50.062,
-   "high_solar": 49.005,
-   "high_solar_ffr": 49.609
+   "high_solar": 49.982,
+   "high_solar_ffr": 49.325
   },
   {
    "time_s": 18.1,
    "dry_peak_one_engine": 50.197,
    "dry_peak_western_line": 50.085,
-   "high_solar": 49.01,
-   "high_solar_ffr": 49.614
+   "high_solar": 49.983,
+   "high_solar_ffr": 49.328
   },
   {
    "time_s": 18.2,
    "dry_peak_one_engine": 50.199,
    "dry_peak_western_line": 50.108,
-   "high_solar": 49.016,
-   "high_solar_ffr": 49.619
+   "high_solar": 49.984,
+   "high_solar_ffr": 49.33
   },
   {
    "time_s": 18.3,
    "dry_peak_one_engine": 50.2,
    "dry_peak_western_line": 50.13,
-   "high_solar": 49.021,
-   "high_solar_ffr": 49.624
+   "high_solar": 49.985,
+   "high_solar_ffr": 49.332
   },
   {
    "time_s": 18.4,
    "dry_peak_one_engine": 50.201,
    "dry_peak_western_line": 50.153,
-   "high_solar": 49.027,
-   "high_solar_ffr": 49.629
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.334
   },
   {
    "time_s": 18.5,
    "dry_peak_one_engine": 50.201,
    "dry_peak_western_line": 50.174,
-   "high_solar": 49.033,
-   "high_solar_ffr": 49.634
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.336
   },
   {
    "time_s": 18.6,
    "dry_peak_one_engine": 50.201,
    "dry_peak_western_line": 50.196,
-   "high_solar": 49.038,
-   "high_solar_ffr": 49.639
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.338
   },
   {
    "time_s": 18.7,
    "dry_peak_one_engine": 50.201,
    "dry_peak_western_line": 50.217,
-   "high_solar": 49.044,
-   "high_solar_ffr": 49.644
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.339
   },
   {
    "time_s": 18.8,
    "dry_peak_one_engine": 50.2,
    "dry_peak_western_line": 50.238,
-   "high_solar": 49.049,
-   "high_solar_ffr": 49.649
+   "high_solar": 49.989,
+   "high_solar_ffr": 49.341
   },
   {
    "time_s": 18.9,
    "dry_peak_one_engine": 50.2,
    "dry_peak_western_line": 50.258,
-   "high_solar": 49.055,
-   "high_solar_ffr": 49.654
+   "high_solar": 49.99,
+   "high_solar_ffr": 49.342
   },
   {
    "time_s": 19.0,
    "dry_peak_one_engine": 50.199,
    "dry_peak_western_line": 50.277,
-   "high_solar": 49.061,
-   "high_solar_ffr": 49.659
+   "high_solar": 49.99,
+   "high_solar_ffr": 49.343
   },
   {
    "time_s": 19.1,
    "dry_peak_one_engine": 50.197,
    "dry_peak_western_line": 50.297,
-   "high_solar": 49.066,
-   "high_solar_ffr": 49.664
+   "high_solar": 49.991,
+   "high_solar_ffr": 49.345
   },
   {
    "time_s": 19.2,
    "dry_peak_one_engine": 50.196,
    "dry_peak_western_line": 50.316,
-   "high_solar": 49.072,
-   "high_solar_ffr": 49.669
+   "high_solar": 49.991,
+   "high_solar_ffr": 49.346
   },
   {
    "time_s": 19.3,
    "dry_peak_one_engine": 50.194,
    "dry_peak_western_line": 50.334,
-   "high_solar": 49.078,
-   "high_solar_ffr": 49.675
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.347
   },
   {
    "time_s": 19.4,
    "dry_peak_one_engine": 50.192,
    "dry_peak_western_line": 50.352,
-   "high_solar": 49.083,
-   "high_solar_ffr": 49.68
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.349
   },
   {
    "time_s": 19.5,
    "dry_peak_one_engine": 50.189,
    "dry_peak_western_line": 50.369,
-   "high_solar": 49.089,
-   "high_solar_ffr": 49.685
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.35
   },
   {
    "time_s": 19.6,
    "dry_peak_one_engine": 50.186,
    "dry_peak_western_line": 50.385,
-   "high_solar": 49.094,
-   "high_solar_ffr": 49.69
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.351
   },
   {
    "time_s": 19.7,
    "dry_peak_one_engine": 50.184,
    "dry_peak_western_line": 50.402,
-   "high_solar": 49.1,
-   "high_solar_ffr": 49.695
+   "high_solar": 49.993,
+   "high_solar_ffr": 49.353
   },
   {
    "time_s": 19.8,
    "dry_peak_one_engine": 50.181,
    "dry_peak_western_line": 50.417,
-   "high_solar": 49.106,
-   "high_solar_ffr": 49.7
+   "high_solar": 49.993,
+   "high_solar_ffr": 49.354
   },
   {
    "time_s": 19.9,
    "dry_peak_one_engine": 50.177,
    "dry_peak_western_line": 50.432,
-   "high_solar": 49.111,
-   "high_solar_ffr": 49.705
+   "high_solar": 49.993,
+   "high_solar_ffr": 49.356
   },
   {
    "time_s": 20.0,
    "dry_peak_one_engine": 50.174,
    "dry_peak_western_line": 50.447,
-   "high_solar": 49.117,
-   "high_solar_ffr": 49.71
+   "high_solar": 49.993,
+   "high_solar_ffr": 49.357
   },
   {
    "time_s": 20.1,
    "dry_peak_one_engine": 50.17,
    "dry_peak_western_line": 50.46,
-   "high_solar": 49.123,
-   "high_solar_ffr": 49.716
+   "high_solar": 49.993,
+   "high_solar_ffr": 49.359
   },
   {
    "time_s": 20.2,
    "dry_peak_one_engine": 50.166,
    "dry_peak_western_line": 50.474,
-   "high_solar": 49.128,
-   "high_solar_ffr": 49.721
+   "high_solar": 49.993,
+   "high_solar_ffr": 49.36
   },
   {
    "time_s": 20.3,
    "dry_peak_one_engine": 50.162,
    "dry_peak_western_line": 50.487,
-   "high_solar": 49.134,
-   "high_solar_ffr": 49.726
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.362
   },
   {
    "time_s": 20.4,
    "dry_peak_one_engine": 50.158,
    "dry_peak_western_line": 50.499,
-   "high_solar": 49.14,
-   "high_solar_ffr": 49.731
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.364
   },
   {
    "time_s": 20.5,
    "dry_peak_one_engine": 50.154,
    "dry_peak_western_line": 50.51,
-   "high_solar": 49.145,
-   "high_solar_ffr": 49.736
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.366
   },
   {
    "time_s": 20.6,
    "dry_peak_one_engine": 50.149,
    "dry_peak_western_line": 50.521,
-   "high_solar": 49.151,
-   "high_solar_ffr": 49.74
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.368
   },
   {
    "time_s": 20.7,
    "dry_peak_one_engine": 50.144,
    "dry_peak_western_line": 50.532,
-   "high_solar": 49.157,
-   "high_solar_ffr": 49.745
+   "high_solar": 49.992,
+   "high_solar_ffr": 49.369
   },
   {
    "time_s": 20.8,
    "dry_peak_one_engine": 50.14,
    "dry_peak_western_line": 50.541,
-   "high_solar": 49.162,
-   "high_solar_ffr": 49.749
+   "high_solar": 49.991,
+   "high_solar_ffr": 49.371
   },
   {
    "time_s": 20.9,
    "dry_peak_one_engine": 50.135,
    "dry_peak_western_line": 50.551,
-   "high_solar": 49.168,
-   "high_solar_ffr": 49.754
+   "high_solar": 49.991,
+   "high_solar_ffr": 49.373
   },
   {
    "time_s": 21.0,
    "dry_peak_one_engine": 50.13,
    "dry_peak_western_line": 50.559,
-   "high_solar": 49.174,
-   "high_solar_ffr": 49.758
+   "high_solar": 49.991,
+   "high_solar_ffr": 49.376
   },
   {
    "time_s": 21.1,
    "dry_peak_one_engine": 50.124,
    "dry_peak_western_line": 50.567,
-   "high_solar": 49.18,
-   "high_solar_ffr": 49.762
+   "high_solar": 49.99,
+   "high_solar_ffr": 49.378
   },
   {
    "time_s": 21.2,
    "dry_peak_one_engine": 50.119,
    "dry_peak_western_line": 50.575,
-   "high_solar": 49.185,
-   "high_solar_ffr": 49.766
+   "high_solar": 49.99,
+   "high_solar_ffr": 49.38
   },
   {
    "time_s": 21.3,
    "dry_peak_one_engine": 50.114,
    "dry_peak_western_line": 50.581,
-   "high_solar": 49.191,
-   "high_solar_ffr": 49.77
+   "high_solar": 49.99,
+   "high_solar_ffr": 49.382
   },
   {
    "time_s": 21.4,
    "dry_peak_one_engine": 50.108,
    "dry_peak_western_line": 50.588,
-   "high_solar": 49.197,
-   "high_solar_ffr": 49.774
+   "high_solar": 49.99,
+   "high_solar_ffr": 49.384
   },
   {
    "time_s": 21.5,
    "dry_peak_one_engine": 50.103,
    "dry_peak_western_line": 50.593,
-   "high_solar": 49.202,
-   "high_solar_ffr": 49.778
+   "high_solar": 49.989,
+   "high_solar_ffr": 49.387
   },
   {
    "time_s": 21.6,
    "dry_peak_one_engine": 50.097,
    "dry_peak_western_line": 50.598,
-   "high_solar": 49.208,
-   "high_solar_ffr": 49.781
+   "high_solar": 49.989,
+   "high_solar_ffr": 49.389
   },
   {
    "time_s": 21.7,
    "dry_peak_one_engine": 50.092,
    "dry_peak_western_line": 50.603,
-   "high_solar": 49.214,
-   "high_solar_ffr": 49.785
+   "high_solar": 49.989,
+   "high_solar_ffr": 49.391
   },
   {
    "time_s": 21.8,
    "dry_peak_one_engine": 50.086,
    "dry_peak_western_line": 50.607,
-   "high_solar": 49.22,
-   "high_solar_ffr": 49.788
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.394
   },
   {
    "time_s": 21.9,
    "dry_peak_one_engine": 50.08,
    "dry_peak_western_line": 50.61,
-   "high_solar": 49.225,
-   "high_solar_ffr": 49.791
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.396
   },
   {
    "time_s": 22.0,
    "dry_peak_one_engine": 50.074,
    "dry_peak_western_line": 50.613,
-   "high_solar": 49.231,
-   "high_solar_ffr": 49.794
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.399
   },
   {
    "time_s": 22.1,
    "dry_peak_one_engine": 50.068,
    "dry_peak_western_line": 50.615,
-   "high_solar": 49.237,
-   "high_solar_ffr": 49.797
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.401
   },
   {
    "time_s": 22.2,
    "dry_peak_one_engine": 50.062,
    "dry_peak_western_line": 50.616,
-   "high_solar": 49.243,
-   "high_solar_ffr": 49.799
+   "high_solar": 49.988,
+   "high_solar_ffr": 49.404
   },
   {
    "time_s": 22.3,
    "dry_peak_one_engine": 50.056,
    "dry_peak_western_line": 50.617,
-   "high_solar": 49.248,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.406
   },
   {
    "time_s": 22.4,
    "dry_peak_one_engine": 50.05,
    "dry_peak_western_line": 50.618,
-   "high_solar": 49.254,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.409
   },
   {
    "time_s": 22.5,
    "dry_peak_one_engine": 50.044,
    "dry_peak_western_line": 50.618,
-   "high_solar": 49.26,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.411
   },
   {
    "time_s": 22.6,
    "dry_peak_one_engine": 50.038,
    "dry_peak_western_line": 50.617,
-   "high_solar": 49.266,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.414
   },
   {
    "time_s": 22.7,
    "dry_peak_one_engine": 50.032,
    "dry_peak_western_line": 50.616,
-   "high_solar": 49.272,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.417
   },
   {
    "time_s": 22.8,
    "dry_peak_one_engine": 50.026,
    "dry_peak_western_line": 50.614,
-   "high_solar": 49.277,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.419
   },
   {
    "time_s": 22.9,
    "dry_peak_one_engine": 50.02,
    "dry_peak_western_line": 50.612,
-   "high_solar": 49.283,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.422
   },
   {
    "time_s": 23.0,
    "dry_peak_one_engine": 50.014,
    "dry_peak_western_line": 50.609,
-   "high_solar": 49.289,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.425
   },
   {
    "time_s": 23.1,
    "dry_peak_one_engine": 50.008,
    "dry_peak_western_line": 50.606,
-   "high_solar": 49.295,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.427
   },
   {
    "time_s": 23.2,
    "dry_peak_one_engine": 50.002,
    "dry_peak_western_line": 50.602,
-   "high_solar": 49.3,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.43
   },
   {
    "time_s": 23.3,
    "dry_peak_one_engine": 49.996,
    "dry_peak_western_line": 50.597,
-   "high_solar": 49.306,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.433
   },
   {
    "time_s": 23.4,
    "dry_peak_one_engine": 49.99,
    "dry_peak_western_line": 50.592,
-   "high_solar": 49.312,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.435
   },
   {
    "time_s": 23.5,
    "dry_peak_one_engine": 49.984,
    "dry_peak_western_line": 50.587,
-   "high_solar": 49.318,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.438
   },
   {
    "time_s": 23.6,
    "dry_peak_one_engine": 49.978,
    "dry_peak_western_line": 50.581,
-   "high_solar": 49.324,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.441
   },
   {
    "time_s": 23.7,
    "dry_peak_one_engine": 49.972,
    "dry_peak_western_line": 50.574,
-   "high_solar": 49.33,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.444
   },
   {
    "time_s": 23.8,
    "dry_peak_one_engine": 49.967,
    "dry_peak_western_line": 50.567,
-   "high_solar": 49.335,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.446
   },
   {
    "time_s": 23.9,
    "dry_peak_one_engine": 49.961,
    "dry_peak_western_line": 50.56,
-   "high_solar": 49.341,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.449
   },
   {
    "time_s": 24.0,
    "dry_peak_one_engine": 49.956,
    "dry_peak_western_line": 50.552,
-   "high_solar": 49.347,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.452
   },
   {
    "time_s": 24.1,
    "dry_peak_one_engine": 49.95,
    "dry_peak_western_line": 50.544,
-   "high_solar": 49.353,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.454
   },
   {
    "time_s": 24.2,
    "dry_peak_one_engine": 49.945,
    "dry_peak_western_line": 50.535,
-   "high_solar": 49.359,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.457
   },
   {
    "time_s": 24.3,
    "dry_peak_one_engine": 49.94,
    "dry_peak_western_line": 50.526,
-   "high_solar": 49.365,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.46
   },
   {
    "time_s": 24.4,
    "dry_peak_one_engine": 49.935,
    "dry_peak_western_line": 50.517,
-   "high_solar": 49.371,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.463
   },
   {
    "time_s": 24.5,
    "dry_peak_one_engine": 49.929,
    "dry_peak_western_line": 50.507,
-   "high_solar": 49.376,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.465
   },
   {
    "time_s": 24.6,
    "dry_peak_one_engine": 49.925,
    "dry_peak_western_line": 50.497,
-   "high_solar": 49.382,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.468
   },
   {
    "time_s": 24.7,
    "dry_peak_one_engine": 49.92,
    "dry_peak_western_line": 50.487,
-   "high_solar": 49.388,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.471
   },
   {
    "time_s": 24.8,
    "dry_peak_one_engine": 49.915,
    "dry_peak_western_line": 50.477,
-   "high_solar": 49.394,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.473
   },
   {
    "time_s": 24.9,
    "dry_peak_one_engine": 49.91,
    "dry_peak_western_line": 50.466,
-   "high_solar": 49.4,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.476
   },
   {
    "time_s": 25.0,
    "dry_peak_one_engine": 49.906,
    "dry_peak_western_line": 50.455,
-   "high_solar": 49.406,
-   "high_solar_ffr": 49.802
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.479
   },
   {
    "time_s": 25.1,
    "dry_peak_one_engine": 49.901,
    "dry_peak_western_line": 50.443,
-   "high_solar": 49.412,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.482
   },
   {
    "time_s": 25.2,
    "dry_peak_one_engine": 49.897,
    "dry_peak_western_line": 50.432,
-   "high_solar": 49.418,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.484
   },
   {
    "time_s": 25.3,
    "dry_peak_one_engine": 49.893,
    "dry_peak_western_line": 50.42,
-   "high_solar": 49.423,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.487
   },
   {
    "time_s": 25.4,
    "dry_peak_one_engine": 49.889,
    "dry_peak_western_line": 50.408,
-   "high_solar": 49.429,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.49
   },
   {
    "time_s": 25.5,
    "dry_peak_one_engine": 49.885,
    "dry_peak_western_line": 50.396,
-   "high_solar": 49.435,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.492
   },
   {
    "time_s": 25.6,
    "dry_peak_one_engine": 49.881,
    "dry_peak_western_line": 50.384,
-   "high_solar": 49.441,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.495
   },
   {
    "time_s": 25.7,
    "dry_peak_one_engine": 49.877,
    "dry_peak_western_line": 50.372,
-   "high_solar": 49.447,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.498
   },
   {
    "time_s": 25.8,
    "dry_peak_one_engine": 49.873,
    "dry_peak_western_line": 50.359,
-   "high_solar": 49.453,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.5
   },
   {
    "time_s": 25.9,
    "dry_peak_one_engine": 49.87,
    "dry_peak_western_line": 50.346,
-   "high_solar": 49.459,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.503
   },
   {
    "time_s": 26.0,
    "dry_peak_one_engine": 49.866,
    "dry_peak_western_line": 50.334,
-   "high_solar": 49.465,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.506
   },
   {
    "time_s": 26.1,
    "dry_peak_one_engine": 49.863,
    "dry_peak_western_line": 50.321,
-   "high_solar": 49.471,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.508
   },
   {
    "time_s": 26.2,
    "dry_peak_one_engine": 49.86,
    "dry_peak_western_line": 50.308,
-   "high_solar": 49.477,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.511
   },
   {
    "time_s": 26.3,
    "dry_peak_one_engine": 49.857,
    "dry_peak_western_line": 50.294,
-   "high_solar": 49.483,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.514
   },
   {
    "time_s": 26.4,
    "dry_peak_one_engine": 49.854,
    "dry_peak_western_line": 50.281,
-   "high_solar": 49.489,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.516
   },
   {
    "time_s": 26.5,
    "dry_peak_one_engine": 49.851,
    "dry_peak_western_line": 50.268,
-   "high_solar": 49.494,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.519
   },
   {
    "time_s": 26.6,
    "dry_peak_one_engine": 49.849,
    "dry_peak_western_line": 50.254,
-   "high_solar": 49.5,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.522
   },
   {
    "time_s": 26.7,
    "dry_peak_one_engine": 49.846,
    "dry_peak_western_line": 50.241,
-   "high_solar": 49.506,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.525
   },
   {
    "time_s": 26.8,
    "dry_peak_one_engine": 49.844,
    "dry_peak_western_line": 50.227,
-   "high_solar": 49.512,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.527
   },
   {
    "time_s": 26.9,
    "dry_peak_one_engine": 49.842,
    "dry_peak_western_line": 50.213,
-   "high_solar": 49.518,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.53
   },
   {
    "time_s": 27.0,
    "dry_peak_one_engine": 49.84,
    "dry_peak_western_line": 50.199,
-   "high_solar": 49.524,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.533
   },
   {
    "time_s": 27.1,
    "dry_peak_one_engine": 49.838,
    "dry_peak_western_line": 50.185,
-   "high_solar": 49.53,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.535
   },
   {
    "time_s": 27.2,
    "dry_peak_one_engine": 49.836,
    "dry_peak_western_line": 50.171,
-   "high_solar": 49.536,
-   "high_solar_ffr": 49.801
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.538
   },
   {
    "time_s": 27.3,
    "dry_peak_one_engine": 49.835,
    "dry_peak_western_line": 50.157,
-   "high_solar": 49.542,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.541
   },
   {
    "time_s": 27.4,
    "dry_peak_one_engine": 49.833,
    "dry_peak_western_line": 50.143,
-   "high_solar": 49.548,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.543
   },
   {
    "time_s": 27.5,
    "dry_peak_one_engine": 49.832,
    "dry_peak_western_line": 50.128,
-   "high_solar": 49.554,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.546
   },
   {
    "time_s": 27.6,
    "dry_peak_one_engine": 49.831,
    "dry_peak_western_line": 50.114,
-   "high_solar": 49.56,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.549
   },
   {
    "time_s": 27.7,
    "dry_peak_one_engine": 49.83,
    "dry_peak_western_line": 50.099,
-   "high_solar": 49.566,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.551
   },
   {
    "time_s": 27.8,
    "dry_peak_one_engine": 49.829,
    "dry_peak_western_line": 50.085,
-   "high_solar": 49.572,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.987,
+   "high_solar_ffr": 49.554
   },
   {
    "time_s": 27.9,
    "dry_peak_one_engine": 49.829,
    "dry_peak_western_line": 50.07,
-   "high_solar": 49.578,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.557
   },
   {
    "time_s": 28.0,
    "dry_peak_one_engine": 49.828,
    "dry_peak_western_line": 50.056,
-   "high_solar": 49.583,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.559
   },
   {
    "time_s": 28.1,
    "dry_peak_one_engine": 49.828,
    "dry_peak_western_line": 50.041,
-   "high_solar": 49.589,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.562
   },
   {
    "time_s": 28.2,
    "dry_peak_one_engine": 49.828,
    "dry_peak_western_line": 50.026,
-   "high_solar": 49.594,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.564
   },
   {
    "time_s": 28.3,
    "dry_peak_one_engine": 49.828,
    "dry_peak_western_line": 50.011,
-   "high_solar": 49.6,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.567
   },
   {
    "time_s": 28.4,
    "dry_peak_one_engine": 49.828,
    "dry_peak_western_line": 49.996,
-   "high_solar": 49.605,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.569
   },
   {
    "time_s": 28.5,
    "dry_peak_one_engine": 49.828,
    "dry_peak_western_line": 49.981,
-   "high_solar": 49.61,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.571
   },
   {
    "time_s": 28.6,
    "dry_peak_one_engine": 49.829,
    "dry_peak_western_line": 49.966,
-   "high_solar": 49.615,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.574
   },
   {
    "time_s": 28.7,
    "dry_peak_one_engine": 49.83,
    "dry_peak_western_line": 49.951,
-   "high_solar": 49.62,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.576
   },
   {
    "time_s": 28.8,
    "dry_peak_one_engine": 49.831,
    "dry_peak_western_line": 49.936,
-   "high_solar": 49.625,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.578
   },
   {
    "time_s": 28.9,
    "dry_peak_one_engine": 49.832,
    "dry_peak_western_line": 49.921,
-   "high_solar": 49.629,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.58
   },
   {
    "time_s": 29.0,
    "dry_peak_one_engine": 49.833,
    "dry_peak_western_line": 49.906,
-   "high_solar": 49.634,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.581
   },
   {
    "time_s": 29.1,
    "dry_peak_one_engine": 49.835,
    "dry_peak_western_line": 49.891,
-   "high_solar": 49.638,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.583
   },
   {
    "time_s": 29.2,
    "dry_peak_one_engine": 49.836,
    "dry_peak_western_line": 49.876,
-   "high_solar": 49.642,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.585
   },
   {
    "time_s": 29.3,
    "dry_peak_one_engine": 49.838,
    "dry_peak_western_line": 49.862,
-   "high_solar": 49.646,
-   "high_solar_ffr": 49.8
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.586
   },
   {
    "time_s": 29.4,
    "dry_peak_one_engine": 49.84,
    "dry_peak_western_line": 49.848,
-   "high_solar": 49.65,
-   "high_solar_ffr": 49.799
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.587
   },
   {
    "time_s": 29.5,
    "dry_peak_one_engine": 49.842,
    "dry_peak_western_line": 49.834,
-   "high_solar": 49.654,
-   "high_solar_ffr": 49.799
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.589
   },
   {
    "time_s": 29.6,
    "dry_peak_one_engine": 49.845,
    "dry_peak_western_line": 49.82,
-   "high_solar": 49.657,
-   "high_solar_ffr": 49.799
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.59
   },
   {
    "time_s": 29.7,
    "dry_peak_one_engine": 49.847,
    "dry_peak_western_line": 49.806,
-   "high_solar": 49.661,
-   "high_solar_ffr": 49.799
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.591
   },
   {
    "time_s": 29.8,
    "dry_peak_one_engine": 49.85,
    "dry_peak_western_line": 49.793,
-   "high_solar": 49.664,
-   "high_solar_ffr": 49.798
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.592
   },
   {
    "time_s": 29.9,
    "dry_peak_one_engine": 49.853,
    "dry_peak_western_line": 49.78,
-   "high_solar": 49.667,
-   "high_solar_ffr": 49.798
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.593
   },
   {
    "time_s": 30.0,
    "dry_peak_one_engine": 49.856,
    "dry_peak_western_line": 49.767,
-   "high_solar": 49.67,
-   "high_solar_ffr": 49.798
+   "high_solar": 49.986,
+   "high_solar_ffr": 49.594
   }
  ],
  "converters": [
@@ -4046,7 +4046,7 @@
   "modelica": {
    "compiler": "rumoca 0.11.1",
    "cases": 4,
-   "largest_difference_hz": 0.0003
+   "largest_difference_hz": 0.0012
   },
   "simscape": {
    "cases": 18

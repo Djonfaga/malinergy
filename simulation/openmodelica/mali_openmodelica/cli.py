@@ -30,15 +30,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", default="results")
     parser.add_argument(
         "--studies",
-        default="inertia,frequency,minigrid,crosscheck,generate",
-        help="comma separated: inertia, frequency, minigrid, crosscheck, generate, all",
+        default="inertia,frequency,minigrid,generate,crosscheck",
+        help="comma separated: inertia, frequency, minigrid, generate, crosscheck, all",
     )
     parser.add_argument("--year", type=int, default=2024)
     args = parser.parse_args(argv)
 
     requested = {s.strip() for s in args.studies.split(",")}
     if "all" in requested:
-        requested = {"inertia", "frequency", "minigrid", "crosscheck", "generate"}
+        requested = {"inertia", "frequency", "minigrid", "generate", "crosscheck"}
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -76,18 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         frame.to_csv(out / "minigrid.csv", index=False)
         lines += ["## Village mini-grid", "", _table(frame), ""]
 
-    if "crosscheck" in requested:
-        print("\nModelica against the Python version")
-        outcome = cross_check(exchange)
-        print(f"  {outcome['status']}, {outcome.get('compiler') or outcome.get('note')}")
-        for row in outcome.get("frequency", []):
-            print(f"  {row}")
-        if "village" in outcome:
-            print(f"  {outcome['village']}")
-        (out / "cross_check.json").write_text(json.dumps(outcome, indent=2, ensure_ascii=False))
-        lines += ["## Modelica against the Python version", "", str(outcome["status"]), ""]
-        lines += [_table(pd.DataFrame(outcome.get("frequency", []))), ""]
-
+    # Before the comparison, which reads these files.
     if "generate" in requested:
         print("\nGenerating Modelica inputs")
         scripts = Path("modelica")
@@ -100,6 +89,18 @@ def main(argv: list[str] | None = None) -> int:
         profiles = village_profiles(year=args.year)
         table = write_village_profile_table(profiles, scripts / "village_profiles.txt")
         print(f"  {table}")
+
+    if "crosscheck" in requested:
+        print("\nModelica against the Python version")
+        outcome = cross_check(exchange)
+        print(f"  {outcome['status']}, {outcome.get('compiler') or outcome.get('note')}")
+        for row in outcome.get("frequency", []):
+            print(f"  {row}")
+        if "village" in outcome:
+            print(f"  {outcome['village']}")
+        (out / "cross_check.json").write_text(json.dumps(outcome, indent=2, ensure_ascii=False))
+        lines += ["## Modelica against the Python version", "", str(outcome["status"]), ""]
+        lines += [_table(pd.DataFrame(outcome.get("frequency", []))), ""]
 
     report = out / "report.md"
     report.write_text("\n".join(lines), encoding="utf-8")

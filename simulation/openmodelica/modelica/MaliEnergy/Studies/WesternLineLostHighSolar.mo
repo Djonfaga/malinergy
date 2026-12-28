@@ -4,9 +4,9 @@ model WesternLineLostHighSolar
   // Written by mali_openmodelica.generate from build/mali_case.json.
   extends MaliEnergy.Systems.InterconnectedFrequency(
     Sbase = 500000000.0,
-    Hsys = 0.33168,
+    Hsys = 0.545424,
     Pdemand = 455220000.0,
-    Phydro = 20590000.0,
+    Phydro = 9800000.0,
     Pthermal = 0.0,
     Psolar = 250000000.0,
     Pimport = 195420000.0,

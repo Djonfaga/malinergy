@@ -20,7 +20,7 @@ measured, derived or estimated is written beside every row of the tables in
 | Security | One single line carries the west of the country to the capital | without the line from Manantali to Kita 130 MW cannot be served, 23 % of the demand at the peak | no second circuit exists; the mapped route shows one | derived |
 | Security | Fewer than half of the single outages pass without consequences | of 44 lines and transformers, 18 can fail unnoticed, 21 cut customers off, 4 overload something else and 1 leaves no stable state | the number of transformers in each substation, which is partly estimated | modelled |
 | Dynamics | Losing the western line brings the grid close to a collapse | the frequency falls by 3.1 to 4.4 Hz per second and only automatic cuts of 135 to 181 MW stop it at 47.5 to 48.2 Hz | the inertia of the engines and the settings of the relays, both estimated | modelled |
-| Dynamics | Solar plants that keep a tenth in reserve can catch part of such a fall | with 250 MW of solar near Bamako the automatic cuts shrink from 159 to 137 MW | the reserve of 10 % and the speed of the inverters | modelled |
+| Dynamics | Solar plants that keep a tenth in reserve can catch part of such a fall | with 250 MW of solar near Bamako the automatic cuts shrink from 182 to 137 MW | the reserve of 10 % and the speed of the inverters | modelled |
 | Solar | Where a solar plant can connect depends on the voltage level | the 225 kV station of Kodialani takes about 353 MW, Sikasso 78 MW at 225 kV and only 25 MW at 33 kV | the ratings of the transformers, partly estimated, and the quietest night as test case | modelled |
 | Solar | The planned plants of Sikasso and Ségou would meet a weak grid | short-circuit ratio 3.2 at the weakest of them against 7.6 at Kita, which runs without trouble; below 3 the control becomes difficult | the fault levels, which follow from the line and transformer data | modelled |
 | Water | Bamako's reservoirs can move pumping away from the evening peak | pumping takes 5.1 MW, 0.48 kWh per cubic metre; filling the reservoirs ahead frees 4.4 MW at the peak hour | the water network itself: its layout and pumps are estimates | illustrative |
@@ -145,8 +145,8 @@ The other 18 outages have no consequence.
 | western line lost, dry-season peak | 155 | -3.07 | 48.2 | 135 |
 | western line lost, wet-season peak | 202 | -4.41 | 47.5 | 181 |
 | western line lost, midday | 183 | -3.93 | 47.6 | 159 |
-| western line lost, midday with 250 MW of solar | 183 | -5.33 | 47.8 | 159 |
-| the same, solar plants help to hold the frequency | 183 | -3.38 | 48.0 | 137 |
+| western line lost, midday with 250 MW of solar | 183 | -4.54 | 47.6 | 182 |
+| the same, solar plants help to hold the frequency | 183 | -3.97 | 48.0 | 137 |
 
 ## Solar power each station can take
 
@@ -224,7 +224,7 @@ Kita runs; the others are planned or under construction.
 
 - **Dynamics.** The equations exist in Modelica and in Python. The Modelica files were
   compiled and run with rumoca 0.11.1; in 4 cases the two frequency curves are never more
-  than 0.0003 Hz apart. OpenModelica itself was not available.
+  than 0.0012 Hz apart. OpenModelica itself was not available.
 - **Solar inverters.** The Simscape Electrical model ran in MATLAB R2026a and agrees with
   the Python version in all 18 cases, including the one where the plant loses its hold on
   a weak grid.

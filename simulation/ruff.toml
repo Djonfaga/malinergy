@@ -25,6 +25,8 @@ ignore = [
 "**/tests/*.py" = ["B011"]
 
 [lint.isort]
+# Folders of this project have the same names as these libraries.
+known-third-party = ["pandapower", "pandapipes", "pypsa"]
 known-first-party = [
     "mali_energy", "mali_pandapower", "mali_pandapipes",
     "mali_openmodelica", "mali_simscape", "mali_powerfactory", "mali_benchmark",

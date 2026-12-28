@@ -1,0 +1,33 @@
+centre,load,source,confidence,note
+Bamako,,edm-sa-2024,derived,Shared among the nine Bamako substations in proportion to their highest load in 2022
+Baguineda,LD_BALKOU,edm-sa-2024,estimated,East of Bamako on the Segou road
+Tienfala,LD_KOULIKORO,edm-sa-2024,estimated,On the Koulikoro road
+Koulikoro,LD_KOULIKORO,edm-sa-2024,reported,
+Kati,LD_KATI,edm-sa-2024,reported,
+Kambila,LD_KATI,edm-sa-2024,estimated,North of Kati
+Dio,LD_KATI,edm-sa-2024,estimated,West of Kati
+Sanankoroba,LD_KALABAN,edm-sa-2024,estimated,South of Bamako
+Banankoroni,LD_KALABAN,edm-sa-2024,estimated,South-west of Bamako
+Ouelessebougou,LD_KALABAN,edm-sa-2024,estimated,South of Bamako
+Kangaba,LD_KALABAN,edm-sa-2024,estimated,South-west of Bamako
+Fana,LD_FANA,edm-sa-2024,reported,
+Dioila,LD_FANA,edm-sa-2024,reported,30 kV feeder from Fana
+Konobougou,LD_FANA,edm-sa-2024,reported,30 kV feeder from Fana
+Baraoueli,LD_FANA,edm-sa-2024,estimated,
+Segou,LD_SEGOU,edm-sa-2024,reported,
+Dioro,LD_SEGOU,edm-sa-2024,estimated,
+Markala,LD_MARKALA,edm-sa-2024,reported,63/15 kV substation Pointe A
+Dougabougou,LD_MARKALA,edm-sa-2024,estimated,
+Sansanding,LD_MARKALA,edm-sa-2024,estimated,
+Seribala,LD_MARKALA,edm-sa-2024,estimated,
+Niono,LD_NIONO,edm-sa-2024,reported,63/15 kV substation
+Selingue,LD_SELINGUE,edm-sa-2024,reported,
+Yanfolila,LD_YANFOLILA,edm-sa-2024,reported,
+Kalana,LD_YANFOLILA,edm-sa-2024,reported,63 kV branch beyond Yanfolila
+Sikasso,LD_SIKASSO,edm-sa-2024,reported,
+Koutiala,LD_KOUTIALA,edm-sa-2024,reported,
+Bougouni,LD_BOUGOUNI,edm-sa-2024,reported,Isolated centre until it was connected in 2023
+Kayes,LD_KAYES,edm-sa-2024,reported,
+Kita,LD_KITA,edm-sa-2024,reported,
+Manantali,LD_KITA,edm-sa-2024,estimated,Small town served at the dam; carried at the nearest modelled busbar
+Mahina,LD_KITA,edm-sa-2024,estimated,Small town served from Manantali; carried at the nearest modelled busbar

@@ -82,7 +82,7 @@ def run_case(
     loading_limit: float = LOADING_LIMIT_NORMAL_PCT,
     shed_unserved: bool = True,
     algorithm: str = "nr",
-    switch_capacitors: bool = True,
+    regulate: bool = True,
     loss_consistent_dispatch: bool = True,
 ) -> LoadFlowResult:
     """Solve one operating point and collect the diagnostics that matter.
@@ -102,7 +102,7 @@ def run_case(
         result,
         exchange,
         case_name,
-        switch_capacitors=switch_capacitors,
+        regulate=regulate,
         loss_consistent_dispatch=loss_consistent_dispatch,
     )
     converged = operations.converged
@@ -165,16 +165,15 @@ def run_case(
         "violations": len(lf.violations),
         "dispatch_iterations": operations.iterations,
         "slack_mismatch_mw": operations.residual_mismatch_mw,
-        "capacitor_actions": len(operations.shunt_actions),
+        "regulator_actions": len(operations.shunt_actions),
         "q_limits_relaxed": operations.q_limits_relaxed,
         "reactive_shortfall_mvar": round(
             float(operations.reactive_shortfall["shortfall_mvar"].abs().sum()), 1
         )
         if not operations.reactive_shortfall.empty
         else 0.0,
-        "compensation_mvar": round(float(net.res_shunt.q_mvar.sum()) * -1.0, 1)
-        if len(net.res_shunt)
-        else 0.0,
+        "compensation_mvar": round(-float(net.res_shunt.q_mvar.clip(upper=0.0).sum()), 1),
+        "reactors_mvar": round(float(net.res_shunt.q_mvar.clip(lower=0.0).sum()), 1),
     }
 
     # The slack machine must stay inside the power it was scheduled to have.

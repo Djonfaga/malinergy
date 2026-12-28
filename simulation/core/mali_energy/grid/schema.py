@@ -246,7 +246,12 @@ class GridCatalog:
         return sum(g.capacity_mw * factor(g) for g in gens)
 
     def installed_compensation_mvar(self) -> float:
-        return sum(s.installed_mvar for s in self.shunts.values() if s.in_service)
+        """Capacitor banks only: a reactor absorbs reactive power."""
+        return sum(
+            s.installed_mvar
+            for s in self.shunts.values()
+            if s.in_service and s.type == "capacitor"
+        )
 
     def system_inertia_mws(self) -> float:
         return sum(g.stored_energy_mws for g in self.active_generators() if g.provides_inertia)

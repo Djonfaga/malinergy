@@ -150,6 +150,29 @@ def _cmd_gaps(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_calibrate(args: argparse.Namespace) -> int:
+    """Derive the calibrated tables from the official figures, or check them."""
+    from . import calibration
+
+    level = calibration.demand_level()
+    print(f"demand at the 15 kV feeders : {level.distribution_demand_gwh:8.0f} GWh "
+          f"({level.delivered_gwh:.0f} delivered, {level.undelivered_gwh:.0f} not delivered)")
+    print(f"demand at the meters        : {level.metered_demand_gwh:8.0f} GWh")
+    print(f"generation required         : {level.generation_required_gwh:8.0f} GWh")
+    print(f"losses to the meter         : {level.network_loss_fraction:8.1%}")
+    print(f"  of which before 15 kV     : {level.upstream_loss_fraction:8.1%}")
+    print(f"peak to average, {calibration.LOAD_YEAR}       : {calibration.peak_to_average():8.2f}")
+    if args.check:
+        stale = calibration.differences()
+        for line in stale:
+            print(f"out of date: {line}", file=sys.stderr)
+        print("derived tables match the official figures" if not stale else "run 'mali-energy calibrate'")
+        return 1 if stale else 0
+    for name in calibration.write():
+        print(f"written: {name}")
+    return 0
+
+
 def _cmd_inventory(args: argparse.Namespace) -> int:
     from .cache import inventory
 
@@ -194,6 +217,12 @@ def main(argv: list[str] | None = None) -> int:
     p_case.add_argument("name", choices=list(OPERATING_POINTS))
     p_case.add_argument("--year", type=int, default=StudyConfig().year)
     p_case.set_defaults(func=_cmd_case)
+
+    p_calibrate = sub.add_parser(
+        "calibrate", help="derive hydro, loads and demand from the official figures"
+    )
+    p_calibrate.add_argument("--check", action="store_true", help="compare without writing")
+    p_calibrate.set_defaults(func=_cmd_calibrate)
 
     p_gaps = sub.add_parser("gaps", help="list every row still based on an estimate")
     p_gaps.add_argument("--table", help="restrict to one reference table, e.g. plants")

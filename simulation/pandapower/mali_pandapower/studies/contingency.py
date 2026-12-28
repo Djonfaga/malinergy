@@ -1,24 +1,31 @@
 """N-1 contingency screening.
 
-Every in-service line and transformer is removed in turn and the case is
-re-solved. Three outcomes are recorded, and the distinction between them is
-the point of the exercise:
+Every in-service line and transformer loses one circuit or one unit in turn,
+the regulators respond, and the case is solved again. A corridor of three
+parallel cables loses one of them, not all three.
 
-* **secure** — no limit exceeded;
-* **violated** — the network still solves but a voltage or a thermal limit is
-  breached, so the outage is survivable with post-fault action;
-* **non-convergent** — no solution exists, which for a radial corridor means
-  the load beyond it is simply lost.
+Four outcomes are recorded, and the distinction between them is the point of
+the exercise:
 
-A single-circuit radial system like the Malian one produces a lot of the third
-kind, and reporting those as "not converged" without saying which demand goes
-dark would understate the consequence. The screening therefore also reports
-the demand isolated by each outage.
+* **secure** - everything is still supplied within the emergency limits;
+* **violated** - everything is still supplied, but a voltage or a thermal limit
+  is breached, so somebody has to act;
+* **load lost** - part of the country goes dark, either because nothing connects
+  it to a plant any more or because it is cut off with too few machines;
+* **non-convergent** - no solution exists.
+
+The third outcome needs care. When the line from Manantali is lost, Bamako is
+still full of running engines, and a load flow simply drops the whole island
+because it has no reference machine; the report would then say that nothing is
+overloaded. Here an island gets a reference machine of its own, its engines go
+up to what they can deliver, and what is still missing is counted as lost. The
+interconnection stays limited to the contracted exchange.
 """
 
 from __future__ import annotations
 
-import pandapower as pp
+from copy import deepcopy
+
 import pandapower.topology as top
 import pandas as pd
 
@@ -27,22 +34,53 @@ from mali_energy.config import (
     VOLTAGE_LIMITS_PU_EMERGENCY,
 )
 
-from ..builder import apply_load_shedding, build
+from ..builder import BuildResult, apply_load_shedding, build
+from ..operations import OperationLog, operate, regulate_voltage
+
+#: Losses allowed for when an island has to be balanced from its own machines.
+ISLAND_LOSSES = 0.05
 
 
-def _isolated_demand_mw(net) -> float:
-    """Demand that no longer has a path to a source."""
-    graph = top.create_nxgraph(net, respect_switches=True)
-    supplied = set()
-    for bus in list(net.ext_grid.bus[net.ext_grid.in_service]) + list(
-        net.gen.bus[net.gen.in_service]
-    ):
-        if bus in graph:
-            supplied.update(top.connected_component(graph, bus))
-    lost = net.load[
-        net.load.in_service & ~net.load.bus.isin(supplied)
-    ]
-    return float(lost.p_mw.sum())
+def _ceilings(exchange: dict, case_name: str) -> dict[str, float]:
+    """What each running machine can be raised to within the hour, in MW."""
+    plants = {g["id"]: g for g in exchange["network"]["generators"]}
+    dispatch = exchange["cases"][case_name]["generators"]
+    return {
+        name: plant["capacity_mw"]
+        if plant["technology"] == "thermal"
+        else dispatch.get(name, {}).get("available_mw", 0.0)
+        for name, plant in plants.items()
+    }
+
+
+def _balance_islands(net, ceilings: dict[str, float]) -> float:
+    """Give every island its own reference machine; return the demand lost, in MW."""
+    lost = 0.0
+    for buses in list(top.connected_components(top.create_nxgraph(net))):
+        if set(net.ext_grid.bus[net.ext_grid.in_service]) & buses:
+            continue
+        loads = net.load.index[net.load.in_service & net.load.bus.isin(buses)]
+        demand = float(net.load.p_mw[loads].sum())
+        machines = net.gen.index[net.gen.in_service & net.gen.bus.isin(buses)]
+        if demand <= 0 or not len(machines):
+            lost += demand
+            continue
+        fixed = float(net.sgen.p_mw[net.sgen.in_service & net.sgen.bus.isin(buses)].sum())
+        limit = pd.Series(
+            {
+                i: max(ceilings.get(str(net.gen.at[i, "name"]), 0.0), float(net.gen.at[i, "p_mw"]))
+                for i in machines
+            }
+        )
+        deliverable = (float(limit.sum()) + fixed) * (1.0 - ISLAND_LOSSES)
+        if demand > deliverable:
+            net.load.loc[loads, ["p_mw", "q_mvar"]] *= deliverable / demand
+            lost += demand - deliverable
+            demand = deliverable
+        needed = max(demand / (1.0 - ISLAND_LOSSES) - fixed, 0.0)
+        net.gen.loc[machines, "p_mw"] = limit * needed / float(limit.sum())
+        net.gen.at[limit.idxmax(), "slack"] = True
+    return lost
 
 
 def run_n1(
@@ -54,101 +92,95 @@ def run_n1(
     include_transformers: bool = True,
 ) -> pd.DataFrame:
     """Screen every single branch outage for the given operating point."""
-    case = exchange["cases"][case_name]
     low, high = voltage_limits
-    rows: list[dict] = []
-
     base = build(exchange, case_name)
-    apply_load_shedding(base, case["balance"].get("unserved_mw", 0.0))
-    try:
-        pp.runpp(base.net, calculate_voltage_angles=True, init="dc", max_iteration=50)
-        base_losses = float(base.net.res_line.pl_mw.sum() + base.net.res_trafo.pl_mw.sum())
-    except pp.LoadflowNotConverged as error:
+    apply_load_shedding(base, exchange["cases"][case_name]["balance"].get("unserved_mw", 0.0))
+    log = operate(base, exchange, case_name)
+    if not log.converged:
         raise RuntimeError(
             f"the base case {case_name} does not converge; fix it before screening outages"
-        ) from error
+        )
+    base_losses = float(base.net.res_line.pl_mw.sum() + base.net.res_trafo.pl_mw.sum())
+    ceilings = _ceilings(exchange, case_name)
 
-    outages: list[tuple[str, str, int]] = [
-        ("line", str(base.net.line.at[i, "name"]), i)
-        for i in base.net.line.index
-        if base.net.line.at[i, "in_service"]
-    ]
+    outages = [("line", i) for i in base.net.line.index[base.net.line.in_service]]
     if include_transformers:
-        outages += [
-            ("transformer", str(base.net.trafo.at[i, "name"]), i)
-            for i in base.net.trafo.index
-            if base.net.trafo.at[i, "in_service"]
-        ]
+        outages += [("transformer", i) for i in base.net.trafo.index[base.net.trafo.in_service]]
 
-    for element, name, index in outages:
-        result = build(exchange, case_name)
-        apply_load_shedding(result, case["balance"].get("unserved_mw", 0.0))
-        net = result.net
+    rows: list[dict] = []
+    for element, index in outages:
+        net = deepcopy(base.net)
         table = net.line if element == "line" else net.trafo
-        table.at[index, "in_service"] = False
+        circuits = int(table.at[index, "parallel"])
+        if circuits > 1:
+            table.at[index, "parallel"] = circuits - 1
+        else:
+            table.at[index, "in_service"] = False
 
-        isolated = _isolated_demand_mw(net)
+        lost = _balance_islands(net, ceilings)
         row = {
             "case": case_name,
             "element": element,
-            "outage": name,
-            "isolated_demand_mw": round(isolated, 2),
+            "outage": str(table.at[index, "name"]),
+            "circuits_before": circuits,
+            "demand_lost_mw": round(lost, 1),
         }
-        try:
-            pp.runpp(net, calculate_voltage_angles=True, init="dc", max_iteration=50)
-        except pp.LoadflowNotConverged:
-            row.update(
-                {
+        result = BuildResult(net=net, case_name=case_name)
+        response = regulate_voltage(result, log=OperationLog(q_limits_relaxed=log.q_limits_relaxed))
+        if not response.converged:
+            # The voltage collapses with the reactors connected. Their
+            # under-voltage relays trip them, so that is what happens here.
+            net.shunt.loc[net.shunt.q_mvar > 0, "in_service"] = False
+            response = regulate_voltage(result, log=OperationLog(q_limits_relaxed=True))
+        if not response.converged:
+            rows.append(
+                row
+                | {
                     "status": "non-convergent",
                     "vm_min_pu": None,
+                    "vm_min_bus": "",
                     "vm_max_pu": None,
                     "max_loading_pct": None,
-                    "delta_losses_mw": None,
                     "worst_element": "",
+                    "delta_losses_mw": None,
                     "violations": None,
                 }
             )
-            rows.append(row)
             continue
 
-        vm_min = float(net.res_bus.vm_pu.min())
-        vm_max = float(net.res_bus.vm_pu.max())
-        line_loading = float(net.res_line.loading_percent.max())
-        trafo_loading = float(net.res_trafo.loading_percent.max())
-        if line_loading >= trafo_loading:
-            max_loading, worst = line_loading, str(
-                net.line.at[int(net.res_line.loading_percent.idxmax()), "name"]
-            )
-        else:
-            max_loading, worst = trafo_loading, str(
-                net.trafo.at[int(net.res_trafo.loading_percent.idxmax()), "name"]
-            )
-
-        violations = 0
-        violations += int((net.res_bus.vm_pu < low).sum())
-        violations += int((net.res_bus.vm_pu > high).sum())
-        violations += int((net.res_line.loading_percent > loading_limit).sum())
-        violations += int((net.res_trafo.loading_percent > loading_limit).sum())
-
+        lines = net.res_line.loading_percent
+        trafos = net.res_trafo.loading_percent
+        worst_table, worst = (
+            (net.line, lines) if float(lines.max()) >= float(trafos.max()) else (net.trafo, trafos)
+        )
+        voltage = net.res_bus.vm_pu
+        violations = int(
+            (voltage < low).sum()
+            + (voltage > high).sum()
+            + (lines > loading_limit).sum()
+            + (trafos > loading_limit).sum()
+        )
         losses = float(net.res_line.pl_mw.sum() + net.res_trafo.pl_mw.sum())
-        row.update(
-            {
-                "status": "violated" if violations else "secure",
-                "vm_min_pu": round(vm_min, 4),
-                "vm_max_pu": round(vm_max, 4),
-                "max_loading_pct": round(max_loading, 1),
+        rows.append(
+            row
+            | {
+                "status": "load lost" if lost > 0.05 else "violated" if violations else "secure",
+                "vm_min_pu": round(float(voltage.min()), 4),
+                "vm_min_bus": str(net.bus.at[int(voltage.idxmin()), "name"]),
+                "vm_max_pu": round(float(voltage.max()), 4),
+                "max_loading_pct": round(float(worst.max()), 1),
+                "worst_element": str(worst_table.at[int(worst.idxmax()), "name"]),
                 "delta_losses_mw": round(losses - base_losses, 3),
-                "worst_element": worst,
                 "violations": violations,
             }
         )
-        rows.append(row)
 
     frame = pd.DataFrame(rows)
-    order = {"non-convergent": 0, "violated": 1, "secure": 2}
+    order = {"non-convergent": 0, "load lost": 1, "violated": 2, "secure": 3}
     frame["_order"] = frame["status"].map(order)
     frame = frame.sort_values(
-        ["_order", "isolated_demand_mw", "violations"], ascending=[True, False, False]
+        ["_order", "demand_lost_mw", "violations", "max_loading_pct"],
+        ascending=[True, False, False, False],
     ).drop(columns="_order")
     return frame.reset_index(drop=True)
 

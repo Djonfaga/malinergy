@@ -1,4 +1,4 @@
-"""The canonical study case: one dataset, five simulators.
+"""The canonical study case: one dataset, six simulators.
 
 This module produces the artefact that makes the comparison in this repository
 a benchmark rather than five separate models. ``build_case`` freezes a complete
@@ -10,10 +10,10 @@ Four operating points are defined, chosen because they bracket the year that
 Malian system operators actually face:
 
 ``dry_peak``
-    April evening. Hydro at its annual minimum, no sun, demand at its maximum
-    because of cooling load. This is the hour the system is planned for.
+    April evening. Little water, no sun, demand at its maximum because of
+    cooling load. This is the hour the system is planned for.
 ``wet_peak``
-    September evening. Hydro at its maximum, demand slightly lower.
+    October evening. Hydro at its maximum, demand slightly lower.
 ``solar_noon``
     April midday. Maximum photovoltaic infeed against a high but not peak
     demand: the hour that sets curtailment and voltage-rise questions.
@@ -37,17 +37,23 @@ from .grid.catalog import data_card, load_catalog
 from .grid.schema import GridCatalog
 from .solar.pv import design_from_generator, plant_output
 
+#: Voltage every regulating machine holds at its busbar, in per unit. One value
+#: for all of them on purpose: Felou and the Kayes engines are 4 km apart, and
+#: a difference of 2 % between their set-points drives more than 600 Mvar
+#: around the loop between them.
+VOLTAGE_SETPOINT_PU = 1.02
+
 #: Definition of the four canonical operating points.
 OPERATING_POINTS: dict[str, dict] = {
     "dry_peak": {
         "month": 4,
         "hour": 20,
-        "description": "April evening peak, hydro at the annual minimum",
+        "description": "April evening peak, low hydro and the highest demand",
     },
     "wet_peak": {
-        "month": 9,
+        "month": 10,
         "hour": 20,
-        "description": "September evening peak, hydro at the annual maximum",
+        "description": "October evening peak, hydro at the annual maximum",
     },
     "solar_noon": {
         "month": 4,
@@ -192,7 +198,7 @@ def dispatch(
             capacity_mw=generator.capacity_mw,
             is_slack=generator.bus == config.slack_bus,
             is_voltage_controlled=True,
-            target_vm_pu=1.02,
+            target_vm_pu=VOLTAGE_SETPOINT_PU,
         )
 
     # 2. Solar, taken in full.
@@ -252,7 +258,7 @@ def dispatch(
             capacity_mw=generator.capacity_mw,
             is_slack=generator.bus == config.slack_bus,
             is_voltage_controlled=True,
-            target_vm_pu=1.0,
+            target_vm_pu=VOLTAGE_SETPOINT_PU,
         )
 
     # 5. Storage, if a scenario has enabled it: discharge to close the gap.

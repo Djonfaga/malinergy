@@ -1,24 +1,25 @@
 """Operator actions that a load flow alone does not perform.
 
-pandapower solves the network it is given. Two things a real control centre
-does between solutions have to be written out explicitly here, and both change
+pandapower solves the network it is given. Three things a real network does
+between solutions have to be written out explicitly here, and all three change
 the answer materially:
 
-* **Capacitor switching.** Banks sized for the evening peak drive the network
-  above its voltage limit at four in the morning. Leaving every step connected
-  all year produces overvoltages that do not exist, and switching them all out
-  produces a voltage collapse at peak that does not exist either.
+* **Tap changing.** The transformers of the substations adjust themselves to
+  hold the voltage on their lower side. Left at the neutral tap, the evening
+  peak in Bamako solves at 0.86 pu, a collapse that does not exist.
+* **Capacitor and reactor switching.** Banks sized for the evening peak are
+  not needed at four in the morning, and the long southern 225 kV line, almost
+  empty since the imports from Cote d'Ivoire fell to 10 MW, rises to 1.16 pu
+  unless reactors hold it down.
 * **Loss-consistent dispatch.** The dispatch in the exchange file allows a
   flat percentage for network losses. The load flow then computes what the
-  losses actually are, which in this network ranges from under 4 % in the dry
-  season to nearly 9 % when the western hydro is running and the power has to
-  cross the country on a single circuit. The difference lands on the slack
-  machine, which quietly exceeds what it is able to deliver unless the
-  dispatch is corrected and the case re-solved.
+  losses actually are. The difference lands on the slack machine, which quietly
+  exceeds what it is able to deliver unless the dispatch is corrected and the
+  case re-solved.
 
 Writing these out is also part of the comparison the repository exists for:
-PowerFactory performs both as built-in station controllers and an active power
-balancing option, and what that convenience is worth is one of the questions
+PowerFactory performs all three as built-in station controllers and an active
+power balancing option, and what that convenience is worth is one of the questions
 the study asks.
 """
 
@@ -26,10 +27,21 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import numpy as np
 import pandapower as pp
 import pandas as pd
 
 from .builder import BuildResult
+
+#: Voltage the tap changers hold on the lower-voltage side, and how far it may
+#: drift before they move. The dead band is wider than half a tap step, so a
+#: regulator never hunts between two positions.
+TAP_TARGET_PU = 1.02
+TAP_DEADBAND_PU = 0.01
+
+#: Transformers feeding this voltage or a higher one couple two transmission
+#: networks and are not regulated.
+COUPLING_KV = 100.0
 
 
 @dataclass
@@ -50,18 +62,25 @@ class OperationLog:
         return self.shunt_actions + self.dispatch_actions
 
 
-def _solve(net, *, enforce_q_lims: bool = True) -> bool:
-    try:
-        pp.runpp(
-            net,
-            calculate_voltage_angles=True,
-            init="dc",
-            max_iteration=50,
-            enforce_q_lims=enforce_q_lims,
-        )
-        return True
-    except pp.LoadflowNotConverged:
-        return False
+def _solve(net, *, enforce_q_lims: bool = True, warm: bool = False) -> bool:
+    """Solve the network; ``warm`` starts from the previous solution.
+
+    After moving a tap or a capacitor step the previous voltages are almost
+    right, and starting from them takes less than half the time.
+    """
+    for init in ("results", "dc") if warm else ("dc",):
+        try:
+            pp.runpp(
+                net,
+                calculate_voltage_angles=True,
+                init=init,
+                max_iteration=50,
+                enforce_q_lims=enforce_q_lims,
+            )
+            return True
+        except pp.LoadflowNotConverged:
+            continue
+    return False
 
 
 def reactive_shortfall(net) -> pd.DataFrame:
@@ -97,90 +116,144 @@ def reactive_shortfall(net) -> pd.DataFrame:
     return frame
 
 
-def switch_shunts(
-    result: BuildResult,
-    *,
-    voltage_band: tuple[float, float] = (0.97, 1.03),
-    max_rounds: int = 8,
-    log: OperationLog | None = None,
-) -> OperationLog:
-    """Switch capacitor steps to bring busbar voltages into ``voltage_band``.
+def match_capacitors(result: BuildResult, *, log: OperationLog | None = None) -> OperationLog:
+    """Connect as many steps of each bank as its busbar can use.
 
-    One step per bank per round, the way a substation voltage regulator works,
-    rather than solving for an optimum that no operator could implement.
+    The tap changers hold the voltage, so voltage says nothing about whether a
+    bank is needed. The banks follow the reactive demand of their own busbar
+    instead: enough steps to cover it, never more, so that a bank sized for the
+    evening does not push reactive power up into the 150 kV network at night.
     """
     log = log or OperationLog()
     net = result.net
+    demand = net.load[net.load.in_service].groupby("bus").q_mvar.sum()
+    for index in net.shunt.index:
+        per_step = -float(net.shunt.at[index, "q_mvar"])
+        if per_step <= 0:                      # a reactor
+            continue
+        installed = int(net.shunt.at[index, "max_step"])
+        useful = int(float(demand.get(net.shunt.at[index, "bus"], 0.0)) // per_step)
+        steps = min(installed, useful)
+        net.shunt.at[index, "in_service"] = steps > 0
+        net.shunt.at[index, "step"] = max(steps, 1)
+        if steps < installed:
+            log.shunt_actions.append(
+                f"{net.shunt.at[index, 'name']}: {steps} of {installed} steps connected, "
+                "following the reactive demand of its busbar"
+            )
+    return log
+
+
+def _move_taps(net) -> int:
+    """One move of every tap changer towards its target; returns how many moved."""
+    if not len(net.trafo):
+        return 0
+    # The two 225/150 kV transformers couple networks whose voltage generators
+    # already hold on both sides. A regulator there would only push reactive
+    # power around, so they stay at the neutral tap.
+    lower_side = net.bus.vn_kv.reindex(net.trafo.lv_bus).to_numpy(dtype=float)
+    active = net.trafo.in_service.to_numpy(dtype=bool) & (lower_side < COUPLING_KV)
+    voltage = net.res_bus.vm_pu.reindex(net.trafo.lv_bus).to_numpy(dtype=float)
+    error = TAP_TARGET_PU - voltage
+    position = net.trafo.tap_pos.to_numpy(dtype=float)
+    steps = np.round(100.0 * error / net.trafo.tap_step_percent.to_numpy(dtype=float))
+    steps[(np.abs(error) <= TAP_DEADBAND_PU) | ~np.isfinite(error) | ~active] = 0.0
+    # Taps sit on the high-voltage winding: more turns there lower the voltage
+    # on the other side.
+    direction = np.where(net.trafo.tap_side.to_numpy() == "hv", -1.0, 1.0)
+    target = np.clip(
+        position + direction * steps,
+        net.trafo.tap_min.to_numpy(dtype=float),
+        net.trafo.tap_max.to_numpy(dtype=float),
+    )
+    moved = int((target != position).sum())
+    if moved:
+        net.trafo["tap_pos"] = target
+    return moved
+
+
+def _switch_reactors(net, voltage_band: tuple[float, float], history: dict[int, set[str]]) -> int:
+    """Move one step of the reactor that needs it most; returns 1 if one moved.
+
+    In when its busbar is high, out when it is low. The reactors sit on the
+    same long line and act on each other, so moving all of them at once
+    overshoots and they end up chasing one another.
+    """
     low, high = voltage_band
+    worst, choice = 0.0, None
+    for index in net.shunt.index:
+        if float(net.shunt.at[index, "q_mvar"]) <= 0 or len(history.get(index, ())) > 1:
+            continue
+        voltage = float(net.res_bus.at[int(net.shunt.at[index, "bus"]), "vm_pu"])
+        step = int(net.shunt.at[index, "step"]) if net.shunt.at[index, "in_service"] else 0
+        if voltage > high and step < int(net.shunt.at[index, "max_step"]):
+            deviation, step, label = voltage - high, step + 1, "in"
+        elif voltage < low and step > 0:
+            deviation, step, label = low - voltage, step - 1, "out"
+        else:
+            continue
+        if deviation > worst:
+            worst, choice = deviation, (index, step, label)
+    if choice is None:
+        return 0
+    index, step, label = choice
+    net.shunt.at[index, "in_service"] = step > 0
+    net.shunt.at[index, "step"] = max(step, 1)
+    history.setdefault(index, set()).add(label)
+    return 1
 
-    if not len(net.shunt):
-        return log
 
-    # A bank that has been asked to move in both directions is oscillating:
-    # its busbar voltage cannot be brought inside the band by switching it, so
-    # it is left alone and the condition is reported instead of being chased.
-    history: dict[int, set[str]] = {index: set() for index in net.shunt.index}
-    settled: set[int] = set()
+def regulate_voltage(
+    result: BuildResult,
+    *,
+    voltage_band: tuple[float, float] = (0.97, 1.03),
+    max_rounds: int = 16,
+    log: OperationLog | None = None,
+) -> OperationLog:
+    """Let the tap changers and the reactors settle.
 
+    Each round moves every regulator once and solves again, the way the
+    substations respond in service, rather than solving for an optimum that no
+    operator could implement. A reactor asked to move in both directions is
+    left where it is.
+    """
+    log = log or OperationLog()
+    net = result.net
     relax = bool(log.q_limits_relaxed)
+    history: dict[int, set[str]] = {}
+    before_taps = net.trafo.tap_pos.copy()
+    before_steps = (net.shunt.step * net.shunt.in_service).copy()
+
+    solved = _solve(net, enforce_q_lims=not relax)
     for _ in range(max_rounds):
-        if not _solve(net, enforce_q_lims=not relax):
+        if not solved:
             log.converged = False
             return log
-
-        changed = False
-        for index in net.shunt.index:
-            if index in settled:
-                continue
-            bus = int(net.shunt.at[index, "bus"])
-            name = str(net.shunt.at[index, "name"])
-            vm = float(net.res_bus.at[bus, "vm_pu"])
-            step = int(net.shunt.at[index, "step"])
-            max_step = int(net.shunt.at[index, "max_step"])
-            in_service = bool(net.shunt.at[index, "in_service"])
-
-            if vm > high and (step > 1 or in_service):
-                if step > 1:
-                    net.shunt.at[index, "step"] = step - 1
-                else:
-                    net.shunt.at[index, "in_service"] = False
-                history[index].add("down")
-                log.shunt_actions.append(
-                    f"{name}: stepped down at {vm:.3f} pu on {result.bus_name(bus)}"
-                )
-                changed = True
-            elif vm < low and (not in_service or step < max_step):
-                if not in_service:
-                    net.shunt.at[index, "in_service"] = True
-                else:
-                    net.shunt.at[index, "step"] = step + 1
-                history[index].add("up")
-                log.shunt_actions.append(
-                    f"{name}: stepped up at {vm:.3f} pu on {result.bus_name(bus)}"
-                )
-                changed = True
-
-            if len(history[index]) > 1:
-                settled.add(index)
-                log.shunt_actions.append(
-                    f"{name}: left as found, switching it does not bring "
-                    f"{result.bus_name(bus)} inside the band"
-                )
-
-        if not changed:
+        if not _move_taps(net) + _switch_reactors(net, voltage_band, history):
             break
+        solved = _solve(net, enforce_q_lims=not relax, warm=True)
+    if not solved:
+        log.converged = False
+        return log
 
-    if _solve(net, enforce_q_lims=not relax):
-        out_of_band = net.res_bus[
-            (net.res_bus.vm_pu > high) | (net.res_bus.vm_pu < low)
-        ]
-        if len(out_of_band):
-            worst = net.bus.at[int(out_of_band.vm_pu.idxmax()), "name"]
-            log.shunt_actions.append(
-                f"{len(out_of_band)} busbar(s) remain outside {low:.2f}-{high:.2f} pu "
-                f"after switching, worst at {worst}: the network needs equipment "
-                "it does not have, not a different switching order"
-            )
+    for index in net.trafo.index[net.trafo.tap_pos != before_taps]:
+        log.shunt_actions.append(
+            f"{net.trafo.at[index, 'name']}: tap at {int(net.trafo.at[index, 'tap_pos']):+d}"
+        )
+    after = net.shunt.step * net.shunt.in_service
+    for index in net.shunt.index[after != before_steps]:
+        log.shunt_actions.append(
+            f"{net.shunt.at[index, 'name']}: {int(after.at[index])} step(s) connected"
+        )
+    low, high = voltage_band
+    outside = net.res_bus[(net.res_bus.vm_pu > high) | (net.res_bus.vm_pu < low)]
+    if len(outside):
+        worst = (outside.vm_pu - 1.0).abs().idxmax()
+        log.shunt_actions.append(
+            f"{len(outside)} busbar(s) remain outside {low:.2f}-{high:.2f} pu with every "
+            f"regulator settled, worst {net.res_bus.at[worst, 'vm_pu']:.3f} pu at "
+            f"{net.bus.at[worst, 'name']}"
+        )
     return log
 
 
@@ -311,7 +384,7 @@ def operate(
     exchange: dict,
     case_name: str,
     *,
-    switch_capacitors: bool = True,
+    regulate: bool = True,
     loss_consistent_dispatch: bool = True,
     voltage_band: tuple[float, float] = (0.97, 1.03),
 ) -> OperationLog:
@@ -319,13 +392,20 @@ def operate(
     log = OperationLog()
     net = result.net
 
-    if not _solve(net, enforce_q_lims=True):
+    if regulate:
+        match_capacitors(result, log=log)
+        regulate_voltage(result, voltage_band=voltage_band, log=log)
+
+    if not log.converged or not _solve(net, enforce_q_lims=True):
         # No solution exists that respects every machine's reactive capability.
         # Rather than report a bare non-convergence, solve with the limits
         # relaxed and quantify what is missing: that is the number a planner
         # can act on, and it turns a failed run into a finding.
+        log.converged = True
         if _solve(net, enforce_q_lims=False):
             log.q_limits_relaxed = True
+            if regulate:
+                regulate_voltage(result, voltage_band=voltage_band, log=log)
             log.reactive_shortfall = reactive_shortfall(net)
             if not log.reactive_shortfall.empty:
                 worst = log.reactive_shortfall.iloc[0]
@@ -343,11 +423,11 @@ def operate(
 
     if loss_consistent_dispatch:
         rebalance_dispatch(result, exchange, case_name, log=log)
-    if switch_capacitors:
-        switch_shunts(result, voltage_band=voltage_band, log=log)
-    if loss_consistent_dispatch:
-        # Switching capacitors changes the losses, so the balance is checked once more.
-        rebalance_dispatch(result, exchange, case_name, max_rounds=4, log=log)
+        if regulate:
+            # Moving generation moves the voltages, and moving the taps moves
+            # the losses, so each is settled once more.
+            regulate_voltage(result, voltage_band=voltage_band, log=log)
+            rebalance_dispatch(result, exchange, case_name, max_rounds=4, log=log)
 
     if log.q_limits_relaxed:
         _solve(net, enforce_q_lims=False)

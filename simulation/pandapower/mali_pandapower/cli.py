@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -44,6 +45,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--case", default="dry_peak", help="case for N-1 and short circuit")
     parser.add_argument("--step-hours", type=int, default=3, help="annual run sampling")
     parser.add_argument("--year", type=int, default=StudyConfig().year)
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=max(1, min(12, (os.cpu_count() or 2) - 2)),
+        help="months of the year study solved at the same time",
+    )
     args = parser.parse_args(argv)
 
     exchange = _load(args.exchange)
@@ -73,8 +80,9 @@ def main(argv: list[str] | None = None) -> int:
         frame = run_n1(exchange, args.case)
         n1_frames = {args.case: frame}
         counts = frame["status"].value_counts().to_dict()
-        print(f"  {counts.get('secure',0)} secure, {counts.get('violated',0)} violated, "
-              f"{counts.get('non-convergent',0)} without solution")
+        print(f"  {counts.get('secure', 0)} secure, {counts.get('violated', 0)} beyond a limit, "
+              f"{counts.get('load lost', 0)} losing load, "
+              f"{counts.get('non-convergent', 0)} without solution")
         path = out / f"n1_{args.case}.csv"
         frame.to_csv(path, index=False)
         print(f"    -> {path}")
@@ -95,7 +103,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Annual simulation, {args.step_hours} hour steps")
         catalog = load_catalog()
         year_result = run_year(
-            exchange, catalog, config=StudyConfig(year=args.year), step_hours=args.step_hours
+            exchange,
+            catalog,
+            config=StudyConfig(year=args.year),
+            step_hours=args.step_hours,
+            workers=args.workers,
         )
         for key in ("demand_gwh", "unserved_gwh", "unserved_pct", "hours_with_shedding",
                     "hydro_gwh", "solar_gwh", "thermal_gwh", "losses_gwh"):

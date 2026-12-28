@@ -1,14 +1,23 @@
 id,name,bus,zone,weight,customer_class,power_factor,source,confidence,note
-LD_BKO_BADALA,Bamako centre and right bank,BUS_BADALABOUGOU_33,Bamako,0.180,urban_mixed,0.92,edm-sa,estimated,Administrative and commercial core
-LD_BKO_LAFIA,Bamako north-west,BUS_LAFIABOUGOU_33,Bamako,0.150,urban_residential,0.92,edm-sa,estimated,Dense residential districts
-LD_BKO_FALADIE,Bamako south,BUS_FALADIE_33,Bamako,0.130,urban_residential,0.92,edm-sa,estimated,Expanding southern districts
-LD_BKO_SIRAKORO,Bamako east and industrial zone,BUS_SIRAKORO_33,Bamako,0.120,industrial,0.88,edm-sa,estimated,Industrial estate and eastern districts
-LD_BKO_SOTUBA,Bamako Sotuba and industrial estate,BUS_SOTUBA_33,Bamako,0.070,industrial,0.88,edm-sa,estimated,Historic industrial zone
-LD_KAYES,Kayes,BUS_KAYES_33,Kayes,0.070,urban_mixed,0.92,edm-sa,estimated,Regional capital with the hottest climate in the country
-LD_KITA,Kita,BUS_KITA_33,Kayes,0.020,urban_mixed,0.92,edm-sa,estimated,Regional town
-LD_SEGOU,Segou,BUS_SEGOU_33,Segou,0.073,urban_mixed,0.92,edm-sa,estimated,Regional capital
-LD_MARKALA,Markala irrigation and agro-industry,BUS_MARKALA_33,Segou,0.012,agricultural,0.85,edm-sa,estimated,Pumping load with a strong seasonal signature
-LD_KOUTIALA,Koutiala,BUS_KOUTIALA_33,Sikasso,0.040,industrial,0.88,edm-sa,estimated,Cotton ginning and processing
-LD_SIKASSO,Sikasso,BUS_SIKASSO_33,Sikasso,0.070,urban_mixed,0.92,edm-sa,estimated,Regional capital in the wettest region
-LD_BOUGOUNI,Bougouni,BUS_BOUGOUNI_150,Sikasso,0.020,urban_mixed,0.92,edm-sa,estimated,Sub-transmission connected town
-LD_MOPTI,Mopti-Sevare,BUS_MOPTI_33,Mopti,0.045,urban_mixed,0.92,edm-sa,estimated,Isolated diesel centre in the base case
+LD_LAFIA,Bamako Lafiabougou,BUS_LAFIABOUGOU_30,Bamako,0.10319,urban_residential,0.92,edm-sa-2024,derived,Dense residential districts of the west
+LD_DCO,Bamako centre,BUS_DCO_30,Bamako,0.08415,urban_mixed,0.92,edm-sa-2024,derived,Administration and commerce
+LD_DARSALAM,Bamako Darsalam,BUS_DARSALAM_30,Bamako,0.0752,urban_mixed,0.92,edm-sa-2024,derived,North of the centre
+LD_BALINGUE,Bamako Balingue,BUS_BALINGUE_30,Bamako,0.10845,urban_mixed,0.92,edm-sa-2024,derived,Left bank
+LD_SOTUBA,Bamako Sotuba and industrial zone,BUS_SOTUBA_30,Bamako,0.0632,industrial,0.88,edm-sa-2024,derived,Industrial zone
+LD_BALKOU,Bamako Balkou and steelworks,BUS_BALKOU_30,Bamako,0.08429,industrial,0.88,edm-sa-2024,derived,Includes the 30 kV feeder of the steelworks
+LD_KALABAN,Bamako Kalabancoro,BUS_KALABAN_30,Bamako,0.11401,urban_residential,0.92,edm-sa-2024,derived,Fast growing right-bank districts and the towns to the south
+LD_BADALA,Bamako Badalabougou,BUS_BADALABOUGOU_30,Bamako,0.11715,urban_mixed,0.92,edm-sa-2024,derived,Right bank near the river
+LD_KODIALANI,Bamako Kodialani,BUS_KODIALANI_30,Bamako,0.02378,urban_residential,0.92,edm-sa-2024,derived,Western outskirts
+LD_KATI,Kati,BUS_KATI_30,Koulikoro,0.04016,urban_mixed,0.92,edm-sa-2024,derived,Garrison town north of Bamako
+LD_KOULIKORO,Koulikoro,BUS_KOULIKORO_30,Koulikoro,0.02408,urban_mixed,0.92,edm-sa-2024,derived,Flour mill and river port
+LD_FANA,Fana and Dioila,BUS_FANA_30,Koulikoro,0.00942,urban_mixed,0.92,edm-sa-2024,derived,Cotton ginning and small towns
+LD_SEGOU,Segou,BUS_SEGOU_30,Segou,0.03373,urban_mixed,0.92,edm-sa-2024,derived,Regional capital
+LD_MARKALA,Markala,BUS_POINTEA_63,Segou,0.00476,agricultural,0.85,edm-sa-2024,derived,Seen from the 63 kV side
+LD_NIONO,Niono,BUS_NIONO_63,Segou,0.00496,agricultural,0.85,edm-sa-2024,derived,Rice irrigation of the Office du Niger; seen from the 63 kV side
+LD_SELINGUE,Selingue,BUS_SELINGUE_63,Sikasso,0.00359,urban_mixed,0.92,edm-sa-2024,derived,Seen from the 63 kV side
+LD_YANFOLILA,Yanfolila and Kalana,BUS_YANFOLILA_63,Sikasso,0.00412,urban_mixed,0.92,edm-sa-2024,derived,Seen from the 63 kV side
+LD_SIKASSO,Sikasso,BUS_SIKASSO_33,Sikasso,0.0259,urban_mixed,0.92,edm-sa-2024,derived,Regional capital in the wettest region
+LD_KOUTIALA,Koutiala,BUS_KOUTIALA_33,Sikasso,0.02237,industrial,0.88,edm-sa-2024,derived,Cotton ginning and processing
+LD_BOUGOUNI,Bougouni,BUS_BOUGOUNI_33,Sikasso,0.0062,urban_mixed,0.92,edm-sa-2024,derived,Connected in 2023
+LD_KAYES,Kayes,BUS_KAYES_30,Kayes,0.03373,urban_mixed,0.92,edm-sa-2024,derived,Regional capital with the hottest climate in the country
+LD_KITA,Kita Manantali and Mahina,BUS_KITA_33,Kayes,0.01356,urban_mixed,0.92,edm-sa-2024,derived,Regional towns along the western line

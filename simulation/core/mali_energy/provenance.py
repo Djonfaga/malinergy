@@ -110,16 +110,30 @@ SOURCES: dict[str, Source] = {
             key="osm",
             title="Power infrastructure of Mali (lines, substations, plants)",
             publisher="OpenStreetMap contributors, via the Overpass API",
-            url="https://overpass-api.de/",
+            url="https://www.openstreetmap.org/copyright",
+            accessed="2026-12-28",
             licence="ODbL 1.0",
+            note="Positions of the high-voltage substations and mapped length of "
+            "every high-voltage line.",
+        ),
+        Source(
+            key="edm-sa-2024",
+            title="Rapport annuel d'activites 2024 (comptes rendus technique et financier, annexes)",
+            publisher="Energie du Mali (EDM-SA)",
+            url="https://www.edmsa.ml/sites/default/files/Actualites/2026-01/"
+            "CRT%20+%20CRF%20+%20Annexes%202024.pdf",
+            accessed="2026-12-28",
+            note="Capacity, monthly production of every plant, sales per town, "
+            "substation peaks, losses and undelivered energy. Copied unchanged "
+            "into data/official with the page of each table.",
         ),
         Source(
             key="edm-sa",
-            title="Rapports annuels et donnees d'exploitation",
+            title="Publications et donnees d'exploitation",
             publisher="Energie du Mali (EDM-SA)",
             url="https://www.edmsa.ml/",
-            note="Utility figures; rows citing this source must be checked against "
-            "the latest annual report before publication.",
+            note="General reference to the utility. Rows citing it are estimates of "
+            "typical values, not figures it published.",
         ),
         Source(
             key="omvs",

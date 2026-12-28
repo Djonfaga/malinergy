@@ -21,7 +21,7 @@ import pandas as pd
 from ..config import StudyConfig
 from ..grid.schema import GridCatalog
 from ..sources import owid
-from .profiles import DemandModel
+from .profiles import DemandModel, leap_hours
 
 #: Weather station used for each network zone.
 ZONE_STATION = {
@@ -53,7 +53,7 @@ def national_to_utility(config: StudyConfig) -> dict[str, float]:
     # plus the losses of the low-voltage network below it.
     network_gwh = served_gwh / (1.0 - config.distribution_loss_fraction)
     generated_gwh = served_gwh / (1.0 - config.network_loss_fraction)
-    average_mw = network_gwh * 1000.0 / 8760.0
+    average_mw = network_gwh * 1000.0 / leap_hours(config.year)
     return {
         "year": config.year,
         "national_demand_twh": national_twh,

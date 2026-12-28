@@ -1,26 +1,36 @@
 id,name,from_bus,to_bus,vn_kv,circuits,conductor,tower,length_km,route_factor,in_service,commissioned,source,confidence,note
-LN_MAN_BAF_225,Manantali - Bafoulabe 225 kV,BUS_MANANTALI_225,BUS_BAFOULABE_225,225.0,2,ASTER 570,225kV-double-vertical,,1.15,TRUE,2001,omvs,reported,OMVS export corridor built with the Manantali plant
-LN_BAF_GOU_225,Bafoulabe - Gouina 225 kV,BUS_BAFOULABE_225,BUS_GOUINA_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,TRUE,2021,omvs,reported,Built with the Gouina scheme
-LN_GOU_FEL_225,Gouina - Felou 225 kV,BUS_GOUINA_225,BUS_FELOU_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,TRUE,2013,omvs,reported,Links the two run-of-river plants downstream of Manantali
-LN_FEL_KAY_225,Felou - Kayes 225 kV,BUS_FELOU_225,BUS_KAYES_225,225.0,1,ASTER 366,225kV-single-flat,,1.10,TRUE,2013,omvs,reported,Short feed into the Kayes hub
-LN_KAY_MAT_225,Kayes - Senegal 225 kV,BUS_KAYES_225,BUS_MATAM_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,TRUE,2002,omvs,reported,OMVS interconnection towards Senegal
-LN_MAN_KIT_225,Manantali - Kita 225 kV,BUS_MANANTALI_225,BUS_KITA_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,TRUE,2001,omvs,reported,Southern arm of the OMVS network towards Bamako
-LN_KIT_KOD_225,Kita - Bamako Kodialani 225 kV,BUS_KITA_225,BUS_KODIALANI_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,TRUE,2001,omvs,reported,Main import path into Bamako from the west
-LN_KOD_KAT_225,Kodialani - Kati 225 kV,BUS_KODIALANI_225,BUS_KATI_225,225.0,2,ASTER 570,225kV-double-vertical,,1.20,TRUE,2018,edm-sa,estimated,Urban double-circuit link north of Bamako
-LN_KOD_SIR_225,Kodialani - Sirakoro 225 kV,BUS_KODIALANI_225,BUS_SIRAKORO_225,225.0,2,ASTER 570,225kV-double-vertical,,1.25,TRUE,2018,edm-sa,estimated,Closes the Bamako 225 kV ring
-LN_SIR_SEG_225,Sirakoro - Segou 225 kV,BUS_SIRAKORO_225,BUS_SEGOU_225,225.0,1,ASTER 570,225kV-single-flat,,1.12,TRUE,2011,wapp,reported,First section of the Cote d'Ivoire interconnection
-LN_SEG_KOU_225,Segou - Koutiala 225 kV,BUS_SEGOU_225,BUS_KOUTIALA_225,225.0,1,ASTER 570,225kV-single-flat,,1.12,TRUE,2011,wapp,reported,Cotton-belt section of the interconnection
-LN_KOU_SIK_225,Koutiala - Sikasso 225 kV,BUS_KOUTIALA_225,BUS_SIKASSO_225,225.0,1,ASTER 570,225kV-single-flat,,1.12,TRUE,2011,wapp,reported,Southern section of the interconnection
-LN_SIK_FER_225,Sikasso - Ferkessedougou 225 kV,BUS_SIKASSO_225,BUS_FERKE_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,TRUE,2011,wapp,reported,Cote d'Ivoire interconnection; main import path in the dry season
-LN_SEG_MOP_225,Segou - Mopti 225 kV,BUS_SEGOU_225,BUS_MOPTI_225,225.0,1,ASTER 366,225kV-single-flat,,1.15,FALSE,,wapp,estimated,Extension towards Mopti; out of service in the base case
-LN_KOD_FOM_225,Bamako - Guinea 225 kV,BUS_KODIALANI_225,BUS_FOMI_225,225.0,1,ASTER 570,225kV-single-flat,,1.15,FALSE,,wapp,estimated,Planned Guinea interconnection; out of service in the base case
-LN_KOD_SOT_150,Kodialani - Sotuba 150 kV,BUS_KODIALANI_150,BUS_SOTUBA_150,150.0,1,ASTER 366,150kV-single-flat,,1.25,TRUE,1990,edm-sa,estimated,Urban 150 kV link along the Niger
-LN_KOD_BAL_150,Kodialani - Balingue 150 kV,BUS_KODIALANI_150,BUS_BALINGUE_150,150.0,2,ASTER 366,150kV-single-flat,,1.25,TRUE,2003,edm-sa,estimated,Feeds the Bamako thermal station
-LN_BAL_SEL_150,Balingue - Selingue 150 kV,BUS_BALINGUE_150,BUS_SELINGUE_150,150.0,1,ASTER 366,150kV-single-flat,,1.18,TRUE,1982,edm-sa,reported,Original Selingue evacuation line
-LN_SEL_BOU_150,Selingue - Bougouni 150 kV,BUS_SELINGUE_150,BUS_BOUGOUNI_150,150.0,1,ASTER 228,150kV-single-flat,,1.18,TRUE,2005,edm-sa,estimated,Sub-transmission towards the south
-LN_KAY_KAY33,Kayes 225/33 feeder,BUS_KAYES_33,BUS_KITA_33,33.0,1,ASTER 147,33kV-pin,180.0,1.0,FALSE,,edm-sa,estimated,Historic 33 kV link; open in the base case
-LN_BKO_LAF_33,Kodialani - Lafiabougou 33 kV,BUS_BADALABOUGOU_33,BUS_LAFIABOUGOU_33,33.0,2,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa,estimated,Urban 33 kV cable-equivalent link
-LN_BKO_FAL_33,Badalabougou - Faladie 33 kV,BUS_BADALABOUGOU_33,BUS_FALADIE_33,33.0,2,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa,estimated,Urban 33 kV link on the right bank
-LN_BKO_SOT_33,Sotuba - Faladie 33 kV,BUS_SOTUBA_33,BUS_FALADIE_33,33.0,1,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa,estimated,Ties the Sotuba busbar into the eastern network
-LN_SIR_SOT_33,Sirakoro - Sotuba 33 kV,BUS_SIRAKORO_33,BUS_SOTUBA_33,33.0,1,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa,estimated,Eastern Bamako 33 kV tie
-LN_SEG_MAR_33,Segou - Markala 33 kV,BUS_SEGOU_33,BUS_MARKALA_33,33.0,2,ASTER 228,33kV-pin,,1.20,TRUE,,edm-sa,estimated,Double circuit feeder to the Markala irrigation scheme; a single circuit of smaller section cannot hold the voltage over this distance
+LN_MAN_KAY_225,Manantali - Kayes 225 kV,BUS_MANANTALI_225,BUS_KAYES_225,225.0,1,ASTER 570,225kV-single-flat,181.2,1.0,TRUE,2002,osm,measured,Mapped route; single circuit
+LN_GOU_FEL_225,Gouina - Felou 225 kV,BUS_GOUINA_225,BUS_FELOU_225,225.0,1,ASTER 570,225kV-single-flat,55.8,1.0,TRUE,2022,osm,measured,Mapped route; single circuit
+LN_FEL_KAY_225,Felou - Kayes 225 kV,BUS_FELOU_225,BUS_KAYES_225,225.0,1,ASTER 570,225kV-single-flat,3.9,1.0,TRUE,2013,osm,measured,Mapped route; single circuit
+LN_KAY_BAK_225,Kayes - Bakel 225 kV,BUS_KAYES_225,BUS_BAKEL_225,225.0,1,ASTER 570,225kV-single-flat,133.2,1.0,TRUE,2002,osm,measured,Mapped route to the first substation in Senegal
+LN_MAN_KIT_225,Manantali - Kita 225 kV,BUS_MANANTALI_225,BUS_KITA_225,225.0,1,ASTER 570,225kV-single-flat,118.9,1.0,TRUE,2001,osm,measured,Mapped route; first half of the Manantali-Bamako line
+LN_KIT_KOD_225,Kita - Bamako Kodialani 225 kV,BUS_KITA_225,BUS_KODIALANI_225,225.0,1,ASTER 570,225kV-single-flat,182.0,1.0,TRUE,2001,osm,measured,Mapped route; second half of the Manantali-Bamako line
+LN_SEG_KOU_225,Segou - Koutiala 225 kV,BUS_SEGOU_225,BUS_KOUTIALA_225,225.0,1,ASTER 570,225kV-single-flat,150.7,1.0,TRUE,2012,osm,measured,Mapped route
+LN_KOU_SIK_225,Koutiala - Sikasso 225 kV,BUS_KOUTIALA_225,BUS_SIKASSO_225,225.0,1,ASTER 570,225kV-single-flat,136.7,1.0,TRUE,2012,osm,measured,Mapped route
+LN_SIK_FER_225,Sikasso - Ferkessedougou 225 kV,BUS_SIKASSO_225,BUS_FERKE_225,225.0,1,ASTER 570,225kV-single-flat,225.1,1.0,TRUE,2012,osm,measured,Mapped route; interconnection with Cote d'Ivoire
+LN_SIK_BOU_225,Sikasso - Bougouni 225 kV,BUS_SIKASSO_225,BUS_BOUGOUNI_225,225.0,2,ASTER 570,225kV-double-vertical,193.3,1.0,TRUE,2023,osm,measured,Mapped route; double circuit per the annual report p. 48
+LN_BOU_SAN_225,Bougouni - Sanankoroba 225 kV,BUS_BOUGOUNI_225,BUS_SANANKOROBA_225,225.0,2,ASTER 570,225kV-double-vertical,124.9,1.0,FALSE,,osm,measured,Mapped route; under construction at the end of 2024
+LN_SAN_KOD_225,Sanankoroba - Bamako 225 kV,BUS_SANANKOROBA_225,BUS_KODIALANI_225,225.0,2,ASTER 570,225kV-double-vertical,30.5,1.0,FALSE,,osm,estimated,Under construction; arrival substation in Bamako assumed
+LN_SAN_GUI_225,Sanankoroba - Guinea border 225 kV,BUS_SANANKOROBA_225,BUS_SIGUIRI_225,225.0,2,ASTER 570,225kV-double-vertical,127.0,1.0,FALSE,,edm-sa-2024,reported,Length from the annual report p. 47; under construction
+LN_KOD_SIR_150,Kodialani - Sirakoro 150 kV,BUS_KODIALANI_150,BUS_SIRAKORO_150,150.0,1,ASTER 228,150kV-single-flat,22.4,1.0,TRUE,,osm,measured,Direct circuit of the double-circuit line; same route as the circuit through Kalabancoro
+LN_KOD_KAL_150,Kodialani - Kalabancoro 150 kV,BUS_KODIALANI_150,BUS_KALABAN_150,150.0,1,ASTER 228,150kV-single-flat,7.1,1.0,TRUE,,osm,measured,Mapped route
+LN_KAL_SIR_150,Kalabancoro - Sirakoro 150 kV,BUS_KALABAN_150,BUS_SIRAKORO_150,150.0,1,ASTER 228,150kV-single-flat,15.3,1.0,TRUE,,osm,measured,Mapped route
+LN_KOD_LAF_150,Kodialani - Lafia 150 kV,BUS_KODIALANI_150,BUS_LAFIA_150,150.0,1,ASTER 228,150kV-single-flat,6.4,1.0,TRUE,,osm,measured,Mapped route; the only 150 kV feed of Lafia
+LN_SIR_BAL_150,Sirakoro - Balingue 150 kV,BUS_SIRAKORO_150,BUS_BALINGUE_150,150.0,2,ASTER 228,150kV-single-flat,12.1,1.0,TRUE,2023,osm,measured,Mapped route; rebuilt as a double circuit with the 100 MW plant (annual report p. 48)
+LN_SIR_SEL_150,Sirakoro - Selingue 150 kV,BUS_SIRAKORO_150,BUS_SELINGUE_150,150.0,1,ASTER 228,150kV-single-flat,118.0,1.0,TRUE,1980,osm,measured,Mapped route
+LN_SIR_FAN_150,Sirakoro - Fana 150 kV,BUS_SIRAKORO_150,BUS_FANA_150,150.0,1,ASTER 228,150kV-single-flat,107.9,1.0,TRUE,,osm,measured,Mapped route; first half of the Bamako-Segou line
+LN_FAN_SEG_150,Fana - Segou 150 kV,BUS_FANA_150,BUS_SEGOU_150,150.0,1,ASTER 228,150kV-single-flat,113.0,1.0,TRUE,,osm,measured,Mapped route; second half of the Bamako-Segou line
+LN_SEG_PTA_63,Segou - Pointe A 63 kV,BUS_SEGOU_63,BUS_POINTEA_63,63.0,1,ASTER 147,66kV-single-triangle,47.9,1.0,TRUE,2012,osm,measured,Mapped route
+LN_PTA_NIO_63,Pointe A - Niono 63 kV,BUS_POINTEA_63,BUS_NIONO_63,63.0,1,ASTER 147,66kV-single-triangle,58.4,1.0,TRUE,2012,osm,measured,Mapped route
+LN_SEL_YAN_63,Selingue - Yanfolila 63 kV,BUS_SELINGUE_63,BUS_YANFOLILA_63,63.0,1,ASTER 147,66kV-single-triangle,,1.1,TRUE,2012,osm,derived,118.6 km mapped to Kalana; the part to Yanfolila from the coordinates
+LN_LAF_DCO_30,Lafia - DCO 30 kV,BUS_LAFIABOUGOU_30,BUS_DCO_30,30.0,3,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa-2024,estimated,Three circuits in the interruption table; urban route estimated
+LN_BAL_DAR_30,Balingue - Darsalam 30 kV,BUS_BALINGUE_30,BUS_DARSALAM_30,30.0,2,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa-2024,estimated,Two circuits; urban route estimated
+LN_DAR_KAT_30,Darsalam - Kati 30 kV,BUS_DARSALAM_30,BUS_KATI_30,30.0,2,ASTER 228,33kV-pin,,1.25,TRUE,2024,edm-sa-2024,estimated,Two circuits; first listed in 2024
+LN_BAL_SOT_30,Balingue - Sotuba 30 kV,BUS_BALINGUE_30,BUS_SOTUBA_30,30.0,4,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa-2024,estimated,Four circuits; urban route estimated
+LN_BAL_BLK_30,Balingue - Balkou 30 kV,BUS_BALINGUE_30,BUS_BALKOU_30,30.0,6,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa-2024,estimated,Six circuits; urban route estimated
+LN_BAL_KOU_30,Balingue - Koulikoro 30 kV,BUS_BALINGUE_30,BUS_KOULIKORO_30,30.0,3,ASTER 228,33kV-pin,,1.1,TRUE,,edm-sa-2024,estimated,Three circuits along the Koulikoro road
+LN_KAL_BAD_30,Kalaban - Badala 30 kV,BUS_KALABAN_30,BUS_BADALABOUGOU_30,30.0,3,ASTER 228,33kV-pin,,1.35,TRUE,,edm-sa-2024,estimated,Three circuits; urban route estimated
+LN_LAF_DAR_30,Lafia - Darsalam 30 kV,BUS_LAFIABOUGOU_30,BUS_DARSALAM_30,30.0,4,ASTER 228,33kV-pin,,1.35,FALSE,,edm-sa-2024,estimated,Four circuits; open tie in the base case (assumption)
+LN_LAF_KAT_30,Lafia - Kati 30 kV,BUS_LAFIABOUGOU_30,BUS_KATI_30,30.0,1,ASTER 228,33kV-pin,,1.25,FALSE,,edm-sa-2024,estimated,One circuit; open tie in the base case (assumption)
+LN_DCO_BAD_30,DCO - Badala 30 kV,BUS_DCO_30,BUS_BADALABOUGOU_30,30.0,3,ASTER 228,33kV-pin,,1.35,FALSE,,edm-sa-2024,estimated,Three circuits across the river; open tie in the base case (assumption)
+LN_SIR_SOT_30,Sirakoro - Sotuba 30 kV,BUS_SIRAKORO_30,BUS_SOTUBA_30,30.0,2,ASTER 228,33kV-pin,,1.35,FALSE,2024,edm-sa-2024,estimated,Two circuits first listed in 2024; open tie in the base case (assumption)

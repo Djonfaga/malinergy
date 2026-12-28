@@ -4,7 +4,8 @@ Mali has the solar resource for hydrogen and none of the infrastructure. The
 question this module answers is narrow and concrete: if the surplus of a large
 photovoltaic plant at Segou were used to make hydrogen, what would it take to
 move it 250 km to Bamako by pipeline, and how does that compare with moving the
-same energy as electricity on the 225 kV line that already exists?
+same energy as electricity on the 150 kV line that already exists? No such
+plant stands at Segou today; this is a scenario, not a project.
 
 The comparison is the point. A hydrogen pipeline is not obviously the right
 answer for Mali, and a study that only sizes the pipeline without putting the
@@ -25,6 +26,24 @@ LHV_H2_KWH_KG = 33.33
 ELECTROLYSER_KWH_PER_KG = 53.0
 #: Water consumed per kilogram of hydrogen, including purification losses.
 WATER_LITRES_PER_KG_H2 = 15.0
+
+
+#: The existing 150 kV line Segou - Fana - Sirakoro: 221 km of ASTER 228 on a
+#: single circuit, see lines.csv.
+CORRIDOR_KM = 221.0
+CORRIDOR_KV = 150.0
+CORRIDOR_OHM_PER_KM = 0.1447
+
+
+def corridor_loss_percent(power_mw: float, power_factor: float = 0.95) -> float:
+    """Resistive loss of the Segou - Bamako line at a given loading, in percent.
+
+    Valid while the plant runs at full load, which is when the electrolyser
+    would run as well: both use the energy in the same hours.
+    """
+    current_ka = power_mw / (3**0.5 * CORRIDOR_KV * power_factor)
+    loss_mw = 3.0 * current_ka**2 * CORRIDOR_OHM_PER_KM * CORRIDOR_KM
+    return round(100.0 * loss_mw / power_mw, 1)
 
 
 @dataclass
@@ -145,13 +164,11 @@ def evaluate(scenario: HydrogenScenario | None = None) -> dict:
     result["electrolysis_efficiency_pct"] = round(
         100.0 * delivered_gwh / max(electrical_energy_gwh, 1e-9), 1
     )
-    # Losses on the existing 225 kV Segou-Bamako corridor carrying the same
-    # energy: about 228 km at roughly 0.071 ohm/km per circuit.
-    line_loss_pct = 3.2
+    line_loss_pct = corridor_loss_percent(scenario.electrolyser_mw)
     result["transmission_alternative"] = {
         "delivered_gwh_per_year": round(electrical_energy_gwh * (1 - line_loss_pct / 100.0), 1),
         "line_loss_pct": line_loss_pct,
-        "note": "the same electricity sent to Bamako on the 225 kV line that "
+        "note": "the same electricity sent to Bamako on the 150 kV line that "
         "already exists arrives as electricity, not as hydrogen that then has "
         "to be burned or converted back",
     }

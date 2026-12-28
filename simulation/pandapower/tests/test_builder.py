@@ -1,5 +1,6 @@
 """The translation into pandapower must preserve the exchange file exactly."""
 
+import pandapower as pp
 import pytest
 
 from mali_energy.config import BUILD_DIR
@@ -56,17 +57,31 @@ def test_solar_plants_are_static_generators(exchange):
             assert gen["id"] not in result.gen_index
 
 
-def test_capacitor_banks_are_negative_reactive_loads(exchange):
+def test_capacitors_supply_and_reactors_absorb_reactive_power(exchange):
     result = build(exchange, "dry_peak")
-    assert len(result.net.shunt) > 0
-    assert (result.net.shunt.q_mvar < 0).all()
+    types = set()
     for shunt in exchange["network"]["shunts"]:
         if shunt["id"] in result.shunt_index:
             index = result.shunt_index[shunt["id"]]
+            types.add(shunt["type"])
+            sign = -1.0 if shunt["type"] == "capacitor" else 1.0
             assert result.net.shunt.at[index, "q_mvar"] == pytest.approx(
-                -shunt["q_mvar_per_step"]
+                sign * shunt["q_mvar_per_step"]
             )
             assert result.net.shunt.at[index, "max_step"] == shunt["steps"]
+    assert types == {"capacitor", "reactor"}
+
+
+def test_tap_position_changes_the_voltage(exchange):
+    """pandapower ignores taps unless the type of the changer is named."""
+    net = build(exchange, "night_min").net
+    index = net.trafo.index[net.trafo.name == "TR_SEG_150_30"][0]
+    pp.runpp(net, calculate_voltage_angles=True, init="dc")
+    before = net.res_bus.vm_pu[net.trafo.at[index, "lv_bus"]]
+    net.trafo.at[index, "tap_pos"] -= 4
+    pp.runpp(net, calculate_voltage_angles=True, init="dc")
+    after = net.res_bus.vm_pu[net.trafo.at[index, "lv_bus"]]
+    assert after - before == pytest.approx(0.05, abs=0.02)
 
 
 def test_exactly_one_slack(exchange):

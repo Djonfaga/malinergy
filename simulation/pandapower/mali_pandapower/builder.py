@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass, field
+from importlib.util import find_spec
 from pathlib import Path
 
 import pandapower as pp
@@ -85,6 +86,9 @@ def build(
         f_hz=NOMINAL_FREQUENCY_HZ,
         sn_mva=BASE_MVA,
     )
+    # numba is optional: use it when it is there, and do not ask for it at
+    # every single load flow when it is not.
+    pp.set_user_pf_options(net, numba=find_spec("numba") is not None)
     result = BuildResult(net=net, case_name=case_name)
 
     # -- buses -------------------------------------------------------------
@@ -162,6 +166,8 @@ def build(
             tap_max=trafo["tap_max"],
             tap_step_percent=trafo["tap_step_percent"],
             tap_pos=trafo["tap_neutral"],
+            # Without a named type pandapower ignores the tap position.
+            tap_changer_type="Ratio",
             parallel=trafo["parallel"],
             name=trafo["id"],
             in_service=bool(trafo["in_service"]),

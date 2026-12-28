@@ -45,9 +45,16 @@ def test_wet_season_hydro_causes_higher_losses_than_dry(results):
     assert results["wet_peak"].summary["losses_pct"] > results["dry_peak"].summary["losses_pct"]
 
 
-def test_dry_peak_requires_load_shedding(results):
-    assert results["dry_peak"].shed_mw > 50.0
-    assert results["wet_peak"].shed_mw == 0.0
+def test_the_fleet_covers_the_peak_only_when_every_engine_has_fuel(exchange, results):
+    """The installed plant is enough, just. What the country lacked in 2024 was
+    fuel, not machines: at the real peak 222 MW of thermal plant was running."""
+    assert all(result.shed_mw == 0.0 for result in results.values())
+    case = exchange["cases"]["dry_peak"]
+    thermal = [g for g in exchange["network"]["generators"] if g["technology"] == "thermal"]
+    running = sum(case["generators"][g["id"]]["p_mw"] for g in thermal if g["in_service"])
+    installed = sum(g["capacity_mw"] for g in thermal if g["in_service"])
+    assert installed == pytest.approx(498.5, abs=0.1)
+    assert 0.90 < running / installed <= 1.0
 
 
 def test_capacitors_are_switched_out_at_light_load(results):
@@ -68,17 +75,34 @@ def test_reactive_shortfall_is_reported_not_hidden(results):
         assert any("reactive limits" in n for n in wet.notes)
 
 
-def test_n1_screening_classifies_every_branch(exchange):
-    frame = run_n1(exchange, "dry_peak")
-    assert len(frame) > 20
-    assert set(frame["status"]) <= {"secure", "violated", "non-convergent"}
-    assert frame["status"].eq("secure").sum() > 0
+@pytest.fixture(scope="module")
+def outages(exchange):
+    return run_n1(exchange, "dry_peak").set_index("outage")
+
+
+def test_n1_screening_classifies_every_branch(outages):
+    assert len(outages) > 20
+    assert set(outages["status"]) <= {"secure", "violated", "load lost", "non-convergent"}
+    assert outages["status"].eq("secure").sum() > 10
+
+
+def test_losing_the_line_from_manantali_costs_bamako_its_share(outages):
+    """A load flow alone drops the island and reports that nothing is wrong."""
+    corridor = outages.loc["LN_MAN_KIT_225"]
+    assert corridor["status"] == "load lost"
+    assert 80.0 < corridor["demand_lost_mw"] < 200.0
+
+
+def test_parallel_circuits_are_lost_one_at_a_time(outages):
+    cables = outages.loc["LN_BAL_BLK_30"]
+    assert cables["circuits_before"] == 6
+    assert cables["status"] == "secure"
 
 
 def test_short_circuit_levels_are_in_range(exchange):
     frame = run_short_circuit(exchange, "dry_peak")
     transmission = frame[frame["vn_kv"] == 225.0]
-    assert transmission["ikss_3ph_max_ka"].between(1.0, 15.0).all()
+    assert transmission["ikss_3ph_max_ka"].between(0.8, 15.0).all()
     # Minimum currents must be below maximum ones by construction.
     assert (frame["ikss_3ph_min_ka"] <= frame["ikss_3ph_max_ka"]).all()
     assert (frame["ikss_1ph_min_ka"] <= frame["ikss_1ph_max_ka"]).all()
@@ -87,23 +111,23 @@ def test_short_circuit_levels_are_in_range(exchange):
 def test_earth_fault_exceeds_three_phase_near_earthed_neutrals(exchange):
     """Not a defect: close to a solidly earthed star point the zero-sequence
     impedance is lower than the positive-sequence one, so the single-phase
-    current is the higher of the two. Kodialani, where the 225/150 kV bank is
-    earthed on both sides, is the clearest case in this network."""
+    current is the higher of the two. The 150 kV side of Kodialani, where the
+    225/150 kV bank is earthed on both sides, is the clearest case here."""
     frame = run_short_circuit(exchange, "dry_peak").set_index("bus")
-    kodialani = frame.loc["BUS_KODIALANI_225"]
+    kodialani = frame.loc["BUS_KODIALANI_150"]
     assert kodialani["ikss_1ph_max_ka"] > kodialani["ikss_3ph_max_ka"]
     # Remote from any earthing point the usual ordering holds.
-    koutiala = frame.loc["BUS_FERKE_225"]
-    assert koutiala["ikss_1ph_max_ka"] < koutiala["ikss_3ph_max_ka"]
+    ferke = frame.loc["BUS_FERKE_225"]
+    assert ferke["ikss_1ph_max_ka"] < ferke["ikss_3ph_max_ka"]
 
 
-def test_delta_fed_33kv_has_no_earth_fault_path(exchange):
-    """The 33 kV busbars sit on the delta winding of YNd transformers, so the
-    model has no zero-sequence source there and reports an earth-fault current
-    of practically zero. That is what the catalogue describes; the real
-    network earths its 33 kV neutral through an earthing transformer, which is
-    on the verification checklist."""
+def test_delta_fed_busbars_have_no_earth_fault_path(exchange):
+    """The 30, 33 and 63 kV busbars sit on the delta winding of YNd
+    transformers, so the model has no zero-sequence source there and reports an
+    earth-fault current of practically zero. That is what the catalogue
+    describes; the real network earths these neutrals through an earthing
+    transformer, which is on the verification checklist."""
     frame = run_short_circuit(exchange, "dry_peak")
-    distribution = frame[frame["vn_kv"] == 33.0]
+    distribution = frame[frame["vn_kv"] < 100.0]
     assert (distribution["ikss_1ph_max_ka"] < 0.05).all()
-    assert (distribution["ikss_3ph_max_ka"] > 1.0).all()
+    assert (distribution["ikss_3ph_max_ka"] > 0.3).all()

@@ -140,7 +140,7 @@ class DgsExport:
             ],
         )
         for bus in network["buses"]:
-            usage = USAGE_BUSBAR if bus["vn_kv"] >= 33.0 else USAGE_JUNCTION
+            usage = USAGE_BUSBAR if bus["vn_kv"] >= 30.0 else USAGE_JUNCTION
             table.rows.append(
                 [
                     self._id(f"bus.{bus['id']}"),

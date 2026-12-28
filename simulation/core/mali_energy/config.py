@@ -43,9 +43,6 @@ NOMINAL_FREQUENCY_HZ = 50.0
 #: and generation dispatch in the committed dataset refers to this year.
 REFERENCE_YEAR = 2024
 
-#: Voltage levels present in the Malian interconnected network, in kV.
-VOLTAGE_LEVELS_KV = (225.0, 150.0, 66.0, 33.0, 30.0, 15.0, 0.4)
-
 #: Statutory steady-state voltage band applied in the studies (p.u.).
 #: WAPP Operation Manual practice for transmission planning; tighten or relax
 #: through :class:`StudyConfig` rather than editing this constant.
@@ -66,21 +63,25 @@ class StudyConfig:
     """
 
     year: int = REFERENCE_YEAR
-    #: Share of national electricity demand served by the EDM-SA interconnected
-    #: network, the remainder being isolated centres and captive industrial
-    #: generation (mainly gold mines). See docs/assumptions.md.
-    utility_demand_share: float = 0.55
-    #: Ratio of system peak power to average power over the year.
-    peak_to_average_ratio: float = 1.42
+    #: Demand on the EDM-SA interconnected network as a share of national
+    #: electricity demand; the rest is isolated centres and the generators of
+    #: industry, mainly gold mines. Derived from the energy delivered and not
+    #: delivered in 2024, see calibration.demand_level().
+    utility_demand_share: float = 0.532
+    #: Ratio of system peak power to average power over the year, measured in
+    #: 2022, the last year before large-scale rationing.
+    peak_to_average_ratio: float = 1.46
     #: Aggregate power factor of distribution loads (inductive).
     load_power_factor: float = 0.92
-    #: Total technical and commercial losses between generation and the meter.
-    #: Split below, because only part of it is inside the modelled network.
-    network_loss_fraction: float = 0.185
+    #: Total technical and commercial losses between the plants and the meter:
+    #: 1,368 GWh sold from 1,687 GWh of net production in 2024. Split below,
+    #: because only part of it is inside the modelled network.
+    network_loss_fraction: float = 0.189
     #: Losses that the load flow itself computes, i.e. those occurring on the
-    #: 225 kV, 150 kV and 33 kV network represented in the catalogue. The
-    #: dispatch covers this share; the load flow then reproduces it.
-    transmission_loss_fraction: float = 0.040
+    #: 225 kV to 30 kV network represented in the catalogue. The dispatch
+    #: covers this share; the load flow then reproduces it. The utility loses
+    #: 10.3 % before the distribution network, see docs/assumptions.md.
+    transmission_loss_fraction: float = 0.058
     voltage_limits_pu: tuple[float, float] = VOLTAGE_LIMITS_PU
     loading_limit_pct: float = LOADING_LIMIT_NORMAL_PCT
     slack_bus: str = "BUS_MANANTALI_225"
@@ -90,11 +91,11 @@ class StudyConfig:
 
     @property
     def distribution_loss_fraction(self) -> float:
-        """Losses below 33 kV, which the catalogue does not represent.
+        """Losses outside the modelled network, mostly below 30 kV.
 
         Bus demands are grossed up by this share so that the modelled network
         carries the current those losses actually draw. Applying the whole
-        loss fraction to the dispatch instead would inject roughly 18 % more
+        loss fraction to the dispatch instead would inject roughly 14 % more
         generation than the modelled network consumes, and the surplus would
         vanish into the slack bus.
         """

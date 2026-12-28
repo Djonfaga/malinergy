@@ -122,7 +122,9 @@ class Donnees:
         defauts: list[str] = []
         for nom in (*PUBLIES, "institutions"):
             contenu = self.brut(nom)
-            defauts += [f"{nom} : {d}" for d in _structure(contenu, nom)]
+            defauts += [f"{nom} : {d}" for d in _structure(contenu)]
+            if nom in PUBLIES and not contenu.get("resume"):
+                defauts.append(f"{nom} : « resume » manque")
             defauts += [f"{nom} : {d}" for d in self._citations(contenu)]
             defauts += [f"{nom} : {d}" for d in _textes(contenu)]
         defauts += [f"sources : {d}" for d in self._sources()]
@@ -169,7 +171,7 @@ def _objets(contenu: Any) -> Iterator[dict[str, Any]]:
             yield from _objets(valeur)
 
 
-def _structure(contenu: dict[str, Any], nom: str) -> list[str]:
+def _structure(contenu: dict[str, Any]) -> list[str]:
     defauts = [f"« {champ} » manque" for champ in ("titre", "lignes") if not contenu.get(champ)]
     colonnes = contenu.get("colonnes")
     if defauts or not colonnes:

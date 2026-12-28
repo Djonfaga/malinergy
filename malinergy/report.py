@@ -197,7 +197,7 @@ Source : EDM-SA, p. 47 et 48, pour l'avancement ; les nouvelles viennent des art
 
 def _modele(m: dict) -> str:
     pannes = m["pannes"]
-    pire = max((p for p in pannes if p["type"] == "ligne"), key=lambda p: p["non_servi_mw"])
+    pire = max((p for p in pannes if p["type"] == "ligne"), key=lambda p: p["non_servi_mw"] or 0)
     sans_effet = sum(1 for p in pannes if p["effet"] == "sans effet")
     lignes = [[f["cas"], n(f["perdu_mw"], 1), n(f["chute_hz_s"], 2), n(f["minimum_hz"], 2), f["coupe_mw"]] for f in m["frequence"]]
     return f"""## Ce que calcule le modèle du réseau

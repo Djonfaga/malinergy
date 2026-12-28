@@ -24,8 +24,8 @@ _MOTS = {
 _MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
          "octobre", "novembre", "décembre")
 EFFETS = {
-    "secure": "sans effet", "load lost": "clients privés de courant",
-    "violated": "surcharge ou tension trop basse", "non-convergent": "aucun état stable",
+    "secure": "sans effet", "load lost": "clients coupés",
+    "violated": "surcharge ou tension basse", "non-convergent": "pas de solution",
 }
 _SOURCES = {"hydro": "hydraulique", "thermal": "thermique", "solar": "solaire", "storage": "batterie"}
 _CAS = {
@@ -112,8 +112,9 @@ def lire(chemin: Path | str = RESULTATS) -> dict[str, Any]:
         "pannes": [
             {"nom": noms[o["outage"]], "type": "ligne" if o["element"] == "line" else "transformateur",
              "circuits": o["circuits_before"], "effet": EFFETS[o["status"]],
-             "non_servi_mw": o["demand_lost_mw"], "tension_min_pct": _pour_cent(o["vm_min_pu"]),
-             "charge_max_pct": o["max_loading_pct"]}
+             # Sans solution, le modèle ne dit pas combien de clients restent servis.
+             "non_servi_mw": None if o["status"] == "non-convergent" else o["demand_lost_mw"],
+             "tension_min_pct": _pour_cent(o["vm_min_pu"]), "charge_max_pct": o["max_loading_pct"]}
             for o in r["outages"]
         ],
         "accueil": [

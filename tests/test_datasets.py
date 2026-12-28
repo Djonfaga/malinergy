@@ -30,6 +30,7 @@ class Forme(unittest.TestCase):
             "une source inconnue": lambda c: c.update(source="inconnue"),
             "une page qui n'existe pas": lambda c: c.update(pages="159"),
             "un texte à la place d'un nombre": lambda c: c["lignes"][0].update(pointe_mw="beaucoup"),
+            "un tableau sans résumé": lambda c: c.pop("resume"),
             "une colonne oubliée": lambda c: c["lignes"][0].pop("clients"),
             "une ligne en double": lambda c: c["lignes"].append(c["lignes"][0]),
             "une espace manquante": lambda c: c.update(titre="Vingt ans: les chiffres"),

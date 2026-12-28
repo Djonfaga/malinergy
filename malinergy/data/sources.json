@@ -1,5 +1,6 @@
 {
   "titre": "Sources",
+  "resume": "Les documents, les cartes et les mesures d’où viennent les chiffres, avec leur adresse.",
   "lignes": [
     {"id": "edm-2024", "titre": "Rapport annuel d’activités 2024 (comptes rendus technique et financier, annexes)", "editeur": "Énergie du Mali (EDM-SA)", "date": "2026-01", "url": "https://www.edmsa.ml/sites/default/files/Actualites/2026-01/CRT%20+%20CRF%20+%20Annexes%202024.pdf", "type": "officiel", "consulte": "2026-12-28", "note": "158 pages. Les pages citées sont celles du fichier PDF, pas les numéros imprimés."},
     {"id": "edm-simulateur", "titre": "Simulateur de consommation basse tension", "editeur": "Énergie du Mali (EDM-SA)", "date": null, "url": "https://www.edmsa.ml/service/simulateur-conso-bt", "type": "officiel", "consulte": "2026-12-28", "note": "EDM-SA le dit indicatif. Prix relevés compteur par compteur le 28 décembre 2026."},

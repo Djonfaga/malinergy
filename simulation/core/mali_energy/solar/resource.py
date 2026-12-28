@@ -156,13 +156,16 @@ def irradiance(
 ) -> IrradianceResult:
     """Best available hourly resource for a site.
 
-    ``allow_network=True`` permits a live PVGIS call; the default only reads
-    what is already cached, so a study run is reproducible and offline.
+    ``allow_network=True`` permits live calls to PVGIS and NASA POWER; the
+    default only reads what is already cached, so a study run is reproducible
+    and offline.
     """
+    offline = not allow_network
     if allow_network or pvgis.available(latitude, longitude):
         try:
             frame = pvgis.hourly_series(
-                latitude, longitude, start_year=year, end_year=year, peak_power_kw=1.0
+                latitude, longitude, start_year=year, end_year=year, peak_power_kw=1.0,
+                offline=offline,
             )
             data = pd.DataFrame(
                 {
@@ -190,7 +193,7 @@ def irradiance(
 
     try:
         frame = nasa_power.hourly(
-            latitude, longitude, start=f"{year}0101", end=f"{year}1231"
+            latitude, longitude, start=f"{year}0101", end=f"{year}1231", offline=offline
         )
         data = pd.DataFrame(
             {

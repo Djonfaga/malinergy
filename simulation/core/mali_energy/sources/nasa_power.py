@@ -31,8 +31,14 @@ def hourly(
     start: str = "20200101",
     end: str = "20231231",
     refresh: bool = False,
+    offline: bool = False,
 ) -> pd.DataFrame:
-    """Hourly meteorology for one point, indexed in UTC."""
+    """Hourly meteorology for one point, indexed in UTC.
+
+    The service answers in local solar time unless it is asked for UTC. West of
+    7.5 degrees W, at Kita and Safo, that is one hour behind, which would move
+    their sunrise into the night while Segou and Sikasso stayed right.
+    """
     params = {
         "parameters": ",".join(PARAMETERS),
         "community": "RE",
@@ -41,10 +47,16 @@ def hourly(
         "start": start,
         "end": end,
         "format": "JSON",
+        "time-standard": "UTC",
     }
-    name = f"power_{latitude:.3f}_{longitude:.3f}_{start}_{end}.json"
-    cached = fetch(API, params=params, filename=name, subdir="nasa_power", refresh=refresh)
+    name = f"power_{latitude:.3f}_{longitude:.3f}_{start}_{end}_utc.json"
+    cached = fetch(
+        API, params=params, filename=name, subdir="nasa_power", refresh=refresh, offline=offline
+    )
     payload = cached.json()
+    standard = payload.get("header", {}).get("time_standard", "UTC")
+    if standard != "UTC":
+        raise ValueError(f"{name} is in {standard}, not in UTC; fetch it again")
     series = payload["properties"]["parameter"]
 
     frame = pd.DataFrame({PARAMETERS[k]: pd.Series(v) for k, v in series.items() if k in PARAMETERS})

@@ -33,6 +33,7 @@ def hourly_series(
     azimuth: float = 0.0,
     tracking: int = 0,
     refresh: bool = False,
+    offline: bool = False,
 ) -> pd.DataFrame:
     """Hourly PV output and irradiance for one site.
 
@@ -45,6 +46,8 @@ def hourly_series(
         0 = due south in the PVGIS convention.
     tracking:
         0 = fixed, 1 = single-axis horizontal, 2 = two-axis.
+    offline:
+        Only read a stored answer, never ask the service.
 
     Returns
     -------
@@ -70,7 +73,9 @@ def hourly_series(
         params["angle"] = tilt
 
     name = f"pvgis_{latitude:.3f}_{longitude:.3f}_{start_year}_{end_year}_{tracking}.csv"
-    cached = fetch(SERIES_API, params=params, filename=name, subdir="pvgis", refresh=refresh)
+    cached = fetch(
+        SERIES_API, params=params, filename=name, subdir="pvgis", refresh=refresh, offline=offline
+    )
     return _parse_seriescalc(cached.text)
 
 

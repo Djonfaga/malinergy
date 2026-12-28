@@ -69,6 +69,7 @@ def fetch(
     params: dict | None = None,
     headers: dict | None = None,
     subdir: str = "",
+    offline: bool = False,
 ) -> CachedFile:
     """Download ``url`` once and reuse the cached copy afterwards.
 
@@ -78,9 +79,10 @@ def fetch(
         Ignore an existing cache entry and re-download.
     subdir:
         Optional folder under ``data/raw`` to keep sources tidy.
+    offline:
+        Only read what is already stored; raise :class:`FetchError` otherwise.
     """
     target_dir = RAW_DIR / subdir if subdir else RAW_DIR
-    target_dir.mkdir(parents=True, exist_ok=True)
     name = filename or _slug(url)
     path = target_dir / name
     meta_path = path.with_suffix(path.suffix + ".meta.json")
@@ -95,6 +97,10 @@ def fetch(
             from_cache=True,
         )
 
+    if offline:
+        raise FetchError(f"{name} is not stored in {target_dir}, and this run may not use the network")
+
+    target_dir.mkdir(parents=True, exist_ok=True)
     last_error: Exception | None = None
     for attempt in range(retries):
         try:

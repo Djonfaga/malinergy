@@ -20,14 +20,13 @@ are written by the programs, so their numbers always match the last run.
 
 ## Run it
 
-Python 3.10 or newer, from the repository root:
+Python 3.11 or newer, from the repository root:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -e simulation/core -e simulation/pandapower -e simulation/pandapipes \
-            -e simulation/openmodelica -e simulation/simscape -e simulation/powerfactory
-pip install -e simulation/pypsa
-pip install -e simulation/benchmark
+            -e simulation/openmodelica -e simulation/simscape -e simulation/powerfactory \
+            -e simulation/pypsa -e simulation/benchmark
 
 ./simulation/reproduce.sh --quick      # everything; without --quick in finer steps
 ```

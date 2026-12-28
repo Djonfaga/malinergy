@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "mali-powerfactory"
 version = "1.0.0"
 description = "PowerFactory export and automation for the Malian interconnected network"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Bourama Djonfaga", email = "bourama.phd@gmail.com" }]
 dependencies = ["mali-energy-core"]
 

@@ -1,6 +1,6 @@
 # Core data layer
 numpy>=1.26
-pandas>=2.1
+pandas>=2.3,<3
 requests>=2.31
 pvlib>=0.11
 

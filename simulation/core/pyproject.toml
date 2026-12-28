@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,11 +8,12 @@ version = "1.0.0"
 description = "Canonical data layer for the Mali power-system simulation benchmark"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Bourama Djonfaga", email = "bourama.phd@gmail.com" }]
 dependencies = [
     "numpy>=1.26",
-    "pandas>=2.1",
+    # pandapower does not work with pandas 3 yet.
+    "pandas>=2.3,<3",
     "requests>=2.31",
     "pvlib>=0.11",
 ]

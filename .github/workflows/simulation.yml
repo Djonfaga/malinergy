@@ -28,14 +28,13 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          # One after the other: pandapower and PyPSA ask for different versions of
-          # pandas and cannot be resolved in one step.
-          for package in core pandapower pandapipes openmodelica simscape powerfactory pypsa benchmark; do
-            pip install -e "simulation/$package"
-          done
+          pip install -e simulation/core -e simulation/pandapower -e simulation/pandapipes \
+                      -e simulation/openmodelica -e simulation/simscape -e simulation/powerfactory \
+                      -e simulation/pypsa -e simulation/benchmark
           # rumoca compiles and runs the Modelica files. The version of ruff is fixed,
           # because a newer one may bring new rules and fail old code.
           pip install pytest pytest-xdist "rumoca>=0.11" ruff==0.17.8
+          pip check
 
       - name: Style
         run: ruff check --config simulation/ruff.toml simulation

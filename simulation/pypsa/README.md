@@ -15,8 +15,8 @@ mali-pypsa validate            # against the annual report and against pandapowe
 pytest
 ```
 
-PyPSA asks for a newer pandas than pandapower does. Both work together with pandas 2.3;
-install them one after the other, not in one command.
+From version 1.3 on, PyPSA asks for pandas 3, which pandapower cannot use yet. The model
+therefore stays with PyPSA 1.2 and pandas 2.3.
 
 ## What the model contains
 

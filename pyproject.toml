@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "malinergy"
-version = "0.1.0"
-description = "Plateforme de connaissances ouverte sur le secteur energetique malien: donnees sourcees et analyse d'aide a la decision."
+version = "1.0.0"
+description = "Les chiffres de l'électricité au Mali, avec leur source"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "CC-BY-4.0"}
-keywords = ["mali", "energie", "electricite", "edm-sa", "solaire", "politique publique"]
+license = { text = "CC-BY-4.0" }
+keywords = ["mali", "énergie", "électricité", "edm-sa", "solaire", "données ouvertes"]
 dependencies = []
 
 [project.optional-dependencies]
@@ -19,10 +19,20 @@ pdf = ["reportlab>=4"]
 malinergy = "malinergy.cli:main"
 
 [project.urls]
-Source = "https://github.com/djonfaga/malinergy"
+Source = "https://github.com/Djonfaga/malinergy"
+Site = "https://malinergy.vercel.app"
 
 [tool.setuptools]
 packages = ["malinergy", "malinergy.analysis"]
 
 [tool.setuptools.package-data]
 malinergy = ["data/*.json"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "SIM", "RUF"]
+# Le français a ses propres apostrophes, espaces et tirets.
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]

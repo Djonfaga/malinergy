@@ -1,0 +1,205 @@
+{
+ "titre": "Les centrales du réseau interconnecté",
+ "resume": "Puissance installée, production de 2023 et 2024 et apport à la pointe du 3 février 2024 à 22 h.",
+ "source": "edm-2024",
+ "pages": "35, 92, 120, 121",
+ "colonnes": [
+  {
+   "cle": "centrale",
+   "titre": "Centrale"
+  },
+  {
+   "cle": "source_energie",
+   "titre": "Source"
+  },
+  {
+   "cle": "exploitant",
+   "titre": "Exploitant"
+  },
+  {
+   "cle": "puissance_mw",
+   "titre": "Puissance installée",
+   "unite": "MW",
+   "decimales": 1
+  },
+  {
+   "cle": "production_2023_gwh",
+   "titre": "Production 2023",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "production_2024_gwh",
+   "titre": "Production 2024",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "pointe_2024_mw",
+   "titre": "À la pointe du 3 février 2024",
+   "unite": "MW",
+   "decimales": 1
+  }
+ ],
+ "notes": [
+  "Kita : puissance des panneaux, en MWc. La pointe tombe à 22 h, le solaire n’y apporte rien.",
+  "À la pointe, Sirakoro a donné 113,3 MW pour 100 MW de puissance déclarée : ses huit groupes sont de 14 MW chacun.",
+  "La Côte d’Ivoire a livré 14,1 MW ce soir-là pour un contrat ramené à 10 MW dans l’année.",
+  "La location SES de Balingué s’est arrêtée en septembre 2024 : elle a produit dans l’année mais ne compte plus dans la puissance installée."
+ ],
+ "lignes": [
+  {
+   "centrale": "Manantali, Félou et Gouina (part du Mali)",
+   "source_energie": "hydraulique",
+   "exploitant": "SOGEM (OMVS)",
+   "puissance_mw": 178.6,
+   "production_2023_gwh": 786.71,
+   "production_2024_gwh": 800.88,
+   "pointe_2024_mw": 127.93
+  },
+  {
+   "centrale": "Sirakoro, BID 100",
+   "source_energie": "thermique",
+   "exploitant": "EDM-SA",
+   "puissance_mw": 100.0,
+   "production_2023_gwh": 261.73,
+   "production_2024_gwh": 227.16,
+   "pointe_2024_mw": 113.3
+  },
+  {
+   "centrale": "Balingué BID",
+   "source_energie": "thermique",
+   "exploitant": "EDM-SA",
+   "puissance_mw": 71.6,
+   "production_2023_gwh": 172.96,
+   "production_2024_gwh": 115.39,
+   "pointe_2024_mw": 43.6
+  },
+  {
+   "centrale": "Sélingué",
+   "source_energie": "hydraulique",
+   "exploitant": "EDM-SA",
+   "puissance_mw": 47.0,
+   "production_2023_gwh": 182.2,
+   "production_2024_gwh": 168.84,
+   "pointe_2024_mw": 22.0
+  },
+  {
+   "centrale": "Badalabougou, location SES",
+   "source_energie": "thermique",
+   "exploitant": "SES",
+   "puissance_mw": 24.0,
+   "production_2023_gwh": 108.77,
+   "production_2024_gwh": 36.12,
+   "pointe_2024_mw": 20.97
+  },
+  {
+   "centrale": "Balingué, location SES",
+   "source_energie": "thermique",
+   "exploitant": "SES",
+   "puissance_mw": 0.0,
+   "production_2023_gwh": 91.75,
+   "production_2024_gwh": 45.82,
+   "pointe_2024_mw": 15.56
+  },
+  {
+   "centrale": "Importation de Côte d’Ivoire (contrat)",
+   "source_energie": "importations",
+   "exploitant": "CIE",
+   "puissance_mw": 10.0,
+   "production_2023_gwh": 254.98,
+   "production_2024_gwh": 111.38,
+   "pointe_2024_mw": 14.07
+  },
+  {
+   "centrale": "Lafiabougou, location SES",
+   "source_energie": "thermique",
+   "exploitant": "SES",
+   "puissance_mw": 30.0,
+   "production_2023_gwh": 96.85,
+   "production_2024_gwh": 39.4,
+   "pointe_2024_mw": 13.8
+  },
+  {
+   "centrale": "Darsalam, location SES",
+   "source_energie": "thermique",
+   "exploitant": "SES",
+   "puissance_mw": 10.0,
+   "production_2023_gwh": 58.65,
+   "production_2024_gwh": 30.14,
+   "pointe_2024_mw": 9.14
+  },
+  {
+   "centrale": "Darsalam",
+   "source_energie": "thermique",
+   "exploitant": "EDM-SA",
+   "puissance_mw": 36.6,
+   "production_2023_gwh": 65.72,
+   "production_2024_gwh": 9.82,
+   "pointe_2024_mw": 5.3
+  },
+  {
+   "centrale": "Balingué Deutz",
+   "source_energie": "thermique",
+   "exploitant": "EDM-SA",
+   "puissance_mw": 24.3,
+   "production_2023_gwh": 11.13,
+   "production_2024_gwh": 18.34,
+   "pointe_2024_mw": 0.0
+  },
+  {
+   "centrale": "Kayes, Albatros",
+   "source_energie": "thermique",
+   "exploitant": "Albatros Energy Mali",
+   "puissance_mw": 92.0,
+   "production_2023_gwh": 78.64,
+   "production_2024_gwh": 0.0,
+   "pointe_2024_mw": 0.0
+  },
+  {
+   "centrale": "Kati, location BDK",
+   "source_energie": "thermique",
+   "exploitant": "BDK",
+   "puissance_mw": 50.0,
+   "production_2023_gwh": 200.54,
+   "production_2024_gwh": 0.0,
+   "pointe_2024_mw": 0.0
+  },
+  {
+   "centrale": "Sirakoro, location Aksa",
+   "source_energie": "thermique",
+   "exploitant": "Aksa",
+   "puissance_mw": 40.0,
+   "production_2023_gwh": 98.9,
+   "production_2024_gwh": 0.85,
+   "pointe_2024_mw": 0.0
+  },
+  {
+   "centrale": "Balkou, location Aksa",
+   "source_energie": "thermique",
+   "exploitant": "Aksa",
+   "puissance_mw": 20.0,
+   "production_2023_gwh": 96.59,
+   "production_2024_gwh": 16.51,
+   "pointe_2024_mw": 0.0
+  },
+  {
+   "centrale": "Kita, Akuo",
+   "source_energie": "solaire",
+   "exploitant": "Akuo",
+   "puissance_mw": 50.0,
+   "production_2023_gwh": 79.77,
+   "production_2024_gwh": 82.49,
+   "pointe_2024_mw": 0.0
+  },
+  {
+   "centrale": "Sotuba",
+   "source_energie": "hydraulique",
+   "exploitant": "EDM-SA",
+   "puissance_mw": 5.7,
+   "production_2023_gwh": 0.0,
+   "production_2024_gwh": 0.0,
+   "pointe_2024_mw": 0.0
+  }
+ ]
+}

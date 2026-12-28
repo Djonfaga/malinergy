@@ -1,0 +1,554 @@
+{
+ "pertes": [
+  {
+   "annee": 2004,
+   "gwh": 166.9,
+   "pct": 26.45
+  },
+  {
+   "annee": 2005,
+   "gwh": 179.7,
+   "pct": 24.93
+  },
+  {
+   "annee": 2006,
+   "gwh": 188.6,
+   "pct": 23.43
+  },
+  {
+   "annee": 2007,
+   "gwh": 203.1,
+   "pct": 23.46
+  },
+  {
+   "annee": 2008,
+   "gwh": 215.9,
+   "pct": 22.91
+  },
+  {
+   "annee": 2009,
+   "gwh": 218,
+   "pct": 21.74
+  },
+  {
+   "annee": 2010,
+   "gwh": 234.7,
+   "pct": 21.4
+  },
+  {
+   "annee": 2011,
+   "gwh": 266.9,
+   "pct": 22.01
+  },
+  {
+   "annee": 2012,
+   "gwh": 258.7,
+   "pct": 19.92
+  },
+  {
+   "annee": 2013,
+   "gwh": 308.5,
+   "pct": 22
+  },
+  {
+   "annee": 2014,
+   "gwh": 360,
+   "pct": 22.87
+  },
+  {
+   "annee": 2015,
+   "gwh": 366.2,
+   "pct": 21.39
+  },
+  {
+   "annee": 2016,
+   "gwh": 416.3,
+   "pct": 21.85
+  },
+  {
+   "annee": 2017,
+   "gwh": 430.3,
+   "pct": 20.67
+  },
+  {
+   "annee": 2018,
+   "gwh": 488.8,
+   "pct": 22.02
+  },
+  {
+   "annee": 2019,
+   "gwh": 551.1,
+   "pct": 22.84
+  },
+  {
+   "annee": 2020,
+   "gwh": 619,
+   "pct": 23.85
+  },
+  {
+   "annee": 2021,
+   "gwh": 659.9,
+   "pct": 23.49
+  },
+  {
+   "annee": 2022,
+   "gwh": 696.4,
+   "pct": 24.12
+  },
+  {
+   "annee": 2023,
+   "gwh": 596.8,
+   "pct": 21.03
+  },
+  {
+   "annee": 2024,
+   "gwh": 368.7,
+   "pct": 20.01
+  }
+ ],
+ "pertes_par_etape": [
+  {
+   "etape": "consommé par les centrales",
+   "gwh": 15.98,
+   "pct": 0.94
+  },
+  {
+   "etape": "perdu sur les lignes et dans les postes",
+   "gwh": 173.07,
+   "pct": 10.16
+  },
+  {
+   "etape": "perdu ou non facturé en ville",
+   "gwh": 145.67,
+   "pct": 8.55
+  }
+ ],
+ "ecart_prix_cout": [
+  {
+   "annee": 2004,
+   "fcfa": 31.15
+  },
+  {
+   "annee": 2005,
+   "fcfa": 19.08
+  },
+  {
+   "annee": 2006,
+   "fcfa": 20.4
+  },
+  {
+   "annee": 2007,
+   "fcfa": 32.75
+  },
+  {
+   "annee": 2008,
+   "fcfa": 21.02
+  },
+  {
+   "annee": 2009,
+   "fcfa": 16.4
+  },
+  {
+   "annee": 2010,
+   "fcfa": 19.25
+  },
+  {
+   "annee": 2011,
+   "fcfa": 36.1
+  },
+  {
+   "annee": 2012,
+   "fcfa": 39.92
+  },
+  {
+   "annee": 2013,
+   "fcfa": 44.93
+  },
+  {
+   "annee": 2014,
+   "fcfa": 49.9
+  },
+  {
+   "annee": 2015,
+   "fcfa": 33.85
+  },
+  {
+   "annee": 2016,
+   "fcfa": 33.36
+  },
+  {
+   "annee": 2017,
+   "fcfa": 31.6
+  },
+  {
+   "annee": 2018,
+   "fcfa": 32.3
+  },
+  {
+   "annee": 2019,
+   "fcfa": 67.19
+  },
+  {
+   "annee": 2020,
+   "fcfa": 61.69
+  },
+  {
+   "annee": 2021,
+   "fcfa": 58.22
+  },
+  {
+   "annee": 2022,
+   "fcfa": 116.14
+  },
+  {
+   "annee": 2023,
+   "fcfa": 116.29
+  },
+  {
+   "annee": 2024,
+   "fcfa": 97.87
+  }
+ ],
+ "charges_par_kwh": {
+  "2023": [
+   {
+    "poste": "Combustible des centrales",
+    "fcfa": 110.17
+   },
+   {
+    "poste": "Achats d’électricité",
+    "fcfa": 41.05
+   },
+   {
+    "poste": "Amortissements et provisions",
+    "fcfa": 18.83
+   },
+   {
+    "poste": "Autres achats (pièces, matériel de réseau, lubrifiants…)",
+    "fcfa": 16.42
+   },
+   {
+    "poste": "Personnel",
+    "fcfa": 13.97
+   },
+   {
+    "poste": "Charges financières",
+    "fcfa": 9.19
+   },
+   {
+    "poste": "Services extérieurs",
+    "fcfa": 6.51
+   },
+   {
+    "poste": "Impôts et taxes",
+    "fcfa": 3.88
+   },
+   {
+    "poste": "Autres charges",
+    "fcfa": 2.05
+   },
+   {
+    "poste": "Transports",
+    "fcfa": 0.04
+   }
+  ],
+  "2024": [
+   {
+    "poste": "Combustible des centrales",
+    "fcfa": 74.76
+   },
+   {
+    "poste": "Achats d’électricité",
+    "fcfa": 50.27
+   },
+   {
+    "poste": "Amortissements et provisions",
+    "fcfa": 24.83
+   },
+   {
+    "poste": "Personnel",
+    "fcfa": 18.86
+   },
+   {
+    "poste": "Autres achats (pièces, matériel de réseau, lubrifiants…)",
+    "fcfa": 10.04
+   },
+   {
+    "poste": "Services extérieurs",
+    "fcfa": 7.39
+   },
+   {
+    "poste": "Charges financières",
+    "fcfa": 7.12
+   },
+   {
+    "poste": "Impôts et taxes",
+    "fcfa": 2.99
+   },
+   {
+    "poste": "Autres charges",
+    "fcfa": 1.97
+   },
+   {
+    "poste": "Transports",
+    "fcfa": 0.07
+   }
+  ]
+ },
+ "subvention_par_kwh": {
+  "2023": 15.62,
+  "2024": 40.71
+ },
+ "coupures": [
+  {
+   "annee": 2020,
+   "coupures": 8230,
+   "duree_heures": 4967.6,
+   "sur_defaut": 6944,
+   "programmees": 1286
+  },
+  {
+   "annee": 2021,
+   "coupures": 8453,
+   "duree_heures": 5409.1,
+   "sur_defaut": 7124,
+   "programmees": 1329
+  },
+  {
+   "annee": 2022,
+   "coupures": 8861,
+   "duree_heures": 5732.4,
+   "sur_defaut": 7188,
+   "programmees": 1673
+  },
+  {
+   "annee": 2023,
+   "coupures": 10116,
+   "duree_heures": 8200.3,
+   "sur_defaut": 7373,
+   "programmees": 2743
+  },
+  {
+   "annee": 2024,
+   "coupures": 14123,
+   "duree_heures": 11613.7,
+   "sur_defaut": 7965,
+   "programmees": 6158
+  }
+ ],
+ "non_distribuee": {
+  "2023": {
+   "gwh": 401.75,
+   "pct_des_ventes": 17.93,
+   "fois_la_tolerance": 11.95
+  },
+  "2024": {
+   "gwh": 1699,
+   "pct_des_ventes": 115.26,
+   "fois_la_tolerance": 76.84
+  }
+ },
+ "villes_isolees": {
+  "production_2023_mwh": 187769,
+  "production_2024_mwh": 139593,
+  "vendu_2024_mwh": 105578,
+  "groupes_kw": 136437,
+  "solaire_kwc": 3114,
+  "clients": 87968,
+  "rendement_pct": 75.63,
+  "kwh_par_client_et_mois": 100.02,
+  "villes_solaires": 8
+ },
+ "solaire": {
+  "hypotheses": {
+   "cout_wc": 658.2,
+   "productible": 1650,
+   "entretien_pct": 1.5,
+   "taux_pct": 8,
+   "duree_ans": 25,
+   "vieillissement_pct": 0.5
+  },
+  "cout_fcfa": 45.15,
+  "carburant_fcfa": 164.59
+ },
+ "factures": [
+  {
+   "compteur": "2F 5A",
+   "kwh": 40,
+   "total": 2888,
+   "par_kwh": 72.2
+  },
+  {
+   "compteur": "2F 5A",
+   "kwh": 100,
+   "total": 8178,
+   "par_kwh": 81.78
+  },
+  {
+   "compteur": "2F 5A",
+   "kwh": 150,
+   "total": 14609,
+   "par_kwh": 97.39
+  },
+  {
+   "compteur": "2F 5A",
+   "kwh": 200,
+   "total": 21040,
+   "par_kwh": 105.2
+  },
+  {
+   "compteur": "2F 5A",
+   "kwh": 300,
+   "total": 36380,
+   "par_kwh": 121.27
+  },
+  {
+   "compteur": "2F 5A",
+   "kwh": 500,
+   "total": 67060,
+   "par_kwh": 134.12
+  },
+  {
+   "compteur": "2F 10A",
+   "kwh": 40,
+   "total": 6374,
+   "par_kwh": 159.35
+  },
+  {
+   "compteur": "2F 10A",
+   "kwh": 100,
+   "total": 14091,
+   "par_kwh": 140.91
+  },
+  {
+   "compteur": "2F 10A",
+   "kwh": 150,
+   "total": 20522,
+   "par_kwh": 136.81
+  },
+  {
+   "compteur": "2F 10A",
+   "kwh": 200,
+   "total": 26953,
+   "par_kwh": 134.76
+  },
+  {
+   "compteur": "2F 10A",
+   "kwh": 300,
+   "total": 42293,
+   "par_kwh": 140.98
+  },
+  {
+   "compteur": "2F 10A",
+   "kwh": 500,
+   "total": 72973,
+   "par_kwh": 145.95
+  }
+ ],
+ "comparaisons": [
+  {
+   "grandeur": "Pertes entre la centrale et la facture",
+   "annee": 2019,
+   "unite": "%",
+   "valeur_a": 22.8,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 22.8,
+   "source_b": "banque-mondiale-2021",
+   "commentaire": null,
+   "ecart_pct": 0,
+   "verdict": "d’accord"
+  },
+  {
+   "grandeur": "Pointe du réseau",
+   "annee": 2019,
+   "unite": "MW",
+   "valeur_a": 395.9,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 395.9,
+   "source_b": "banque-mondiale-2021",
+   "commentaire": null,
+   "ecart_pct": 0,
+   "verdict": "d’accord"
+  },
+  {
+   "grandeur": "Prix moyen de vente",
+   "annee": 2018,
+   "unite": "FCFA/kWh",
+   "valeur_a": 100.5,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 100.5,
+   "source_b": "bvg-2021",
+   "commentaire": "L’audit couvre 2016 à septembre 2019 et ne date pas ce prix.",
+   "ecart_pct": 0,
+   "verdict": "d’accord"
+  },
+  {
+   "grandeur": "Prix moyen de vente",
+   "annee": 2019,
+   "unite": "FCFA/kWh",
+   "valeur_a": 96.86,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 90,
+   "source_b": "ministre-2021",
+   "commentaire": "Le ministre cite une enquête de 2019, en chiffres ronds.",
+   "ecart_pct": 7.08,
+   "verdict": "proches"
+  },
+  {
+   "grandeur": "Capitaux propres à la fin de l’année",
+   "annee": 2024,
+   "unite": "milliards FCFA",
+   "valeur_a": -488.1,
+   "source_a": "edm-2024",
+   "page_a": "64",
+   "valeur_b": -482,
+   "source_b": "fmi-2025",
+   "commentaire": null,
+   "ecart_pct": 1.25,
+   "verdict": "d’accord"
+  },
+  {
+   "grandeur": "Dette bancaire restructurée",
+   "annee": 2024,
+   "unite": "milliards FCFA",
+   "valeur_a": 241,
+   "source_a": "edm-2024",
+   "page_a": "19, 76",
+   "valeur_b": 261,
+   "source_b": "fmi-2025",
+   "commentaire": "EDM-SA date l’accord d’avril 2024, le FMI de mars.",
+   "ecart_pct": 8.3,
+   "verdict": "proches"
+  },
+  {
+   "grandeur": "Part de l’hydraulique dans la production",
+   "annee": 2017,
+   "unite": "%",
+   "valeur_a": 54.3,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 30,
+   "source_b": "fmi-2025",
+   "commentaire": "Le FMI écrit « moins de 30 % » en 2017. Dans les chiffres d’EDM-SA, cette part n’approche 30 % qu’à partir de 2019.",
+   "ecart_pct": 44.75,
+   "verdict": "en désaccord"
+  },
+  {
+   "grandeur": "Accès à l’électricité",
+   "annee": 2019,
+   "unite": "% de la population",
+   "valeur_a": 47.9,
+   "source_a": "banque-mondiale",
+   "page_a": null,
+   "valeur_b": 49,
+   "source_b": "banque-mondiale-2021",
+   "commentaire": "Deux publications de la même institution.",
+   "ecart_pct": 2.3,
+   "verdict": "proches"
+  }
+ ]
+}

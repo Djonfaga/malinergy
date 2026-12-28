@@ -1,599 +1,235 @@
-"""Restitution: le rapport de décision en Markdown.
+"""Le document « Les chiffres de l'électricité au Mali », en Markdown.
 
-Le rapport suit l'ordre dans lequel un décideur à besoin des elements: d'abord ce
-que les données imposent, ensuite d'ou vient chaque chiffre, enfin ce qu'il reste
-a arbitrer.
+Tout nombre y est lu dans les données ou calculé à partir d'elles : quand les
+données changent, le texte suit.
 """
 
 from __future__ import annotations
 
-from malinergy.analysis import (
-    corpus,
-    decisions,
-    dispatch,
-    lcoe,
-    reforms,
-    reliability,
-    solar,
-    tariff,
-)
-from malinergy.datasets import Registry
+import re
+from collections.abc import Iterable
+from typing import Any
 
-RISK_LABEL = {"faible": "faible", "moyen": "moyen", "eleve": "élevé"}
-
-MONTHS = [
-    "",
-    "janvier",
-    "février",
-    "mars",
-    "avril",
-    "mai",
-    "juin",
-    "juillet",
-    "août",
-    "septembre",
-    "octobre",
-    "novembre",
-    "décembre",
-]
+from malinergy import reseau
+from malinergy.analysis import bilan, coupures, solaire, sources, villes
+from malinergy.datasets import Donnees
+from malinergy.typographie import corriger
+from malinergy.typographie import nombre as n
 
 
-def _md(value: float, unit: str = "Md FCFA") -> str:
-    return f"{value / 1e9:,.1f} {unit}".replace(",", " ")
+def _tableau(entetes: Iterable[str], lignes: Iterable[Iterable[Any]]) -> str:
+    def rangee(cellules: Iterable[Any]) -> str:
+        return "| " + " | ".join("–" if c is None else str(c).replace("|", "/") for c in cellules) + " |"
+
+    entetes, lignes = list(entetes), [list(ligne) for ligne in lignes]
+    chiffres = [all(_est_un_nombre(ligne[i]) for ligne in lignes) for i in range(len(entetes))]
+    separation = "|" + "|".join("---:" if c else "---" for c in chiffres) + "|"
+    return "\n".join([rangee(entetes), separation, *(rangee(ligne) for ligne in lignes)])
 
 
-def _table(headers: list[str], rows: list[list[str]]) -> str:
-    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
-    out += ["| " + " | ".join(row) + " |" for row in rows]
-    return "\n".join(out)
+def _est_un_nombre(cellule: Any) -> bool:
+    texte = str("–" if cellule is None else cellule)
+    return texte == "–" or re.fullmatch(r"−?[\d\s,]+%?", texte) is not None
 
 
-def section_findings(registry: Registry) -> str:
-    lines = ["## Ce que les données imposent", ""]
-    for i, finding in enumerate(decisions.headline_findings(registry), start=1):
-        lines.append(f"{i}. {finding}")
-        lines.append("")
-    return "\n".join(lines)
+def _puces(phrases: Iterable[str]) -> str:
+    return "\n".join(f"- {phrase}" for phrase in phrases)
 
 
-def section_tariff(registry: Registry) -> str:
-    costs = tariff.cost_of_supply(registry)
-    incidence = tariff.subsidy_incidence(registry)
-    eff = tariff.targeting_efficiency(registry)
-
-    rows = [
-        [
-            r["label"],
-            f"{r['share_of_sales']:.0%}",
-            f"{r['customers_share']:.0%}",
-            f"{r['unit_revenue_xof_per_kwh']:.0f}",
-            f"{r['unit_gap_xof_per_kwh']:.0f}",
-            f"{r['share_of_subsidy']:.0%}",
-        ]
-        for r in incidence
+def rediger(donnees: Donnees) -> str:
+    """Le document complet."""
+    d = donnees
+    modele = reseau.lire()
+    parties = [
+        _introduction(d), _essentiel(d, modele), _production(d), _pertes(d), _prix(d), _comptes(d),
+        _coupures(d), _centrales(d), _solaire(d), _villes(d), _projets(d), _modele(modele),
+        _contradictions(d), _sources(d),
     ]
-    ladder = tariff.bill_ladder(registry)
-    ladder_rows = [
-        [
-            f"{r['kwh']}",
-            f"{r['total_xof']:,.0f}".replace(",", " "),
-            f"{r['average_price_xof_per_kwh']:.0f}",
-        ]
-        for r in ladder
-    ]
+    return corriger("\n\n".join(parties)) + "\n"
 
-    return "\n".join(
-        [
-            "## Tarifs, coûts et subventions",
-            "",
-            f"- Recette moyenne hors taxes : **{costs['average_revenue_xof_per_kwh']:.0f} FCFA/kWh**",
-            f"- Coût moyen de fourniture : **{costs['average_cost_xof_per_kwh']:.0f} FCFA/kWh**",
-            f"- Écart couvert par le budget : **{costs['subsidy_xof_per_kwh']:.0f} FCFA/kWh**, "
-            f"soit {_md(costs['annual_subsidy_xof'])} par an",
-            f"- Taux de couverture des coûts : **{costs['cost_recovery_ratio']:.0%}**",
-            "",
-            "### Facture d'un abonné domestique",
-            "",
-            "La grille est progressive par palier: le prix moyen payé dépend fortement du "
-            "niveau de consommation, ce qui rend trompeuse toute comparaison fondée sur un "
-            "tarif unique.",
-            "",
-            _table(["kWh/mois", "Facture (FCFA)", "Prix moyen (FCFA/kWh)"], ladder_rows),
-            "",
-            "### Qui capte la subvention",
-            "",
-            _table(
-                [
-                    "Catégorie",
-                    "Part des ventes",
-                    "Part des abonnés",
-                    "Recette (FCFA/kWh)",
-                    "Écart au coût",
-                    "Part de la subvention",
-                ],
-                rows,
-            ),
-            "",
-            f"La tranche sociale représente {eff['social_customers_share']:.0%} des abonnés et "
-            f"capte {eff['share_to_social_tranche']:.0%} de la subvention. Une aide adossée au kWh "
-            "se répartit comme la consommation, donc à l'inverse du besoin social.",
-            "",
-        ]
+
+def _introduction(d: Donnees) -> str:
+    consulte = max(s["consulte"] for s in d["sources"])
+    jour = f"{int(consulte[8:])} décembre {consulte[:4]}" if consulte[5:7] == "12" else consulte
+    return f"""# Les chiffres de l'électricité au Mali
+
+Ce document réunit les données publiées par Malinergy, un projet indépendant qui n'est lié ni à EDM-SA ni à l'État. Les chiffres officiels s'arrêtent à la fin de 2024 : le rapport annuel d'EDM-SA pour 2025 n'est pas paru. Les nouvelles des projets vont jusqu'au {jour}. Les numéros de page renvoient au rapport annuel 2024 d'EDM-SA, sauf mention contraire."""
+
+
+def _essentiel(d: Donnees, modele: dict) -> str:
+    a, b = d.annee(2023), d.annee(2024)
+    manque = coupures.non_distribuee(d, 2024)
+    m = modele["manque"]
+    return "## L'essentiel\n\n" + _puces([
+        f"En 2024, EDM-SA a produit et acheté {n(b['production_gwh'])} GWh, "
+        f"{n(-bilan.variation(d, 'production_gwh', 2023, 2024))} % de moins qu'en 2023 (p. 12).",
+        f"{n(manque['gwh'])} GWh demandés n'ont pas été fournis : plus que tout ce qui a été vendu, {n(b['ventes_gwh'])} GWh (p. 46).",
+        f"Un kilowattheure coûte {n(b['cout_revient_fcfa'])} FCFA et se vend {n(b['prix_moyen_fcfa'])} (p. 13). "
+        f"En vingt ans, le prix a augmenté de {n(bilan.variation(d, 'prix_moyen_fcfa', 2004, 2024))} %, le coût de {n(bilan.variation(d, 'cout_revient_fcfa', 2004, 2024))} %.",
+        f"Les machines suffisaient, le carburant non : {n(d.repere('combustible_2024'))} millions de litres brûlés, contre {n(d.repere('combustible_2023'))} en 2023 (p. 38).",
+        f"Servir toute la demande aurait coûté {m['cout_mds']} milliards de FCFA de plus et rapporté {m['ventes_mds']} milliards : c'est un calcul de notre modèle, pas une mesure.",
+        f"Une seule grande centrale solaire tourne, celle de Kita : {n(d['centrales'].ligne(centrale='Kita, Akuo')['production_2024_gwh'], 1)} GWh en 2024 (p. 33).",
+        f"Le résultat reste une perte : {n(-a['resultat_net_mds'])} milliards en 2023, {n(-b['resultat_net_mds'])} milliards en 2024, malgré {n(d.repere('subvention_2024'))} milliards de subvention (p. 13, 70).",
+    ])
+
+
+def _production(d: Donnees) -> str:
+    lignes = [
+        [r["annee"], n(r["hydraulique_gwh"]), n(r["thermique_gwh"]), n(r["importations_gwh"]), n(r["solaire_gwh"]), n(r["production_gwh"]), n(r["pointe_mw"])]
+        for r in d["historique"] if r["annee"] >= 2020
+    ]
+    croissance = bilan.croissance(d, "production_gwh", 2004, 2021)
+    return f"""## Ce que le pays produit
+
+De 2004 à 2021, la production a grandi de {n(croissance)} % par an en moyenne. Elle plafonne ensuite, puis s'effondre en 2024. Presque tout le recul vient du thermique et des importations ; les barrages ont donné autant qu'en 2023.
+
+{_tableau(["Année", "Hydraulique (GWh)", "Thermique (GWh)", "Importations (GWh)", "Solaire (GWh)", "Total (GWh)", "Pointe du réseau (MW)"], lignes)}
+
+Source : EDM-SA, p. 12."""
+
+
+def _pertes(d: Donnees) -> str:
+    perdu = bilan.pertes(d, 2024)
+    etapes = bilan.pertes_par_etape(d)
+    lignes = [[e["etape"].capitalize(), n(e["gwh"]), n(e["pct"], 1)] for e in etapes]
+    return f"""## De la centrale au compteur
+
+Sur 100 kilowattheures produits ou achetés en 2024, {n(perdu['pct'])} n'ont pas été facturés. En 2004, c'était {n(bilan.pertes(d, 2004)['pct'])}. Sur le réseau interconnecté, l'énergie disparaît en trois endroits.
+
+{_tableau(["Réseau interconnecté, 2024", "GWh", "Part de la production (%)"], lignes)}
+
+Source : EDM-SA, p. 86 et 87."""
+
+
+def _prix(d: Donnees) -> str:
+    lignes = [
+        [r["annee"], n(r["prix_moyen_fcfa"], 1), n(r["cout_revient_fcfa"], 1), n(r["cout_revient_fcfa"] - r["prix_moyen_fcfa"], 1)]
+        for r in d["historique"] if r["annee"] in (2004, 2009, 2014, 2018, 2019, 2020, 2021, 2022, 2023, 2024)
+    ]
+    postes = bilan.charges_par_kwh(d, 2024)
+    return f"""## Ce que coûte un kilowattheure
+
+Le prix moyen n'a presque pas bougé depuis 2004. Le coût, lui, s'en est écarté à partir de 2019, quand le carburant a pris plus de place dans la production.
+
+{_tableau(["Année", "Prix moyen (FCFA/kWh)", "Coût de revient (FCFA/kWh)", "Écart (FCFA/kWh)"], lignes)}
+
+Source : EDM-SA, p. 13, 148 et 149. En divisant les charges de 2024 par les ventes, on voit où va l'argent.
+
+{_tableau(["Poste", "FCFA par kWh vendu"], [[p["poste"], n(p["fcfa"], 1)] for p in postes])}
+
+Source : EDM-SA, p. 72 à 76, calcul de Malinergy."""
+
+
+def _comptes(d: Donnees) -> str:
+    cles = ("produits_2024", "subvention_2024", "capitaux_propres_2024", "dettes_financieres_2024", "dettes_fournisseurs_2024", "dettes_fiscales_2024")
+    lignes = [[r["titre"], n(r["valeur"], 1), r["page"]] for c in cles for r in [d["reperes"].ligne(cle=c)]]
+    return f"""## Les comptes d'EDM-SA
+
+La société doit plus qu'elle ne possède : ses capitaux propres sont négatifs. L'aide de l'État a représenté {n(bilan.subvention_par_kwh(d, 2024))} FCFA par kilowattheure vendu en 2024.
+
+{_tableau(["Fin 2024", "Milliards de FCFA", "Page"], lignes)}"""
+
+
+def _coupures(d: Donnees) -> str:
+    lignes = [[r["annee"], n(r["coupures"]), n(r["sur_defaut"]), n(r["programmees"]), n(r["duree_heures"])] for r in coupures.par_annee(d)]
+    m23, m24 = coupures.non_distribuee(d, 2023), coupures.non_distribuee(d, 2024)
+    return f"""## Les coupures
+
+L'énergie demandée et non fournie est passée de {n(m23['gwh'])} GWh en 2023 à {n(m24['gwh'])} GWh en 2024, soit {n(m24['pct_des_ventes'])} % des ventes. Le contrat de concession en tolère {n(d.repere('non_distribuee_contrat'), 1)} %. Pendant le rationnement, les clients recevaient moins de six heures de courant par jour (p. 18).
+
+{_tableau(["Année", "Interruptions", "Dont sur défaut", "Dont programmées", "Durée cumulée (h)"], lignes)}
+
+Source : EDM-SA, p. 109 à 114. Une interruption est comptée par ligne ; la durée additionne toutes les lignes."""
+
+
+def _centrales(d: Donnees) -> str:
+    lignes = [
+        [r["centrale"], r["source_energie"], n(r["puissance_mw"], 1), n(r["production_2023_gwh"], 1), n(r["production_2024_gwh"], 1), n(r["pointe_2024_mw"], 1)]
+        for r in d["centrales"]
+    ]
+    return f"""## Les centrales du réseau
+
+{_tableau(["Centrale", "Source", "Puissance (MW)", "2023 (GWh)", "2024 (GWh)", "Pointe du 3 février 2024 (MW)"], lignes)}
+
+{_puces(d["centrales"].notes)}
+
+Source : EDM-SA, p. {d["centrales"].pages}."""
+
+
+def _solaire(d: Donnees) -> str:
+    h = solaire.hypotheses_du_mali(d)
+    lignes = [[r["centrale"], r["puissance_mwc"], r["stockage_mwh"], r["etat"], r["detail"]] for r in d["centrales_solaires"]]
+    return f"""## Les centrales solaires
+
+{_tableau(["Centrale", "MWc", "Batteries (MWh)", "État", "Où en est-on"], lignes)}
+
+Au prix du contrat de Safo ({n(h.cout_wc)} FCFA par watt-crête, batteries comprises) et avec la production mesurée à Kita ({n(h.productible)} kWh par kWc et par an), un kilowattheure solaire revient à {n(solaire.cout_du_kwh(h))} FCFA. Le seul carburant d'un kilowattheure thermique en a coûté {n(solaire.carburant_par_kwh(d))} en 2024. Le calcul suppose un taux de {n(h.taux_pct)} %, {h.duree_ans} ans de vie, {n(h.entretien_pct, 1)} % d'entretien et {n(h.vieillissement_pct, 1)} % de vieillissement par an. Il ne dit rien du soir : à la pointe de 22 h, une centrale sans batterie ne donne rien."""
+
+
+def _villes(d: Donnees) -> str:
+    e = villes.ensemble(d)
+    lignes = [
+        [r["ville"], r["alimentation"], n(r["production_2023_mwh"]), n(r["production_2024_mwh"]), n(villes.rendement(r)), n(r["clients"])]
+        for r in d["villes_isolees"]
+    ]
+    return f"""## Les villes hors du réseau
+
+Trente-trois centres vivent sans ligne qui les relie au reste du pays. Ils comptent {n(e['clients'])} clients et ont produit {n(e['production_2024_mwh'] / 1000)} GWh en 2024. Trois kilowattheures sur quatre sont facturés.
+
+{_tableau(["Ville", "Alimentation", "2023 (MWh)", "2024 (MWh)", "Vendu (%)", "Clients"], lignes)}
+
+{_puces(d["villes_isolees"].notes)}
+
+Source : EDM-SA, p. {d["villes_isolees"].pages}."""
+
+
+def _projets(d: Donnees) -> str:
+    lignes = [
+        [r["projet"], r["contenu"], None if r["avancement_fin_2024_pct"] is None else f"{n(r['avancement_fin_2024_pct'], 1)} %", r["depuis"] or r["precision"]]
+        for r in d["projets"]
+    ]
+    return f"""## Les grands projets
+
+{_tableau(["Projet", "Contenu", "Fin 2024", "Depuis, ou précision"], lignes)}
+
+Source : EDM-SA, p. 47 et 48, pour l'avancement ; les nouvelles viennent des articles cités à la fin."""
+
+
+def _modele(m: dict) -> str:
+    pannes = m["pannes"]
+    pire = max((p for p in pannes if p["type"] == "ligne"), key=lambda p: p["non_servi_mw"])
+    sans_effet = sum(1 for p in pannes if p["effet"] == "sans effet")
+    lignes = [[f["cas"], n(f["perdu_mw"], 1), n(f["chute_hz_s"], 2), n(f["minimum_hz"], 2), f["coupe_mw"]] for f in m["frequence"]]
+    return f"""## Ce que calcule le modèle du réseau
+
+Le dossier `simulation` contient un modèle du réseau malien. Ses résultats sont calculés, pas mesurés : le réseau est relevé sur OpenStreetMap et complété par des estimations là où rien n'est publié.
+
+- Si la ligne {pire["nom"]} tombe un soir d'avril, {n(pire["non_servi_mw"])} MW ne peuvent plus être servis.
+- Sur {len(pannes)} pannes simples étudiées, {sans_effet} passent sans effet.
+- Le poste de Kodialani peut accueillir environ {next(a["mw"] for a in m["accueil"] if a["poste"].startswith("Bamako Kodialani 225"))} MW de solaire, Sikasso {next(a["mw"] for a in m["accueil"] if a["poste"].startswith("Sikasso 225"))} MW en 225 kV.
+
+{_tableau(["Panne", "Puissance perdue (MW)", "Chute (Hz/s)", "Minimum (Hz)", "Clients coupés (MW)"], lignes)}"""
+
+
+def _contradictions(d: Donnees) -> str:
+    croisees = [
+        [r["grandeur"], r["annee"], r["unite"], n(r["valeur_a"], 1), n(r["valeur_b"], 1), r["verdict"]]
+        for r in sources.comparer(d)
+    ]
+    internes = [[r["sujet"], f"{r['premiere']} (p. {r['page_1']})", f"{r['seconde']} (p. {r['page_2']})", r["retenu"]] for r in d["contradictions"]]
+    return f"""## Là où les sources se contredisent
+
+La même grandeur, lue chez EDM-SA ou la Banque mondiale d'abord, dans une autre publication ensuite :
+
+{_tableau(["Grandeur", "Année", "Unité", "Première", "Seconde", "Verdict"], croisees)}
+
+Le rapport annuel se contredit aussi lui-même :
+
+{_tableau(["Sujet", "Une page dit", "Une autre dit", "Retenu ici"], internes)}"""
+
+
+def _sources(d: Donnees) -> str:
+    return "## Sources\n\n" + _puces(
+        f"{s['editeur']}, « {s['titre']} »{', ' + s['date'][:4] if s['date'] else ''}. [{s['url'].split('/')[2]}]({s['url']})"
+        for s in d["sources"]
     )
-
-
-def section_supply(registry: Registry) -> str:
-    balance = dispatch.capacity_balance(registry)
-    stack = dispatch.merit_order(registry, solar_available=False)
-    bill_ = dispatch.annual_fuel_bill(registry)
-
-    rows = [
-        [
-            e.name,
-            e.technology,
-            f"{e.available_mw:.0f}",
-            f"{e.cumulative_mw:.0f}",
-            f"{e.variable_cost_xof_per_kwh:.0f}",
-        ]
-        for e in stack
-    ]
-    return "\n".join(
-        [
-            "## Offre: ordre de mérite et équilibre de puissance",
-            "",
-            "L'empilement ci-dessous est calculé à la pointe du soir, solaire absent. C'est "
-            "l'état de réseau qui dimensionne le système et qui fixe la valeur économique d'un "
-            "kWh économisé.",
-            "",
-            _table(
-                [
-                    "Moyen",
-                    "Filière",
-                    "Disponible (MW)",
-                    "Cumul (MW)",
-                    "Coût variable (FCFA/kWh)",
-                ],
-                rows,
-            ),
-            "",
-            f"- Pointe appelée : **{balance['peak_demand_mw']:.0f} MW**",
-            f"- Puissance ferme disponible le soir : **{balance['available_firm_mw']:.0f} MW** "
-            f"(marge : {balance['firm_margin_mw']:+.0f} MW)",
-            f"- Demande latente, délestage compris : **{balance['latent_peak_mw']:.0f} MW** "
-            f"(déficit ferme : {balance['latent_firm_gap_mw']:.0f} MW)",
-            f"- Coût moyen de production : **{bill_['average_generation_cost_xof_per_kwh']:.0f} FCFA/kWh**, "
-            f"soit {_md(bill_['total_xof'])} par an",
-            "",
-            "Le déficit est un déficit de **puissance ferme**, pas d'énergie. Toute solution qui "
-            "n'ajoute pas de capacité disponible après le coucher du soleil laisse le délestage "
-            "du soir inchangé, quel que soit le volume d'énergie qu'elle produit.",
-            "",
-        ]
-    )
-
-
-def section_solar(registry: Registry) -> str:
-    ranking = solar.rank_sites(registry)
-    spread = solar.resource_spread(registry)
-    rows = [
-        [
-            s.name,
-            f"{s.ghi:.2f}",
-            f"{s.specific_yield:,.0f}".replace(",", " "),
-            f"{s.capacity_factor:.1%}",
-            "isole" if s.grid_km > 500 else f"{s.grid_km:.0f}",
-            f"{s.score:.2f}",
-            s.verdict,
-        ]
-        for s in ranking
-    ]
-    return "\n".join(
-        [
-            "## Ressource solaire et choix des sites",
-            "",
-            _table(
-                [
-                    "Site",
-                    "GHI (kWh/m2/j)",
-                    "Productible (kWh/kWc/an)",
-                    "Facteur de charge",
-                    "Distance réseau (km)",
-                    "Score",
-                    "Orientation",
-                ],
-                rows,
-            ),
-            "",
-            f"L'écart de productible entre le meilleur et le moins bon site est de "
-            f"**{spread['yield_spread_share']:.0%}**. L'écart de coût de raccordement est d'un "
-            f"facteur **{spread['interconnection_spread_ratio']:.0f}**. La ressource n'est donc pas "
-            "le critère de sélection: le raccordement et la charge locale le sont.",
-            "",
-            "Corollaire opérationnel: les sites du nord, où l'irradiation est la meilleure, ne "
-            "relèvent pas du réseau interconnecté mais de l'hybridation des systèmes isolés, où "
-            "leur concurrent n'est pas le tarif mais un diesel à plus de 280 FCFA/kWh.",
-            "",
-        ]
-    )
-
-
-def section_reliability(registry: Registry) -> str:
-    ens = reliability.unserved_energy(registry)
-    cost = reliability.cost_of_unreliability(registry)
-    ratio = reliability.reliability_gap_vs_supply_cost(registry)
-    backup = reliability.backup_generation_cost(registry)
-    window = reliability.critical_window(registry)
-    years = reliability.by_year(registry)
-
-    year_rows = [
-        [
-            str(y.year),
-            f"{y.shedding_hours_per_day:.1f}",
-            f"{y.unserved_gwh:.0f}",
-            y.worst_month,
-            f"{y.worst_month_hours:.1f}",
-        ]
-        for y in years
-    ]
-    return "\n".join(
-        [
-            "## Délestage: mesure et coût économique",
-            "",
-            _table(
-                [
-                    "Année",
-                    "Heures/jour (moy.)",
-                    "Énergie non fournie (GWh)",
-                    "Pire mois",
-                    "Heures/jour",
-                ],
-                year_rows,
-            ),
-            "",
-            f"- Sur douze mois glissants : **{ens['unserved_gwh']:.0f} GWh** non fournis, "
-            f"soit {ens['share_of_sales']:.1%} des ventes",
-            f"- Coût pour l'économie : **{_md(cost['total_cost_xof'])}** par an "
-            f"({_md(cost['business_cost_xof'])} pour les entreprises)",
-            f"- Coût moyen d'un kWh non fourni : **{cost['average_voll_xof_per_kwh']:.0f} FCFA**, "
-            f"soit **{ratio['ratio']:.1f} fois** le coût marginal de production",
-            f"- Autoproduction de secours : **{backup['genset_cost_xof_per_kwh']:.0f} FCFA/kWh**, "
-            f"soit environ {_md(backup['annual_private_fuel_spend_xof'])} de carburant privé par an",
-            "",
-            "Fenêtre critique : " + ", ".join(MONTHS[m] for m in window) + ". "
-            "L'étiage des fleuves — donc la baisse de l'hydroélectricité — coïncide avec la pointe "
-            "de climatisation. Les deux contraintes tombent au même moment: c'est cette fenêtre, "
-            "et non la moyenne annuelle, que toute solution doit viser.",
-            "",
-        ]
-    )
-
-
-def section_lcoe(registry: Registry) -> str:
-    ranking = lcoe.ranking(registry, site="segou")
-    marginal = dispatch.marginal_cost(registry)
-    rows = [
-        [
-            r.name,
-            f"{r.capacity_factor:.0%}",
-            f"{r.capital_component:.0f}",
-            f"{r.fixed_opex_component:.0f}",
-            f"{r.fuel_component:.0f}",
-            f"**{r.total:.0f}**",
-            f"{r.lead_time_months}",
-        ]
-        for r in ranking
-    ]
-    sens = lcoe.sensitivity(registry, "pv_utility", site="segou")
-    return "\n".join(
-        [
-            "## Coût complet des options de production",
-            "",
-            _table(
-                [
-                    "Technologie",
-                    "Facteur de charge",
-                    "Capital",
-                    "Exploitation",
-                    "Combustible",
-                    "LCOE (FCFA/kWh)",
-                    "Délai (mois)",
-                ],
-                rows,
-            ),
-            "",
-            f"Référence de comparaison: le coût marginal du parc à la pointe est de "
-            f"**{marginal:.0f} FCFA/kWh**. Toute option dont le LCOE est inférieur à ce niveau "
-            "dégage un gain net des sa mise en service.",
-            "",
-            f"Sensibilité du solaire raccordé: le facteur dominant est **{sens['dominant_driver']}** "
-            f"(amplitude {sens['wacc_spread']:.0f} FCFA/kWh pour le capital contre "
-            f"{sens['fuel_spread']:.0f} pour le carburant). Autrement dit, le prix du kWh solaire "
-            "malien des vingt prochaines années se décide dans la solvabilité de l'acheteur, pas "
-            "dans le choix du site ni dans la technologie des modules.",
-            "",
-        ]
-    )
-
-
-def section_reforms(registry: Registry) -> str:
-    stats = reforms.cadence(registry)
-    gaps = reforms.gaps(registry)
-    path = reforms.critical_path(registry)
-    labels = {c["id"]: c["label"] for c in registry["reforms"]["structural_conditions"]}
-
-    gap_rows = [[g.label, g.status, str(g.leverage), g.why_it_matters] for g in gaps]
-    return "\n".join(
-        [
-            "## Séquence des réformes: acquis, défaits, manquants",
-            "",
-            f"{stats['count']} décisions recensées entre {stats['span'][0]} et {stats['span'][1]}. "
-            f"**{stats['reversal_rate']:.0%}** ont été annulées ou ont régressé — "
-            + ", ".join(f"{e['title']} ({e['year']})" for e in stats["reversed"])
-            + ".",
-            "",
-            "### Conditions structurelles non acquises",
-            "",
-            _table(["Condition", "Statut", "Levier", "Pourquoi elle compte"], gap_rows),
-            "",
-            "### Ordre de traitement",
-            "",
-            "Les dépendances imposent un ordre: une condition ne produit son effet qu'après "
-            "celles dont elle dépend.",
-            "",
-            "\n".join(f"{i}. {labels.get(cid, cid)}" for i, cid in enumerate(path, start=1)),
-            "",
-            "\n\n".join(f"> {lesson}" for lesson in reforms.lessons(registry)),
-            "",
-        ]
-    )
-
-
-def section_decisions(registry: Registry) -> str:
-    groups = decisions.by_category(registry)
-    plan = decisions.sequenced_plan(registry)
-    labels = {c["id"]: c["label"] for c in registry["reforms"]["structural_conditions"]}
-    lines = ["## Que faire, dans quel ordre", ""]
-
-    titles = {
-        "sans regret": (
-            "Sans regret",
-            "Rentables, réalisables, sans prérequis de réforme non acquis.",
-        ),
-        "conditionnel": (
-            "Conditionnel",
-            "Le gain est réel mais suppose une condition structurelle aujourd'hui absente.",
-        ),
-        "a preparer": (
-            "À préparer",
-            "Le délai ou le retour sur investissement dépasse le cycle de la crise courante.",
-        ),
-    }
-    for key, (title, blurb) in titles.items():
-        options = groups[key]
-        if not options:
-            continue
-        lines += [f"### {title}", "", blurb, ""]
-        rows = []
-        for o in options:
-            payback = (
-                "immediat"
-                if o.payback_years == 0
-                else ("n/a" if o.payback_years is None else f"{o.payback_years:.1f} ans")
-            )
-            blockers = ", ".join(labels.get(c, c) for c in o.blocking_conditions) or "—"
-            rows.append(
-                [
-                    o.name,
-                    _md(o.risk_adjusted_benefit),
-                    _md(o.capex_xof),
-                    payback,
-                    f"{o.lead_time_months} mois",
-                    RISK_LABEL.get(o.risk, o.risk),
-                    blockers,
-                ]
-            )
-        lines.append(
-            _table(
-                [
-                    "Option",
-                    "Gain annuel (ajusté du risque)",
-                    "Investissement",
-                    "Retour",
-                    "Délai",
-                    "Risque",
-                    "Condition bloquante",
-                ],
-                rows,
-            )
-        )
-        lines.append("")
-        for o in options:
-            lines.append(f"- **{o.name}** — {o.rationale}")
-        lines.append("")
-
-    lines += ["### Séquence", ""]
-    for step in plan:
-        lines += [
-            f"**{step['horizon']}**",
-            "",
-            step["logic"],
-            "",
-            f"Gain annuel cumulé : {_md(step['annual_benefit_xof'])} — "
-            f"investissement : {_md(step['capex_xof'])}.",
-            "",
-        ]
-    return "\n".join(lines)
-
-
-def section_provenance(registry: Registry) -> str:
-    counts = registry.provenance_summary()
-    total = sum(counts.values())
-    rows = []
-    for src in sorted(registry.sources.values(), key=lambda s: (s.confidence, s.year)):
-        rows.append([src.id, src.publisher, str(src.year), src.confidence, src.kind])
-    return "\n".join(
-        [
-            "## Provenance et limites",
-            "",
-            f"{total} références de source dans les jeux de données : "
-            f"{counts['haute']} de confiance haute, {counts['moyenne']} moyenne, "
-            f"{counts['faible']} faible.",
-            "",
-            _table(["Identifiant", "Éditeur", "Année", "Confiance", "Nature"], rows),
-            "",
-            "Les valeurs marquées `malinergy-estimation` sont des hypothèses de travail "
-            "explicites, jamais des relevés officiels. Elles sont concentrées sur les agrégats "
-            "d'exploitation d'EDM-SA, qui ne sont pas publiés de façon régulière, et sur la série "
-            "de délestage, qui est une reconstruction. Chaque conclusion de ce rapport reste "
-            "valable tant que l'ordre de grandeur de ces hypothèses tient; remplacer une valeur "
-            "dans `malinergy/data` suffit à recalculer l'ensemble.",
-            "",
-        ]
-    )
-
-
-def section_corpus(registry: Registry) -> str:
-    cov = corpus.coverage(registry)
-    rec = corpus.reconcile(registry)
-    diverging = corpus.divergences(registry)
-
-    rows = [
-        [
-            r.label[:52],
-            f"{r.published:,.2f}".replace(",", " "),
-            f"{r.internal:,.2f}".replace(",", " "),
-            f"{r.relative_gap:+.1%}",
-            r.verdict,
-            registry.source(r.source).publisher[:26],
-        ]
-        for r in rec
-    ]
-    lines = [
-        "## Corpus externe et réconciliation",
-        "",
-        f"{cov['count']} observations publiées, issues de {cov['distinct_sources']} sources "
-        f"distinctes, couvrant {cov['year_span'][0]} à {cov['year_span'][1]}. "
-        f"{cov['by_confidence'].get('haute', 0)} proviennent de sources de confiance haute. "
-        "Une partie vient de jeux de données mondiaux où le Mali n'est qu'une ligne parmi "
-        "deux cents pays — indicateurs de la Banque mondiale, suivi ODD 7, enquêtes "
-        "entreprises, registres régionaux de centrales.",
-        "",
-        f"Comparateurs disponibles : {', '.join(cov['comparators'])}.",
-        "",
-        "### Confrontation aux grandeurs calculées",
-        "",
-        "Chaque observation réconciliable est confrontée à la grandeur correspondante "
-        "calculée par Malinergy. Une plateforme qui empile des chiffres sans les confronter "
-        "accumule des contradictions sans le savoir.",
-        "",
-        _table(
-            ["Grandeur", "Valeur publiée", "Valeur Malinergy", "Écart", "Verdict", "Source"],
-            rows,
-        ),
-        "",
-        f"**Taux de concordance : {corpus.reconciliation_score(registry):.0%}.**",
-        "",
-    ]
-    resolved = [r for r in rec if r.resolution]
-    if resolved:
-        lines += ["### Ce que les divergences ont appris", ""]
-        for r in resolved:
-            lines.append(f"- **{r.label}** — {r.resolution}")
-        lines.append("")
-    if diverging:
-        lines += [
-            "Divergences non résolues : "
-            + ", ".join(f"{d.label} ({d.relative_gap:+.0%})" for d in diverging)
-            + ". Elles restent affichées plutôt que corrigées: une divergence signalée est "
-            "une question ouverte, une divergence lissée est une erreur cachée.",
-            "",
-        ]
-    return "\n".join(lines)
-
-
-def section_comparison(registry: Registry) -> str:
-    gap = corpus.energy_poverty_gap(registry)
-    inequity = corpus.tariff_inequity(registry)
-    captive = corpus.captive_capacity(registry)
-    security = corpus.fuel_security(registry)
-
-    rows = [["Mali", f"{gap['mali_kwh_per_capita']:.0f}", "1,0"]]
-    for scope, data in sorted(
-        gap["comparators"].items(), key=lambda kv: kv[1]["kwh_per_capita"]
-    ):
-        rows.append(
-            [
-                scope,
-                f"{data['kwh_per_capita']:.0f}",
-                f"{data['multiple']:.1f}".replace(".", ","),
-            ]
-        )
-
-    return "\n".join(
-        [
-            "## Le Mali dans son voisinage",
-            "",
-            "### Consommation d'électricité par habitant",
-            "",
-            _table(["Périmètre", "kWh/habitant/an", "Multiple du Mali"], rows),
-            "",
-            "### Qui paie quoi",
-            "",
-            f"- Abonné domestique raccordé au réseau : **{inequity['grid_household_xof_per_kwh']:.0f} FCFA/kWh**, "
-            f"dont {inequity['subsidy_per_kwh_to_grid_customers']:.0f} FCFA/kWh de subvention publique",
-            f"- Tranche sociale : **{inequity['social_tranche_xof_per_kwh']:.0f} FCFA/kWh**",
-            f"- Ménage d'un mini-réseau rural : **{inequity['mini_grid_xof_per_kwh']:.0f} FCFA/kWh**, "
-            f"sans subvention, soit {inequity['ratio_mini_grid_to_grid']:.1f} fois le tarif urbain",
-            "",
-            inequity["note"],
-            "",
-            "### Autoproduction minière",
-            "",
-            f"- Puissance en exploitation : **{captive['total_operating_mw']:.0f} MW** "
-            f"({captive['operating_thermal_mw']:.0f} MW thermique, {captive['operating_solar_mw']:.0f} MW "
-            f"solaire, {captive['operating_storage_mw']:.0f} MW de stockage)",
-            f"- Rapport à la capacité thermique d'EDM-SA : **{captive['ratio_to_edm_thermal']:.0%}**",
-            f"- Solaire déjà prévu en plus : **{captive['planned_solar_mw']:.0f} MW**",
-            f"- Carburant économisé documenté : **{captive['documented_fuel_saved_litres_year'] / 1e6:.0f} millions "
-            f"de litres par an**, soit environ {_md(captive['documented_fuel_saving_xof_year'])}",
-            "",
-            "Ces installations ne sont raccordées à rien. Elles constituent néanmoins la seule "
-            "démonstration à l'échelle industrielle, sur le sol malien, que le solaire avec "
-            "stockage remplace économiquement du fioul importé — arbitrage rendu sur fonds privés, "
-            "sans subvention et sans garantie publique.",
-            "",
-            "### Exposition à la rupture d'approvisionnement",
-            "",
-            f"- Puissance ferme dépendant d'un carburant acheminé par route : "
-            f"**{security['fuel_dependent_mw']:.0f} MW**, soit "
-            f"**{security['share_of_firm_capacity']:.0%}** du disponible",
-            f"- Camions-citernes détruits depuis septembre 2025 : **{security['trucks_destroyed']:.0f}**",
-            f"- Flambée du prix au marché parallèle : **+{security['parallel_market_price_surge_pct']:.0f} %**",
-            "",
-            security["note"],
-            "",
-        ]
-    )
-
-
-def build(registry: Registry) -> str:
-    """Rapport complet en Markdown."""
-    parts = [
-        "# Malinergy — rapport de décision sur le secteur électrique malien",
-        "",
-        f"Instantané des données : {registry['sector']['snapshot']}. "
-        f"Toutes les valeurs monétaires sont en francs CFA ({registry['sector']['currency']}).",
-        "",
-        section_findings(registry),
-        section_corpus(registry),
-        section_tariff(registry),
-        section_supply(registry),
-        section_reliability(registry),
-        section_solar(registry),
-        section_lcoe(registry),
-        section_comparison(registry),
-        section_reforms(registry),
-        section_decisions(registry),
-        section_provenance(registry),
-    ]
-    return "\n".join(parts)

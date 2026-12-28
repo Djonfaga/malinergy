@@ -1,0 +1,91 @@
+{
+ "titre": "Les contradictions du rapport annuel",
+ "resume": "Endroits où le rapport 2024 d’EDM-SA se contredit, et la valeur retenue ici.",
+ "source": "edm-2024",
+ "pages": null,
+ "colonnes": [
+  {
+   "cle": "sujet",
+   "titre": "Sujet"
+  },
+  {
+   "cle": "premiere",
+   "titre": "Une page dit"
+  },
+  {
+   "cle": "page_1",
+   "titre": "Page"
+  },
+  {
+   "cle": "seconde",
+   "titre": "Une autre dit"
+  },
+  {
+   "cle": "page_2",
+   "titre": "Page"
+  },
+  {
+   "cle": "retenu",
+   "titre": "Retenu ici, et pourquoi"
+  }
+ ],
+ "notes": [],
+ "lignes": [
+  {
+   "sujet": "Puissance installée en 2024",
+   "premiere": "876,26 MW",
+   "page_1": "12",
+   "seconde": "896,26 MW",
+   "page_2": "37, 38",
+   "retenu": "876,26 MW : c’est la somme du réseau (739,82) et des villes isolées (136,44)."
+  },
+  {
+   "sujet": "Carburant brûlé sur le réseau en 2021",
+   "premiere": "334,43 millions de litres",
+   "page_1": "35",
+   "seconde": "344,43 millions de litres",
+   "page_2": "103",
+   "retenu": "344,43 : gasoil et fioul lourd additionnés donnent ce total."
+  },
+  {
+   "sujet": "Carburant brûlé en 2024",
+   "premiere": "167,70 millions de litres",
+   "page_1": "38",
+   "seconde": "167,10 millions de litres",
+   "page_2": "38, 104",
+   "retenu": "167,10 : le tableau et l’annexe s’accordent."
+  },
+  {
+   "sujet": "Interruptions en 30 et 33 kV en 2023",
+   "premiere": "2 521",
+   "page_1": "46",
+   "seconde": "2 566",
+   "page_2": "113",
+   "retenu": "2 566 : l’annexe détaille chaque ligne."
+  },
+  {
+   "sujet": "Lignes basse tension",
+   "premiere": "10 337 km en 2023",
+   "page_1": "12, 117",
+   "seconde": "22 960 km en 2024",
+   "page_2": "12, 117",
+   "retenu": "Ni l’un ni l’autre. Un réseau ne double pas en un an de crise ; le rapport ne l’explique pas."
+  },
+  {
+   "sujet": "Postes de quartier en 2023",
+   "premiere": "4 903",
+   "page_1": "12, 119",
+   "seconde": "1 916",
+   "page_2": "149",
+   "retenu": "4 903 : deux tableaux le donnent, et l’annexe le détaille ville par ville."
+  },
+  {
+   "sujet": "Pointe de Gao en 2024",
+   "premiere": "12,14 MW",
+   "page_1": "100",
+   "seconde": "3,80 MW en 2023",
+   "page_2": "100",
+   "retenu": "La valeur est citée telle quelle, mais elle a tout d’une erreur : la ville a produit moins qu’en 2023."
+  }
+ ]
+}

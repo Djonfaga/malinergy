@@ -1,19 +1,17 @@
-"""Rendu PDF du rapport de décision.
+"""La version imprimable du document « Les chiffres de l'électricité au Mali ».
 
-Le rapport existe déjà en Markdown; ce module en produit une version imprimable qui
-respecte le système graphique du site — mêmes couleurs, même hiérarchie
-typographique, mêmes conventions de tableau.
-
-``reportlab`` est une dépendance optionnelle: le reste de la plateforme fonctionne
-sans elle. Installer avec ``pip install 'malinergy[pdf]'``.
+Le module lit le Markdown produit par ``malinergy.report`` et le met en page avec
+les couleurs du site. ``reportlab`` n'est nécessaire qu'ici : tout le reste
+fonctionne sans lui. Installer avec ``pip install "malinergy[pdf]"``.
 """
 
 from __future__ import annotations
 
 import re
+from importlib.util import find_spec
 from pathlib import Path
 
-# Palette du Malinergy Design System (src/styles/colors_and_type.css).
+# Couleurs du site (src/styles/tokens.css).
 INDIGO_950 = "#0B1838"
 INDIGO_700 = "#24449B"
 OCHRE_700 = "#CD8117"
@@ -24,13 +22,21 @@ BONE_300 = "#E8E0CE"
 INK_950 = "#14120B"
 INK_600 = "#6B6452"
 
-# DejaVu couvre les accents français et le tiret cadratin, que les polices intégrées
-# de reportlab ignorent. Les emplacements varient selon la distribution.
+def _matplotlib_fonts() -> tuple[Path, ...]:
+    """matplotlib apporte les mêmes polices : utile sous Windows, où rien ne les installe."""
+    spec = find_spec("matplotlib")
+    if spec is None or not spec.submodule_search_locations:
+        return ()
+    return tuple(Path(d) / "mpl-data" / "fonts" / "ttf" for d in spec.submodule_search_locations)
+
+
+# DejaVu contient l'espace fine et le signe moins, que les polices de reportlab ignorent.
 FONT_DIRS = (
     Path("/usr/share/fonts/truetype/dejavu"),
     Path("/usr/share/fonts/dejavu"),
     Path("/usr/local/share/fonts/dejavu"),
     Path("/Library/Fonts"),
+    *_matplotlib_fonts(),
 )
 FONT_FILES = {
     "Malinergy": "DejaVuSans.ttf",
@@ -38,8 +44,7 @@ FONT_FILES = {
     "Malinergy-Serif": "DejaVuSerif.ttf",
     "Malinergy-SerifBold": "DejaVuSerif-Bold.ttf",
     "Malinergy-Mono": "DejaVuSansMono.ttf",
-    # DejaVu ne fournit pas d'oblique pour le Sans: l'emphase passe par le serif,
-    # visuellement distinct et toujours présent dans le même paquet.
+    # Sans oblique dans tous les paquets, l'emphase passe par le caractère à empattements.
     "Malinergy-Italic": "DejaVuSerif.ttf",
 }
 
@@ -60,19 +65,15 @@ def _require_reportlab():
         import reportlab  # noqa: F401
     except ModuleNotFoundError as exc:  # pragma: no cover - dépend de l'environnement
         raise PdfUnavailable(
-            "le rendu PDF demande reportlab: pip install 'malinergy[pdf]'"
+            'le PDF demande reportlab : pip install "malinergy[pdf]"'
         ) from exc
 
 
 def _register_fonts() -> bool:
-    """Enregistre les polices Unicode. Retourne False si elles sont absentes.
-
-    Les polices intégrées de reportlab ne couvrent pas les accents français ni le
-    tiret cadratin: sans DejaVu, le rendu serait faux plutôt que dégradé.
-    """
+    """Enregistre les polices. Rend ``False`` si elles manquent."""
+    from reportlab.lib.fonts import addMapping
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.lib.fonts import addMapping
 
     directory = _font_dir()
     if directory is None:
@@ -100,7 +101,7 @@ def _inline(text: str) -> str:
     text = INLINE_CODE.sub(
         rf'<font name="Malinergy-Mono" size="8.5" color="{CLAY_700}">\1</font>', text
     )
-    text = LINK.sub(rf'<font color="{INDIGO_700}">\1</font>', text)
+    text = LINK.sub(rf'<a href="\2" color="{INDIGO_700}">\1</a>', text)
     return text
 
 
@@ -181,7 +182,7 @@ def _blocks(markdown: str):
 
 
 def _styles():
-    from reportlab.lib.enums import TA_JUSTIFY
+    from reportlab.lib.enums import TA_RIGHT
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 
     base = getSampleStyleSheet()
@@ -204,6 +205,7 @@ def _styles():
             textColor=INDIGO_950,
             spaceBefore=20,
             spaceAfter=7,
+            keepWithNext=1,
         ),
         "h3": ParagraphStyle(
             "MalH3",
@@ -220,7 +222,6 @@ def _styles():
             fontSize=9,
             leading=13.5,
             textColor=INK_950,
-            alignment=TA_JUSTIFY,
             spaceAfter=7,
         ),
         "bullet": ParagraphStyle(
@@ -247,12 +248,23 @@ def _styles():
         "cell": ParagraphStyle(
             "MalCell", fontName="Malinergy", fontSize=7.2, leading=9.4, textColor=INK_950
         ),
+        "number": ParagraphStyle(
+            "MalNumber", fontName="Malinergy", fontSize=7.2, leading=9.4, textColor=INK_950, alignment=TA_RIGHT
+        ),
         "cellhead": ParagraphStyle(
             "MalCellHead",
             fontName="Malinergy-Bold",
             fontSize=7.2,
             leading=9.4,
             textColor=INDIGO_950,
+        ),
+        "numberhead": ParagraphStyle(
+            "MalNumberHead",
+            fontName="Malinergy-Bold",
+            fontSize=7.2,
+            leading=9.4,
+            textColor=INDIGO_950,
+            alignment=TA_RIGHT,
         ),
         "caption": ParagraphStyle(
             "MalCaption",
@@ -265,18 +277,47 @@ def _styles():
     }
 
 
+#: Une cellule de chiffres : « 1 842,7 », « −62,3 », « 34,4 % » ou « – ».
+NUMBER = re.compile(r"–|−?[\d\s,]+%?")
+
+
+#: Marges d'une cellule, en points.
+PADDING = 12.0
+
+
+def _text_width(text: str) -> float:
+    """Place d'un texte en gras dans un tableau, en points, comptée large."""
+    return sum(6.4 if c.isupper() else 5.0 for c in text)
+
+
+def _column_widths(table: list[list[str]], width: float) -> list[float]:
+    """Donne à chaque colonne son mot le plus long, puis partage le reste selon les textes."""
+    columns = list(zip(*table, strict=True))
+    needed = [max(_text_width(w) for cell in c for w in re.split(r"[ -]", cell)) + PADDING for c in columns]
+    wished = [max(_text_width(cell[:45]) for cell in c) + PADDING for c in columns]
+    left = width - sum(needed)
+    if left <= 0:
+        return [width * n / sum(needed) for n in needed]
+    extra = [max(w - n, 1.0) for w, n in zip(wished, needed, strict=True)]
+    return [n + left * e / sum(extra) for n, e in zip(needed, extra, strict=True)]
+
+
 def _table_flowable(header, rows, styles, width):
     from reportlab.lib import colors
     from reportlab.platypus import Paragraph, Table, TableStyle
 
-    data = [[Paragraph(_inline(c), styles["cellhead"]) for c in header]]
-    data += [[Paragraph(_inline(c), styles["cell"]) for c in row] for row in rows]
-
-    columns = len(header)
-    # La première colonne porte le libellé: elle reçoit une part double.
-    weights = [2.0] + [1.0] * (columns - 1) if columns > 2 else [1.0] * columns
-    total = sum(weights)
-    widths = [width * w / total for w in weights]
+    numeric = [all(NUMBER.fullmatch(row[i]) for row in rows) for i in range(len(header))]
+    data = [
+        [
+            Paragraph(_inline(c), styles["numberhead" if n else "cellhead"])
+            for c, n in zip(header, numeric, strict=True)
+        ]
+    ]
+    data += [
+        [Paragraph(_inline(c), styles["number" if n else "cell"]) for c, n in zip(row, numeric, strict=True)]
+        for row in rows
+    ]
+    widths = _column_widths([header, *rows], width)
 
     table = Table(data, colWidths=widths, repeatRows=1, hAlign="LEFT")
     table.setStyle(
@@ -310,14 +351,14 @@ def _decorations(canvas, doc):
     canvas.setFont("Malinergy-Mono", 7)
     canvas.setFillColor(colors.HexColor(INK_600))
     canvas.drawString(
-        doc.leftMargin, 31, "Malinergy — plateforme de connaissances sur l'énergie au Mali"
+        doc.leftMargin, 31, "Malinergy, les chiffres de l’électricité au Mali"
     )
     canvas.drawRightString(doc.pagesize[0] - doc.rightMargin, 31, str(canvas.getPageNumber()))
     canvas.restoreState()
 
 
-def build(markdown: str, path: Path | str, *, subtitle: str = "") -> Path:
-    """Rend le Markdown du rapport en PDF et retourne le chemin écrit."""
+def build(markdown: str, path: Path | str) -> Path:
+    """Met le Markdown en page et rend le chemin du PDF écrit."""
     _require_reportlab()
 
     from reportlab.lib.pagesizes import A4
@@ -327,7 +368,7 @@ def build(markdown: str, path: Path | str, *, subtitle: str = "") -> Path:
     if not _register_fonts():
         searched = ", ".join(str(d) for d in FONT_DIRS)
         raise PdfUnavailable(
-            f"polices DejaVu introuvables ({searched}): le rendu des accents serait faux"
+            f"polices DejaVu introuvables ({searched}) : les espaces fines manqueraient"
         )
 
     target = Path(path)
@@ -340,9 +381,12 @@ def build(markdown: str, path: Path | str, *, subtitle: str = "") -> Path:
         rightMargin=18 * mm,
         topMargin=18 * mm,
         bottomMargin=20 * mm,
-        title="Malinergy — rapport de décision sur le secteur électrique malien",
+        title="Les chiffres de l’électricité au Mali",
         author="Malinergy",
-        subject="Secteur énergétique malien: données sourcées et analyse d'aide à la décision",
+        subject="Production, coupures, prix et projets, avec la source de chaque chiffre",
+        lang="fr",
+        # Pas de date dans le fichier : les mêmes données donnent le même PDF.
+        invariant=1,
     )
     styles = _styles()
     story = []
@@ -356,7 +400,7 @@ def build(markdown: str, path: Path | str, *, subtitle: str = "") -> Path:
         elif kind == "h3":
             story.append(Paragraph(_inline(payload), styles["h3"]))
         elif kind == "para":
-            style = styles["caption"] if payload.startswith("Instantané") else styles["body"]
+            style = styles["caption"] if payload.startswith("Source\u00a0:") else styles["body"]
             story.append(Paragraph(_inline(payload), style))
         elif kind == "quote":
             story.append(Paragraph(_inline(payload), styles["quote"]))
@@ -387,9 +431,6 @@ def build(markdown: str, path: Path | str, *, subtitle: str = "") -> Path:
             header, rows = payload
             story.append(_table_flowable(header, rows, styles, width))
             story.append(Spacer(1, 10))
-
-    if subtitle:
-        story.insert(1, Paragraph(_inline(subtitle), styles["caption"]))
 
     doc.build(story, onFirstPage=_decorations, onLaterPages=_decorations)
     return target

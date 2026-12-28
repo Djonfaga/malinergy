@@ -1,0 +1,31 @@
+﻿Code;Grandeur;Valeur;Unité;Année;Source;Page;Précision
+non_distribuee_2023;Énergie demandée et non fournie, réseau interconnecté;401,75;GWh;2023;edm-2024;46;
+non_distribuee_2024;Énergie demandée et non fournie, réseau interconnecté;1699;GWh;2024;edm-2024;46;Estimation d’EDM-SA. Cause principale selon elle : le rationnement faute de production.
+non_distribuee_contrat;Part tolérée par le contrat de concession;1,5;% des ventes;;edm-2024;46;
+pointe_2024;Pointe du réseau, le 3 février 2024 à 22 h;385,67;MW;2024;edm-2024;35, 99;
+heures_2024;Courant reçu par jour pendant le rationnement;6;heures, au plus;2024;edm-2024;18;"« Moins de six heures » selon EDM-SA ; sans installation de secours, souvent plus de dix-huit heures par jour dans le noir."
+autoproduction_facteur;Coût du courant qu’on produit soi-même, rapporté au tarif d’EDM-SA;4 à 5;fois;2024;edm-2024;18;
+subvention_2023;Subvention d’exploitation de l’État;35,0;milliards FCFA;2023;edm-2024;70;
+subvention_2024;Subvention d’exploitation de l’État;60,0;milliards FCFA;2024;edm-2024;70;
+capitaux_propres_2023;Capitaux propres;-424,0;milliards FCFA;2023;edm-2024;64;
+capitaux_propres_2024;Capitaux propres;-488,1;milliards FCFA;2024;edm-2024;64;
+dettes_financieres_2024;Emprunts et dettes financières;370,2;milliards FCFA;2024;edm-2024;64, 65;
+dettes_fournisseurs_2024;Dettes envers les fournisseurs;509,9;milliards FCFA;2024;edm-2024;66;
+dettes_fiscales_2024;Dettes fiscales;123,9;milliards FCFA;2024;edm-2024;66;
+produits_2024;Produits d’exploitation, subvention comprise;231,2;milliards FCFA;2024;edm-2024;70;
+combustible_2023;Combustible brûlé, réseau et villes isolées;382,7;millions de litres;2023;edm-2024;38, 104;
+combustible_2024;Combustible brûlé, réseau et villes isolées;167,1;millions de litres;2024;edm-2024;38, 104;
+achat_combustible_2023;Achats de combustible;246,865;milliards FCFA;2023;edm-2024;72;
+achat_combustible_2024;Achats de combustible;110,167;milliards FCFA;2024;edm-2024;72;
+prix_moyen_mt_2024;Prix moyen en moyenne tension;97,32;FCFA/kWh;2024;edm-2024;13;
+prix_moyen_bt_2024;Prix moyen en basse tension;101,8;FCFA/kWh;2024;edm-2024;13;
+agents_2024;Agents permanents;2459;personnes;2024;edm-2024;13;
+prix_manantali;Prix payé à Manantali;45;FCFA/kWh;2021;ministre-2021;;
+prix_cote_ivoire;Prix payé à la Côte d’Ivoire;65;FCFA/kWh;2021;ministre-2021;;
+heures_coupure_fmi;Coupures par jour en 2024;10 à 16;heures;2024;fmi-2025;41, 42;Le FMI estime qu’elles peuvent coûter 0,5 à 0,8 point de croissance par an.
+heures_janvier_2026;Courant reçu par jour à Bamako en janvier 2026;2 à 5;heures;2026;rfi-2026;;Reportage de RFI, sans confirmation d’EDM-SA.
+impayes_sogem;Factures impayées envers la SOGEM;94;millions de dollars;2025;sogem-dette-2025;;Lettre du 25 avril 2025.
+cout_solaire_monde;Prix moyen d’une grande centrale solaire dans le monde;691;dollars par kW;2024;irena-2025;;
+prix_koury;Prix du kilowattheure sur le mini-réseau de Koury, frais fixes compris;335;FCFA/kWh;2016;koury-2016;;250 FCFA hors frais fixes.
+dette_restructuree;Dette bancaire étalée sur dix ans;241;milliards FCFA;2024;edm-2024;19, 76;Une année de répit, premières échéances en juin 2025.
+subvention_gasoil;Part de la subvention de 2024 employée à acheter du gasoil au Niger et en Russie;33;%;2024;edm-2024;76;

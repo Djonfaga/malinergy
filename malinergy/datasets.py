@@ -1,241 +1,222 @@
-"""Chargement, validation et accès aux jeux de données.
+"""Lecture et contrôle des tableaux de ``malinergy/data``.
 
-Toute valeur chiffrée du dépôt vit dans ``malinergy/data/*.json`` et référence un
-identifiant du registre des sources. :meth:`Registry.validate` fait échouer le
-chargement si une référence est manquante ou si un agregat sort de son domaine
-de definition — c'est le garde-fou qui empêche un chiffre non source de se
-glisser dans une recommandation.
+Un tableau est un fichier JSON : un titre, la source et ses pages, la description
+des colonnes, des notes et les lignes. :meth:`Donnees.controler` relit le tout et
+dit ce qui ne va pas : colonne oubliée, source inconnue, page qui n'existe pas,
+espace manquante. Les additions sont vérifiées dans ``tests/test_datasets.py``.
 """
 
 from __future__ import annotations
 
 import json
+import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
-from functools import cached_property
+from datetime import date
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+from malinergy.typographie import corriger
 
-DATASET_FILES = {
-    "sources": "sources.json",
-    "tariffs": "tariffs.json",
-    "sector": "sector.json",
-    "generation": "generation.json",
-    "solar": "solar.json",
-    "grid": "grid.json",
-    "outages": "outages.json",
-    "reforms": "reforms.json",
-    "interventions": "interventions.json",
-    "observations": "observations.json",
-    "mines": "mines.json",
+DOSSIER = Path(__file__).resolve().parent / "data"
+
+#: Les tableaux publiés, par thème, dans l'ordre où le site les présente.
+THEMES: dict[str, tuple[str, ...]] = {
+    "Production": ("historique", "production_mensuelle", "bilan_energie", "centrales", "soleil"),
+    "Villes et clients": ("villes_du_reseau", "villes_isolees", "acces", "interruptions"),
+    "Argent": ("tarifs", "charges"),
+    "Projets et histoire": ("projets", "centrales_solaires", "chronologie"),
+    "Repères et contrôle": ("reperes", "comparaisons", "contradictions", "sources"),
 }
+PUBLIES = tuple(nom for noms in THEMES.values() for nom in noms)
+#: Lus par le site, mais pas présentés comme des tableaux.
+AUTRES = ("institutions", "carte")
 
-CONFIDENCE_ORDER = ("haute", "moyenne", "faible")
+TYPES_DE_SOURCE = ("officiel", "institution", "presse", "recherche", "encyclopédie", "mesure", "calcul")
+#: Nombre de pages des documents dont le numéro de page est cité.
+PAGES = {"edm-2024": 158}
+_CHAMPS_DE_SOURCE = ("source", "source_depuis", "source_a", "source_b")
 
 
-class DataError(ValueError):
-    """Un jeu de données est incohérent ou une source est introuvable."""
+class ErreurDeDonnees(ValueError):
+    """Un tableau est introuvable ou incohérent."""
 
 
 @dataclass(frozen=True)
-class Source:
-    id: str
-    title: str
-    publisher: str
-    year: int
-    kind: str
-    url: str
-    confidence: str
-    caveat: str = ""
+class Table:
+    """Un tableau et ce qu'il faut savoir pour le lire."""
+
+    cle: str
+    titre: str
+    lignes: list[dict[str, Any]]
+    resume: str | None = None
+    source: str | None = None
+    pages: str | None = None
+    colonnes: list[dict[str, Any]] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+    #: Tout ce que le fichier contient en plus, par exemple les tranches de prix.
+    reste: dict[str, Any] = field(default_factory=dict)
+
+    def colonne(self, cle: str) -> list[Any]:
+        """Les valeurs d'une colonne, de haut en bas."""
+        return [ligne[cle] for ligne in self.lignes]
+
+    def ligne(self, **criteres: Any) -> dict[str, Any]:
+        """La seule ligne qui répond aux critères, ou une erreur."""
+        trouvees = [r for r in self.lignes if all(r.get(k) == v for k, v in criteres.items())]
+        if len(trouvees) != 1:
+            raise ErreurDeDonnees(f"{self.cle} : {len(trouvees)} lignes pour {criteres}")
+        return trouvees[0]
+
+    def __iter__(self) -> Iterator[dict[str, Any]]:
+        return iter(self.lignes)
+
+    def __len__(self) -> int:
+        return len(self.lignes)
+
+
+class Donnees:
+    """Tous les tableaux d'un dossier."""
+
+    def __init__(self, dossier: Path | str = DOSSIER) -> None:
+        self.dossier = Path(dossier)
+        self._tables: dict[str, Table] = {}
+
+    def __getitem__(self, nom: str) -> Table:
+        if nom not in self._tables:
+            contenu = self.brut(nom)
+            connus = {"titre", "lignes", "resume", "source", "pages", "colonnes", "notes"}
+            self._tables[nom] = Table(
+                cle=nom,
+                reste={k: v for k, v in contenu.items() if k not in connus},
+                **{k: v for k, v in contenu.items() if k in connus},
+            )
+        return self._tables[nom]
+
+    def brut(self, nom: str) -> dict[str, Any]:
+        """Le fichier tel qu'il est écrit."""
+        chemin = self.dossier / f"{nom}.json"
+        if not chemin.exists():
+            raise ErreurDeDonnees(f"tableau inconnu : {nom}")
+        try:
+            return json.loads(chemin.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as erreur:
+            raise ErreurDeDonnees(f"{chemin.name} : {erreur}") from erreur
 
     @property
-    def is_estimate(self) -> bool:
-        return self.kind == "estimation"
+    def sources(self) -> dict[str, dict[str, Any]]:
+        return {s["id"]: s for s in self["sources"]}
 
-    def cite(self) -> str:
-        return f"{self.publisher} ({self.year}) — {self.title}"
+    def repere(self, cle: str) -> Any:
+        """Une valeur isolée, par exemple ``repere("pointe_2024")``."""
+        return self["reperes"].ligne(cle=cle)["valeur"]
 
+    def annee(self, annee: int) -> dict[str, Any]:
+        """La ligne de l'historique d'EDM-SA pour une année."""
+        return self["historique"].ligne(annee=annee)
 
-@dataclass(frozen=True)
-class Value:
-    """Une grandeur scalaire accompagnee de sa provenance."""
+    # ------------------------------------------------------------- contrôle
 
-    value: float
-    source: str
-    confidence: str = "moyenne"
-    note: str = ""
+    def controler(self) -> list[str]:
+        """La liste des défauts. Vide, tout va bien."""
+        defauts: list[str] = []
+        for nom in (*PUBLIES, "institutions"):
+            contenu = self.brut(nom)
+            defauts += [f"{nom} : {d}" for d in _structure(contenu, nom)]
+            defauts += [f"{nom} : {d}" for d in self._citations(contenu)]
+            defauts += [f"{nom} : {d}" for d in _textes(contenu)]
+        defauts += [f"sources : {d}" for d in self._sources()]
+        presents = {f.stem for f in self.dossier.glob("*.json")}
+        defauts += [f"{nom} n'est ni publié ni utilisé" for nom in sorted(presents - {*PUBLIES, *AUTRES})]
+        return defauts
 
-    def __float__(self) -> float:  # pragma: no cover - trivial
-        return float(self.value)
+    def _citations(self, contenu: Any) -> list[str]:
+        defauts = []
+        for objet in _objets(contenu):
+            for champ in _CHAMPS_DE_SOURCE:
+                source = objet.get(champ)
+                if source is not None and source not in self.sources:
+                    defauts.append(f"source inconnue « {source} »")
+            for champ, page in (("source", "page"), ("source", "pages"), ("source_a", "page_a")):
+                defauts += _pages(objet.get(champ), objet.get(page))
+        return defauts
 
-
-def _iter_source_refs(node: Any) -> Iterator[str]:
-    """Parcourt un document et rend tous les identifiants de source rencontres."""
-    if isinstance(node, dict):
-        for key, sub in node.items():
-            if key == "source" and isinstance(sub, str):
-                yield sub
+    def _sources(self) -> list[str]:
+        defauts = []
+        for source in self["sources"]:
+            nom = source["id"]
+            if source["type"] not in TYPES_DE_SOURCE:
+                defauts.append(f"{nom} : type « {source['type']} » inconnu")
+            if not source["url"].startswith("https://"):
+                defauts.append(f"{nom} : l'adresse doit commencer par https://")
+            try:
+                consulte = date.fromisoformat(source["consulte"])
+            except ValueError:
+                defauts.append(f"{nom} : date de consultation illisible")
             else:
-                yield from _iter_source_refs(sub)
-    elif isinstance(node, list):
-        for item in node:
-            yield from _iter_source_refs(item)
+                if source["date"] and source["date"] > consulte.isoformat():
+                    defauts.append(f"{nom} : consultée avant sa parution")
+        return defauts
 
 
-@dataclass
-class Registry:
-    """Accès unifie aux jeux de données."""
-
-    documents: dict[str, dict] = field(default_factory=dict)
-
-    # ------------------------------------------------------------------ accès
-    def __getitem__(self, name: str) -> dict:
-        try:
-            return self.documents[name]
-        except KeyError as exc:  # pragma: no cover - garde
-            raise DataError(f"jeu de données inconnu: {name}") from exc
-
-    @cached_property
-    def sources(self) -> dict[str, Source]:
-        return {
-            entry["id"]: Source(
-                id=entry["id"],
-                title=entry["title"],
-                publisher=entry["publisher"],
-                year=entry["year"],
-                kind=entry["kind"],
-                url=entry["url"],
-                confidence=entry["confidence"],
-                caveat=entry.get("caveat", ""),
-            )
-            for entry in self["sources"]["sources"]
-        }
-
-    def source(self, source_id: str) -> Source:
-        try:
-            return self.sources[source_id]
-        except KeyError as exc:
-            raise DataError(f"source inconnue: {source_id}") from exc
-
-    def scalar(self, dataset: str, *path: str) -> Value:
-        """Lit une grandeur ``{"value": ..., "source": ...}`` par son chemin."""
-        node: Any = self[dataset]
-        for step in path:
-            if not isinstance(node, dict) or step not in node:
-                raise DataError(f"chemin introuvable: {dataset}.{'.'.join(path)}")
-            node = node[step]
-        if not isinstance(node, dict) or "value" not in node:
-            raise DataError(f"{dataset}.{'.'.join(path)} n'est pas une grandeur sourcee")
-        return Value(
-            value=float(node["value"]),
-            source=node.get("source", "malinergy-estimation"),
-            confidence=node.get("confidence", "moyenne"),
-            note=node.get("note", ""),
-        )
-
-    def value(self, dataset: str, *path: str) -> float:
-        """Raccourci: la valeur numérique seule."""
-        return self.scalar(dataset, *path).value
-
-    # ------------------------------------------------------------- validation
-
-    def validate(self) -> list[str]:
-        """Vérifie la cohérence interne. Retourne la liste des avertissements."""
-        warnings: list[str] = []
-        known = set(self.sources)
-
-        for name, doc in self.documents.items():
-            if name == "sources":
-                continue
-            for ref in _iter_source_refs(doc):
-                if ref not in known:
-                    raise DataError(f"{name}: source non declaree '{ref}'")
-
-        for src in self.sources.values():
-            if src.confidence not in CONFIDENCE_ORDER:
-                raise DataError(f"source {src.id}: confiance invalide '{src.confidence}'")
-
-                # Domaines de definition des agregats sectoriels.
-        for key in (
-            "network_losses_share",
-            "collection_rate",
-            "access_rate_national",
-            "access_rate_urban",
-            "access_rate_rural",
-            "demand_growth_rate",
-        ):
-            v = self.value("sector", "aggregates", key)
-            if not 0.0 <= v <= 1.0:
-                raise DataError(f"sector.aggregates.{key} hors [0, 1]: {v}")
-
-        sales = self.value("sector", "aggregates", "sales_gwh_year")
-        generation = self.value("sector", "aggregates", "generation_gwh_year")
-        if sales >= generation:
-            raise DataError("les ventes ne peuvent pas depasser la production injectée")
-
-        implied_losses = 1.0 - sales / generation
-        declared_losses = self.value("sector", "aggregates", "network_losses_share")
-        if abs(implied_losses - declared_losses) > 0.02:
-            warnings.append(
-                f"pertes déclarées ({declared_losses:.1%}) et pertes impliquées par "
-                f"production/ventes ({implied_losses:.1%}) divergent de plus de 2 points"
-            )
-
-        mix_total = sum(row["share_of_sales"] for row in self["tariffs"]["sales_mix"])
-        if abs(mix_total - 1.0) > 1e-6:
-            raise DataError(f"la répartition des ventes par catégorie somme à {mix_total}")
-
-        categories = {c["id"] for c in self["tariffs"]["categories"]}
-        for row in self["tariffs"]["sales_mix"]:
-            if row["category"] not in categories:
-                raise DataError(
-                    f"répartition des ventes: catégorie inconnue '{row['category']}'"
-                )
-
-        node_ids = {n["id"] for n in self["grid"]["nodes"]}
-        for line in self["grid"]["lines"]:
-            for end in ("from", "to"):
-                if line[end] not in node_ids:
-                    raise DataError(f"ligne réseau vers un nœud inconnu: {line[end]}")
-
-        obs_ids = [o["id"] for o in self["observations"]["observations"]]
-        if len(set(obs_ids)) != len(obs_ids):
-            raise DataError("le corpus contient des observations en double")
-        for obs in self["observations"]["observations"]:
-            if not obs.get("unit"):
-                raise DataError(f"observation sans unité: {obs['id']}")
-
-        months = [row["month"] for row in self["outages"]["series"]]
-        if months != sorted(months):
-            raise DataError("la série de délestage n'est pas ordonnee chronologiquement")
-        if len(set(months)) != len(months):
-            raise DataError("la série de délestage contient des mois en double")
-
-        return warnings
-
-    # ---------------------------------------------------------------- qualité
-
-    def provenance_summary(self) -> dict[str, int]:
-        """Compte les références par niveau de confiance, tous jeux confondus."""
-        counts = {level: 0 for level in CONFIDENCE_ORDER}
-        for name, doc in self.documents.items():
-            if name == "sources":
-                continue
-            for ref in _iter_source_refs(doc):
-                counts[self.source(ref).confidence] += 1
-        return counts
+def _objets(contenu: Any) -> Iterator[dict[str, Any]]:
+    if isinstance(contenu, dict):
+        yield contenu
+        for valeur in contenu.values():
+            yield from _objets(valeur)
+    elif isinstance(contenu, list):
+        for valeur in contenu:
+            yield from _objets(valeur)
 
 
-def load_registry(data_dir: Path | None = None) -> Registry:
-    """Charge et valide l'ensemble des jeux de données."""
-    directory = Path(data_dir) if data_dir else DATA_DIR
-    documents = {}
-    for name, filename in DATASET_FILES.items():
-        path = directory / filename
-        if not path.exists():
-            raise DataError(f"fichier de données manquant: {path}")
-        documents[name] = json.loads(path.read_text(encoding="utf-8"))
-    registry = Registry(documents=documents)
-    registry.validate()
-    return registry
+def _structure(contenu: dict[str, Any], nom: str) -> list[str]:
+    defauts = [f"« {champ} » manque" for champ in ("titre", "lignes") if not contenu.get(champ)]
+    colonnes = contenu.get("colonnes")
+    if defauts or not colonnes:
+        return defauts
+    cles = [c["cle"] for c in colonnes]
+    if len(set(cles)) != len(cles):
+        defauts.append("deux colonnes portent la même clé")
+    chiffres = {c["cle"] for c in colonnes if "decimales" in c}
+    vues = set()
+    for numero, ligne in enumerate(contenu["lignes"], start=1):
+        if list(ligne) != cles:
+            defauts.append(f"ligne {numero} : colonnes {sorted(set(ligne) ^ set(cles)) or 'en désordre'}")
+        for cle in chiffres & set(ligne):
+            valeur = ligne[cle]
+            if valeur is not None and (isinstance(valeur, bool) or not isinstance(valeur, (int, float))):
+                defauts.append(f"ligne {numero} : « {cle} » n'est pas un nombre")
+        empreinte = json.dumps(ligne, ensure_ascii=False)
+        if empreinte in vues:
+            defauts.append(f"ligne {numero} : déjà présente plus haut")
+        vues.add(empreinte)
+    return defauts
+
+
+def _pages(source: str | None, pages: str | None) -> list[str]:
+    if not pages or source not in PAGES:
+        return []
+    numeros = [int(n) for n in re.findall(r"\d+", str(pages))]
+    if not re.fullmatch(r"\d+(?:(?:, | à )\d+)*", str(pages)):
+        return [f"pages « {pages} » mal écrites"]
+    return [f"page {n} au-delà de la fin du document" for n in numeros if not 1 <= n <= PAGES[source]]
+
+
+def _textes(contenu: Any, chemin: str = "") -> list[str]:
+    if isinstance(contenu, dict):
+        ignores = {"cle", "id", "url", "compteur", *_CHAMPS_DE_SOURCE}
+        return [d for k, v in contenu.items() if k not in ignores for d in _textes(v, k)]
+    if isinstance(contenu, list):
+        return [d for v in contenu for d in _textes(v, chemin)]
+    if isinstance(contenu, str) and corriger(contenu) != contenu:
+        return [f"typographie de « {contenu[:60]} » dans {chemin}"]
+    return []
+
+
+def charger(dossier: Path | str = DOSSIER) -> Donnees:
+    """Charge les données et refuse de continuer si elles sont fausses."""
+    donnees = Donnees(dossier)
+    defauts = donnees.controler()
+    if defauts:
+        raise ErreurDeDonnees("\n".join(defauts))
+    return donnees

@@ -1,25 +1,22 @@
-"""Malinergy — plateforme de connaissances ouverte sur le secteur énergétique malien.
-
-Le paquet exposé trois couches:
+"""Malinergy : les chiffres de l'électricité au Mali, avec leur source.
 
 ``malinergy.datasets``
-    Les jeux de données curates (tarifs, parc de production, réseau, irradiation,
-    délestage, réformes) avec leur provenance.
+    Lit et contrôle les tableaux de ``malinergy/data``. Chaque tableau nomme sa
+    source et la page où le chiffre se trouve.
 
 ``malinergy.analysis``
-    Les calculs qui transforment ces données en grandeurs decisionnelles: facture
-    et vérité des coûts, LCOE, gisement solaire, coût économique du délestage,
-    ordre de mérite, chaînons manquants de la réforme.
+    Les calculs : la facture d'un client, le coût d'un kilowattheure solaire,
+    les pertes, l'écart entre le prix et le coût, la comparaison des sources.
 
-``malinergy.report`` / ``malinergy.cli``
-    La restitution: rapport en Markdown, export JSON pour le site.
+``malinergy.export``, ``malinergy.report``, ``malinergy.pdf``
+    Ce qui sort : les fichiers du site, les téléchargements et le rapport.
 
-Regle du dépôt: aucune valeur chiffrée n'existe dans le code. Tout nombre vient
-d'un fichier de ``malinergy/data`` et porté un identifiant de source.
+Une règle : aucun chiffre sur le Mali n'est écrit dans le code. Tout vient des
+fichiers de données, où chacun peut le vérifier.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
-from malinergy.datasets import Registry, load_registry
+from malinergy.datasets import Donnees, charger
 
-__all__ = ["Registry", "load_registry", "__version__"]
+__all__ = ["Donnees", "__version__", "charger"]

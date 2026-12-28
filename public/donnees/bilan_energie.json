@@ -1,0 +1,59 @@
+{
+ "titre": "De la centrale au compteur, 2024",
+ "resume": "Ce que devient un kilowattheure entre la centrale et la facture.",
+ "source": "edm-2024",
+ "pages": "86, 87",
+ "colonnes": [
+  {
+   "cle": "etape",
+   "titre": "Étape"
+  },
+  {
+   "cle": "reseau_gwh",
+   "titre": "Réseau interconnecté",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "isoles_gwh",
+   "titre": "Villes isolées",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "total_gwh",
+   "titre": "Total",
+   "unite": "GWh",
+   "decimales": 1
+  }
+ ],
+ "notes": [
+  "Les 26,2 GWh récupérés sur les fraudes ne sont pas comptés dans les ventes."
+ ],
+ "lignes": [
+  {
+   "etape": "Produit et acheté",
+   "reseau_gwh": 1703.13,
+   "isoles_gwh": 139.59,
+   "total_gwh": 1842.72
+  },
+  {
+   "etape": "Après consommation des centrales",
+   "reseau_gwh": 1687.15,
+   "isoles_gwh": 138.53,
+   "total_gwh": 1825.68
+  },
+  {
+   "etape": "Livré à la distribution",
+   "reseau_gwh": 1514.08,
+   "isoles_gwh": 138.53,
+   "total_gwh": 1652.61
+  },
+  {
+   "etape": "Vendu aux clients",
+   "reseau_gwh": 1368.41,
+   "isoles_gwh": 105.58,
+   "total_gwh": 1473.99
+  }
+ ]
+}

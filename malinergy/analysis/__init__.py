@@ -1,13 +1,1 @@
-"""Couche d'analyse: des données vers les grandeurs de décision."""
-
-from malinergy.analysis import (  # noqa: F401
-    decisions,
-    dispatch,
-    lcoe,
-    reforms,
-    reliability,
-    solar,
-    tariff,
-)
-
-__all__ = ["tariff", "lcoe", "solar", "reliability", "dispatch", "reforms", "decisions"]
+"""Les calculs faits sur les données. Chaque module répond à une question."""

@@ -1,0 +1,182 @@
+[
+ {
+  "cle": "historique",
+  "theme": "Production",
+  "titre": "Vingt ans de chiffres d’EDM-SA, 2004-2024",
+  "resume": "Production, ventes, clients, prix et résultat de la société, année par année.",
+  "source": "edm-2024",
+  "pages": "12, 13, 148, 149",
+  "lignes": 21,
+  "colonnes": 16
+ },
+ {
+  "cle": "production_mensuelle",
+  "theme": "Production",
+  "titre": "Production de 2024, mois par mois",
+  "resume": "Énergie produite et achetée par EDM-SA en 2024, par source, réseau et villes isolées réunis.",
+  "source": "edm-2024",
+  "pages": "94 à 96",
+  "lignes": 12,
+  "colonnes": 7
+ },
+ {
+  "cle": "bilan_energie",
+  "theme": "Production",
+  "titre": "De la centrale au compteur, 2024",
+  "resume": "Ce que devient un kilowattheure entre la centrale et la facture.",
+  "source": "edm-2024",
+  "pages": "86, 87",
+  "lignes": 4,
+  "colonnes": 4
+ },
+ {
+  "cle": "centrales",
+  "theme": "Production",
+  "titre": "Les centrales du réseau interconnecté",
+  "resume": "Puissance installée, production de 2023 et 2024 et apport à la pointe du 3 février 2024 à 22 h.",
+  "source": "edm-2024",
+  "pages": "35, 92, 120, 121",
+  "lignes": 17,
+  "colonnes": 7
+ },
+ {
+  "cle": "soleil",
+  "theme": "Production",
+  "titre": "Le soleil, ville par ville",
+  "resume": "Rayonnement moyen reçu par un mètre carré horizontal, moyenne de 2001 à 2025.",
+  "source": "nasa-power",
+  "pages": null,
+  "lignes": 12,
+  "colonnes": 9
+ },
+ {
+  "cle": "villes_du_reseau",
+  "theme": "Villes et clients",
+  "titre": "Les villes du réseau interconnecté",
+  "resume": "Clients en 2024 et électricité vendue par ville, basse et moyenne tension réunies.",
+  "source": "edm-2024",
+  "pages": "8, 88, 131, 132",
+  "lignes": 32,
+  "colonnes": 7
+ },
+ {
+  "cle": "villes_isolees",
+  "theme": "Villes et clients",
+  "titre": "Les villes hors du réseau",
+  "resume": "Les 33 centres isolés d’EDM-SA, regroupés comme dans son bilan d’énergie : chacun a ses propres groupes électrogènes.",
+  "source": "edm-2024",
+  "pages": "9, 30, 86, 87, 97, 100, 122",
+  "lignes": 31,
+  "colonnes": 12
+ },
+ {
+  "cle": "acces",
+  "theme": "Villes et clients",
+  "titre": "Qui a l’électricité",
+  "resume": "Part de la population raccordée au réseau, à un mini-réseau ou à une installation solaire.",
+  "source": "banque-mondiale",
+  "pages": null,
+  "lignes": 21,
+  "colonnes": 5
+ },
+ {
+  "cle": "interruptions",
+  "theme": "Villes et clients",
+  "titre": "Coupures sur le réseau, 2020-2024",
+  "resume": "Nombre et durée cumulée des interruptions par niveau de tension : toutes causes, puis celles dues à un défaut.",
+  "source": "edm-2024",
+  "pages": "109 à 114",
+  "lignes": 15,
+  "colonnes": 6
+ },
+ {
+  "cle": "tarifs",
+  "theme": "Argent",
+  "titre": "Les prix de l’électricité en basse tension",
+  "resume": "Tranches, location du compteur, redevance d’éclairage public et taxes, compteur par compteur.",
+  "source": "edm-simulateur",
+  "pages": null,
+  "lignes": 13,
+  "colonnes": 4
+ },
+ {
+  "cle": "charges",
+  "theme": "Argent",
+  "titre": "Où va l’argent d’EDM-SA",
+  "resume": "Les charges de la société en 2023 et 2024, en milliards de francs CFA.",
+  "source": "edm-2024",
+  "pages": "72 à 76",
+  "lignes": 10,
+  "colonnes": 4
+ },
+ {
+  "cle": "projets",
+  "theme": "Projets et histoire",
+  "titre": "Les grands projets du réseau",
+  "resume": "Avancement déclaré par EDM-SA à la fin de 2024, complété par ce qui a été annoncé depuis.",
+  "source": "edm-2024",
+  "pages": "47, 48",
+  "lignes": 12,
+  "colonnes": 9
+ },
+ {
+  "cle": "centrales_solaires",
+  "theme": "Projets et histoire",
+  "titre": "Les centrales solaires du Mali",
+  "resume": "Ce qui tourne, ce qui se construit, ce qui n’existe que sur le papier. État au 28 décembre 2026.",
+  "source": null,
+  "pages": null,
+  "lignes": 6,
+  "colonnes": 9
+ },
+ {
+  "cle": "chronologie",
+  "theme": "Projets et histoire",
+  "titre": "Vingt-six ans en dates",
+  "resume": "Les moments qui ont fait le secteur d’aujourd’hui.",
+  "source": null,
+  "pages": null,
+  "lignes": 21,
+  "colonnes": 6
+ },
+ {
+  "cle": "reperes",
+  "theme": "Repères et contrôle",
+  "titre": "Chiffres repères",
+  "resume": "Les valeurs isolées citées sur le site, chacune avec sa page.",
+  "source": null,
+  "pages": null,
+  "lignes": 30,
+  "colonnes": 8
+ },
+ {
+  "cle": "comparaisons",
+  "theme": "Repères et contrôle",
+  "titre": "Les sources concordent-elles ?",
+  "resume": "La même grandeur, lue à deux endroits.",
+  "source": null,
+  "pages": null,
+  "lignes": 8,
+  "colonnes": 9
+ },
+ {
+  "cle": "contradictions",
+  "theme": "Repères et contrôle",
+  "titre": "Les contradictions du rapport annuel",
+  "resume": "Endroits où le rapport 2024 d’EDM-SA se contredit, et la valeur retenue ici.",
+  "source": "edm-2024",
+  "pages": null,
+  "lignes": 7,
+  "colonnes": 6
+ },
+ {
+  "cle": "sources",
+  "theme": "Repères et contrôle",
+  "titre": "Sources",
+  "resume": null,
+  "source": null,
+  "pages": null,
+  "lignes": 30,
+  "colonnes": 8
+ }
+]

@@ -1,24 +1,14 @@
-"""Tests du rendu PDF.
-
-Le rendu dépend de reportlab et des polices DejaVu, tous deux optionnels: les tests
-se désactivent proprement si l'environnement ne les fournit pas, plutôt que
-d'échouer sur une absence qui n'est pas un défaut du code.
-"""
+"""Le PDF : le découpage du Markdown, puis la mise en page quand reportlab est là."""
 
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 
-from malinergy import pdf, report
-from malinergy.datasets import load_registry
+from malinergy import Donnees, pdf
+from malinergy.report import rediger
 
-try:
-    import reportlab  # noqa: F401
-
-    HAS_REPORTLAB = True
-except ModuleNotFoundError:  # pragma: no cover - dépend de l'environnement
-    HAS_REPORTLAB = False
-
+HAS_REPORTLAB = find_spec("reportlab") is not None
 HAS_FONTS = pdf._font_dir() is not None
 
 
@@ -67,25 +57,28 @@ class MarkdownParsingTests(unittest.TestCase):
         self.assertFalse(pdf._is_separator("| a | b |"))
 
 
-@unittest.skipUnless(HAS_REPORTLAB and HAS_FONTS, "reportlab ou polices DejaVu absents")
-class RenderTests(unittest.TestCase):
-    def setUp(self):
-        self.registry = load_registry()
+    def test_a_link_can_be_clicked(self):
+        self.assertIn('<a href="https://example.org"', pdf._inline("[site](https://example.org)"))
 
-    def test_report_renders_to_a_pdf(self):
+    def test_column_widths_fill_the_page(self):
+        widths = pdf._column_widths([["Nom", "MW"], ["Une centrale au nom assez long", "1 842,7"]], 480)
+        self.assertAlmostEqual(sum(widths), 480)
+        self.assertGreater(widths[0], widths[1])
+
+
+@unittest.skipUnless(HAS_REPORTLAB and HAS_FONTS, "reportlab ou les polices DejaVu manquent")
+class RenderTests(unittest.TestCase):
+    def test_the_document_is_rendered(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp) / "rapport.pdf"
-            written = pdf.build(report.build(self.registry), target)
-            self.assertEqual(written, target)
-            self.assertTrue(target.exists())
+            target = Path(tmp) / "profond" / "dossier" / "chiffres.pdf"
+            self.assertEqual(pdf.build(rediger(Donnees()), target), target)
             self.assertGreater(target.stat().st_size, 20_000)
             self.assertEqual(target.read_bytes()[:5], b"%PDF-")
 
-    def test_parent_directory_is_created(self):
+    def test_the_same_data_give_the_same_file(self):
         with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp) / "profond" / "dossier" / "rapport.pdf"
-            pdf.build("# Titre\n\nUn paragraphe accentué: éèàôû.\n", target)
-            self.assertTrue(target.exists())
+            first, second = (pdf.build("# Titre\n\nÉté, œuvre.\n", Path(tmp) / n) for n in ("a.pdf", "b.pdf"))
+            self.assertEqual(first.read_bytes(), second.read_bytes())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,187 @@
+{
+ "titre": "Qui a l’électricité",
+ "resume": "Part de la population raccordée au réseau, à un mini-réseau ou à une installation solaire.",
+ "source": "banque-mondiale",
+ "pages": null,
+ "colonnes": [
+  {
+   "cle": "annee",
+   "titre": "Année"
+  },
+  {
+   "cle": "ensemble_pct",
+   "titre": "Ensemble",
+   "unite": "%",
+   "decimales": 1
+  },
+  {
+   "cle": "villes_pct",
+   "titre": "Villes",
+   "unite": "%",
+   "decimales": 1
+  },
+  {
+   "cle": "campagnes_pct",
+   "titre": "Campagnes",
+   "unite": "%",
+   "decimales": 1
+  },
+  {
+   "cle": "population",
+   "titre": "Population"
+  }
+ ],
+ "notes": [
+  "Ces taux viennent d’enquêtes et, entre deux enquêtes, d’un modèle. Une baisse d’une année sur l’autre peut être un changement d’enquête plutôt qu’un recul réel.",
+  "Avoir l’électricité ne dit rien des heures de courant."
+ ],
+ "lignes": [
+  {
+   "annee": 2004,
+   "ensemble_pct": 16.4,
+   "villes_pct": 45.6,
+   "campagnes_pct": 3.2,
+   "population": 13102409
+  },
+  {
+   "annee": 2005,
+   "ensemble_pct": 18.2,
+   "villes_pct": 48.6,
+   "campagnes_pct": 3.8,
+   "population": 13538647
+  },
+  {
+   "annee": 2006,
+   "ensemble_pct": 16.6,
+   "villes_pct": 47.4,
+   "campagnes_pct": 1.5,
+   "population": 13990139
+  },
+  {
+   "annee": 2007,
+   "ensemble_pct": 21.7,
+   "villes_pct": 54.6,
+   "campagnes_pct": 5,
+   "population": 14457775
+  },
+  {
+   "annee": 2008,
+   "ensemble_pct": 23.4,
+   "villes_pct": 57.6,
+   "campagnes_pct": 5.5,
+   "population": 14940782
+  },
+  {
+   "annee": 2009,
+   "ensemble_pct": 24,
+   "villes_pct": 57.9,
+   "campagnes_pct": 5.7,
+   "population": 15435539
+  },
+  {
+   "annee": 2010,
+   "ensemble_pct": 27,
+   "villes_pct": 74.4,
+   "campagnes_pct": null,
+   "population": 15945198
+  },
+  {
+   "annee": 2011,
+   "ensemble_pct": 28.8,
+   "villes_pct": 75.9,
+   "campagnes_pct": 1.4,
+   "population": 16469049
+  },
+  {
+   "annee": 2012,
+   "ensemble_pct": 25.6,
+   "villes_pct": 76,
+   "campagnes_pct": null,
+   "population": 16957033
+  },
+  {
+   "annee": 2013,
+   "ensemble_pct": 32.4,
+   "villes_pct": 78.9,
+   "campagnes_pct": 3.4,
+   "population": 17459615
+  },
+  {
+   "annee": 2014,
+   "ensemble_pct": 34.2,
+   "villes_pct": 80.3,
+   "campagnes_pct": 4.5,
+   "population": 18020267
+  },
+  {
+   "annee": 2015,
+   "ensemble_pct": 37.6,
+   "villes_pct": 83.1,
+   "campagnes_pct": 7.3,
+   "population": 18593022
+  },
+  {
+   "annee": 2016,
+   "ensemble_pct": 38.8,
+   "villes_pct": 83,
+   "campagnes_pct": 8.4,
+   "population": 19191289
+  },
+  {
+   "annee": 2017,
+   "ensemble_pct": 34.8,
+   "villes_pct": 85,
+   "campagnes_pct": null,
+   "population": 19813011
+  },
+  {
+   "annee": 2018,
+   "ensemble_pct": 50.9,
+   "villes_pct": 85.6,
+   "campagnes_pct": 25.4,
+   "population": 20442030
+  },
+  {
+   "annee": 2019,
+   "ensemble_pct": 47.9,
+   "villes_pct": 90.9,
+   "campagnes_pct": 15.2,
+   "population": 21068405
+  },
+  {
+   "annee": 2020,
+   "ensemble_pct": 50.6,
+   "villes_pct": 93.9,
+   "campagnes_pct": 16.8,
+   "population": 21713836
+  },
+  {
+   "annee": 2021,
+   "ensemble_pct": 53.4,
+   "villes_pct": 96.9,
+   "campagnes_pct": 18.3,
+   "population": 22388630
+  },
+  {
+   "annee": 2022,
+   "ensemble_pct": 53,
+   "villes_pct": 99.7,
+   "campagnes_pct": 19.7,
+   "population": 23072640
+  },
+  {
+   "annee": 2023,
+   "ensemble_pct": 54.5,
+   "villes_pct": 91.5,
+   "campagnes_pct": 22.7,
+   "population": 23769127
+  },
+  {
+   "annee": 2024,
+   "ensemble_pct": 49.5,
+   "villes_pct": 88.6,
+   "campagnes_pct": 31.4,
+   "population": 24478595
+  }
+ ]
+}

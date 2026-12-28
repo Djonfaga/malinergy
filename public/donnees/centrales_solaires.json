@@ -1,0 +1,122 @@
+{
+ "titre": "Les centrales solaires du Mali",
+ "resume": "Ce qui tourne, ce qui se construit, ce qui n’existe que sur le papier. État au 28 décembre 2026.",
+ "source": null,
+ "pages": null,
+ "colonnes": [
+  {
+   "cle": "centrale",
+   "titre": "Centrale"
+  },
+  {
+   "cle": "puissance_mwc",
+   "titre": "Panneaux",
+   "unite": "MWc",
+   "decimales": 0
+  },
+  {
+   "cle": "stockage_mwh",
+   "titre": "Batteries",
+   "unite": "MWh",
+   "decimales": 0
+  },
+  {
+   "cle": "etat",
+   "titre": "État"
+  },
+  {
+   "cle": "constructeur",
+   "titre": "Porteur ou constructeur"
+  },
+  {
+   "cle": "cout_mds_fcfa",
+   "titre": "Coût annoncé",
+   "unite": "milliards FCFA",
+   "decimales": 1
+  },
+  {
+   "cle": "detail",
+   "titre": "Où en est-on"
+  },
+  {
+   "cle": "source",
+   "titre": "Source"
+  },
+  {
+   "cle": "page",
+   "titre": "Page"
+  }
+ ],
+ "notes": [
+  "Une centrale n’est dite « en service » que si une source le confirme.",
+  "Le coût de Safo est hors taxes et hors droits de douane, batteries comprises. Les autres sont ceux annoncés à la presse."
+ ],
+ "lignes": [
+  {
+   "centrale": "Kita",
+   "puissance_mwc": 50,
+   "stockage_mwh": null,
+   "etat": "en service",
+   "constructeur": "Akuo et Pash Global",
+   "cout_mds_fcfa": 53.0,
+   "detail": "En service depuis avril 2020. 82,5 GWh livrés en 2024.",
+   "source": "wikipedia-kita",
+   "page": null
+  },
+  {
+   "centrale": "Safo, première phase",
+   "puissance_mwc": 50,
+   "stockage_mwh": 25,
+   "etat": "en chantier",
+   "constructeur": "Sinohydro",
+   "cout_mds_fcfa": 32.912,
+   "detail": "Contrat approuvé en septembre 2024. Le 24 décembre 2026, le Conseil des ministres porte le délai de 24 à 34 mois ; aucune nouvelle date de livraison n’est donnée.",
+   "source": "safo-2026",
+   "page": null
+  },
+  {
+   "centrale": "Sanankoroba",
+   "puissance_mwc": 200,
+   "stockage_mwh": 20,
+   "etat": "lancée, mise en service non confirmée",
+   "constructeur": "Novawind",
+   "cout_mds_fcfa": 120.0,
+   "detail": "Première pierre le 24 mai 2024, douze mois de travaux annoncés pour plus de 120 milliards. Aucune mise en service confirmée depuis.",
+   "source": "sanankoroba-2024",
+   "page": null
+  },
+  {
+   "centrale": "Tiakadougou-Dialakoro",
+   "puissance_mwc": 100,
+   "stockage_mwh": null,
+   "etat": "lancée, mise en service non confirmée",
+   "constructeur": "AMEA Power",
+   "cout_mds_fcfa": null,
+   "detail": "Première pierre le 1er juin 2024. Douze mois annoncés, 45 milliards pour les 50 premiers MWc. Aucune mise en service confirmée depuis.",
+   "source": "tiakadougou-2024",
+   "page": null
+  },
+  {
+   "centrale": "Sikasso",
+   "puissance_mwc": 50,
+   "stockage_mwh": null,
+   "etat": "projet",
+   "constructeur": "PowerPro",
+   "cout_mds_fcfa": null,
+   "detail": "Contrat d’achat de 28 ans signé avec EDM-SA, chantier attendu pour 2022, aucune trace de construction.",
+   "source": "wikipedia-sikasso",
+   "page": null
+  },
+  {
+   "centrale": "Ségou",
+   "puissance_mwc": 33,
+   "stockage_mwh": null,
+   "etat": "projet",
+   "constructeur": "Scatec",
+   "cout_mds_fcfa": null,
+   "detail": "Accords signés en 2015, revus en avril 2021. Jamais construite.",
+   "source": "wikipedia-segou",
+   "page": null
+  }
+ ]
+}

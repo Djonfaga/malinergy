@@ -22,6 +22,7 @@
     {"cle": "cout_production_fcfa", "titre": "Coût de production", "unite": "FCFA/kWh", "decimales": 2}
   ],
   "notes": [
+    "Rendement : valeur imprimée par EDM-SA. Jusqu’en 2017, elle dépasse de 0,1 à 1,5 point ce que donnent les ventes et la production de la même page ; les pertes citées sur le site partent des ventes et de la production.",
     "Jusqu’en 2017, le rapport compte les importations de Côte d’Ivoire dans le thermique ; en 2018 et 2019, ses lignes par source sont incomplètes. Le détail par source n’est donc donné qu’à partir de 2020.",
     "Le thermique de 2020 à 2024 contient l’énergie achetée en Côte d’Ivoire pour Kadiolo et Zégoua (9,8 GWh en 2024)."
   ],

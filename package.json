@@ -17,8 +17,8 @@
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^6.0.1",
     "@fontsource/source-serif-4": "^6.0.1",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5"
+    "react": "~19.2.9",
+    "react-dom": "~19.2.9"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

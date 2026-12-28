@@ -1,0 +1,5143 @@
+{
+ "year": 2024,
+ "findings": [
+  {
+   "key": "fuel_not_machines",
+   "area": "Supply",
+   "finding": "In 2024 the machines were sufficient, the fuel was not",
+   "value": "serving everyone needed 2,418 GWh from the engines; they produced 540 GWh",
+   "tool": "PyPSA",
+   "evidence": "pypsa/results/fuel_shortage.csv",
+   "sensitive_to": "the undelivered energy the utility reports, 1 699 GWh, from which the demand is derived",
+   "confidence": "derived",
+   "numbers": {
+    "needed_gwh": 2418.0,
+    "produced_gwh": 540.0
+   }
+  },
+  {
+   "key": "fuel_costs_more_than_sales",
+   "area": "Supply",
+   "finding": "Every kilowatt hour made from oil loses money before anything else is paid",
+   "value": "fuel and upkeep cost 152 FCFA per kilowatt hour sold, the average price is 100; serving everyone would have cost 231 billion more and earned 153 billion more",
+   "tool": "PyPSA",
+   "evidence": "pypsa/results/fuel_shortage.csv",
+   "sensitive_to": "fuel prices solved from two yearly fuel bills",
+   "confidence": "derived",
+   "numbers": {
+    "cost_per_kwh": 152.0,
+    "price_per_kwh": 100.13,
+    "extra_cost_billion": 231.0,
+    "extra_sales_billion": 153.0
+   }
+  },
+  {
+   "key": "solar_model_checked",
+   "area": "Supply",
+   "finding": "The solar model meets the meters of Kita without having been fitted",
+   "value": "82.2 GWh computed, 82.5 GWh metered in 2024",
+   "tool": "PyPSA",
+   "evidence": "pypsa/results/validation.csv",
+   "sensitive_to": "typical instead of actual clouds: single months are off by up to 17 %",
+   "confidence": "measured",
+   "numbers": {
+    "model_gwh": 82.2,
+    "metered_gwh": 82.5
+   }
+  },
+  {
+   "key": "losses",
+   "area": "Transmission",
+   "finding": "Power from the western dams costs more to transport",
+   "value": "losses before the 15 kV network rise from 4.8 % at the dry-season peak to 7.3 % when the dams run",
+   "tool": "pandapower",
+   "evidence": "pandapower/results/loadflow_summary.csv",
+   "sensitive_to": "the share of each plant in the demand",
+   "confidence": "modelled",
+   "numbers": {
+    "dry_pct": 4.85,
+    "wet_pct": 7.3
+   }
+  },
+  {
+   "key": "reactive",
+   "area": "Transmission",
+   "finding": "Bamako lacks voltage support when the dams run and the engines stand still",
+   "value": "63 Mvar are missing at the wet-season peak",
+   "tool": "pandapower",
+   "evidence": "pandapower/results/loadflow_summary.csv",
+   "sensitive_to": "the size of the capacitor banks, which is estimated",
+   "confidence": "modelled",
+   "numbers": {
+    "mvar": 63.3
+   }
+  },
+  {
+   "key": "voltage",
+   "area": "Transmission",
+   "finding": "The end of the long 30 kV line at Koulikoro gets too little voltage",
+   "value": "92 % of the nominal voltage at the dry-season peak",
+   "tool": "pandapower",
+   "evidence": "pandapower/results/loadflow_summary.csv",
+   "sensitive_to": "the load of Koulikoro, derived from yearly sales",
+   "confidence": "modelled",
+   "numbers": {
+    "vm_pct": 92.19000000000001
+   }
+  },
+  {
+   "key": "one_line",
+   "area": "Security",
+   "finding": "One single line carries the west of the country to the capital",
+   "value": "without the line from Manantali to Kita 130 MW cannot be served, 23 % of the demand at the peak",
+   "tool": "pandapower",
+   "evidence": "pandapower/results/n1_dry_peak.csv",
+   "sensitive_to": "no second circuit exists; the mapped route shows one",
+   "confidence": "derived",
+   "numbers": {
+    "lost_mw": 129.7,
+    "share_pct": 23.26207044981706
+   }
+  },
+  {
+   "key": "outages",
+   "area": "Security",
+   "finding": "Fewer than half of the single outages pass without consequences",
+   "value": "of 44 lines and transformers, 18 can fail unnoticed, 21 cut customers off, 4 overload something else and 1 leaves no stable state",
+   "tool": "pandapower",
+   "evidence": "pandapower/results/n1_dry_peak.csv",
+   "sensitive_to": "the number of transformers in each substation, which is partly estimated",
+   "confidence": "modelled",
+   "numbers": {
+    "total": 44,
+    "secure": 18,
+    "load_lost": 21,
+    "violated": 4
+   }
+  },
+  {
+   "key": "frequency",
+   "area": "Dynamics",
+   "finding": "Losing the western line brings the grid close to a collapse",
+   "value": "the frequency falls by 3.1 to 4.4 Hz per second and only automatic cuts of 135 to 181 MW stop it at 47.5 to 48.2 Hz",
+   "tool": "OpenModelica (Python reference)",
+   "evidence": "openmodelica/results/frequency_scenarios.csv",
+   "sensitive_to": "the inertia of the engines and the settings of the relays, both estimated",
+   "confidence": "modelled",
+   "numbers": {
+    "rocof_dry": 3.0734,
+    "rocof_wet": 4.4098,
+    "shed_dry_mw": 134.51,
+    "shed_wet_mw": 180.56,
+    "nadir_dry_hz": 48.2,
+    "nadir_wet_hz": 47.5189
+   }
+  },
+  {
+   "key": "solar_response",
+   "area": "Dynamics",
+   "finding": "Solar plants that keep a tenth in reserve can catch part of such a fall",
+   "value": "with 250 MW of solar near Bamako the automatic cuts shrink from 159 to 137 MW",
+   "tool": "OpenModelica (Python reference)",
+   "evidence": "openmodelica/results/frequency_scenarios.csv",
+   "sensitive_to": "the reserve of 10 % and the speed of the inverters",
+   "confidence": "modelled",
+   "numbers": {
+    "shed_without_mw": 159.33,
+    "shed_with_mw": 136.57
+   }
+  },
+  {
+   "key": "hosting",
+   "area": "Solar",
+   "finding": "Where a solar plant can connect depends on the voltage level",
+   "value": "the 225 kV station of Kodialani takes about 353 MW, Sikasso 78 MW at 225 kV and only 25 MW at 33 kV",
+   "tool": "pandapower",
+   "evidence": "pandapower/results/hosting_capacity.csv",
+   "sensitive_to": "the ratings of the transformers, partly estimated, and the quietest night as test case",
+   "confidence": "modelled",
+   "numbers": {
+    "kodialani_225_mw": 353.1,
+    "sikasso_225_mw": 78.1,
+    "sikasso_33_mw": 25.0
+   }
+  },
+  {
+   "key": "strength",
+   "area": "Solar",
+   "finding": "The planned plants of Sikasso and Ségou would meet a weak grid",
+   "value": "short-circuit ratio 3.2 at the weakest of them against 7.6 at Kita, which runs without trouble; below 3 the control becomes difficult",
+   "tool": "Simscape Electrical (Python reference)",
+   "evidence": "simscape/results/grid_strength.csv",
+   "sensitive_to": "the fault levels, which follow from the line and transformer data",
+   "confidence": "modelled",
+   "numbers": {
+    "kita_scr": 7.64,
+    "weakest_scr": 3.24
+   }
+  },
+  {
+   "key": "water",
+   "area": "Water",
+   "finding": "Bamako's reservoirs can move pumping away from the evening peak",
+   "value": "pumping takes 5.1 MW, 0.48 kWh per cubic metre; filling the reservoirs ahead frees 4.4 MW at the peak hour",
+   "tool": "pandapipes",
+   "evidence": "pandapipes/results/water_coupling.json",
+   "sensitive_to": "the water network itself: its layout and pumps are estimates",
+   "confidence": "illustrative",
+   "numbers": {
+    "pumping_mw": 5.1048,
+    "kwh_per_m3": 0.477,
+    "shifted_mw": 4.3517
+   }
+  },
+  {
+   "key": "hydrogen",
+   "area": "Hydrogen",
+   "finding": "Hydrogen is the wrong way to bring solar power to Bamako",
+   "value": "the same solar plant delivers 253 GWh as hydrogen and 340 GWh as electricity over the existing line",
+   "tool": "pandapipes",
+   "evidence": "pandapipes/results/hydrogen_scenario.json",
+   "sensitive_to": "53 kWh of electricity per kilogram of hydrogen",
+   "confidence": "illustrative",
+   "numbers": {
+    "hydrogen_gwh": 253.4,
+    "electricity_gwh": 339.7
+   }
+  },
+  {
+   "key": "minigrid",
+   "area": "Villages",
+   "finding": "In a village, solar panels need a battery to save fuel",
+   "value": "without storage 60 % of the solar energy is lost; with a battery the fuel falls by 48 %",
+   "tool": "OpenModelica (Python reference)",
+   "evidence": "openmodelica/results/minigrid.csv",
+   "sensitive_to": "the daily pattern of an example village with an evening peak",
+   "confidence": "illustrative",
+   "numbers": {
+    "spilled_pct": 59.8,
+    "fuel_saving_pct": 47.848049169074145
+   }
+  }
+ ],
+ "cases": [
+  {
+   "case": "dry_peak",
+   "timestamp": "2024-04-08 20:00:00+00:00",
+   "demand_mw": 557.56,
+   "generation_mw": 584.57,
+   "losses_mw": 27.019,
+   "losses_pct": 4.85,
+   "vm_min_pu": 0.9219,
+   "vm_min_name": "Koulikoro 30 kV",
+   "max_line_loading_pct": 77.3,
+   "max_trafo_loading_pct": 107.6,
+   "violations": 3,
+   "reactive_shortfall_mvar": 0.0
+  },
+  {
+   "case": "wet_peak",
+   "timestamp": "2024-10-07 20:00:00+00:00",
+   "demand_mw": 467.46,
+   "generation_mw": 501.6,
+   "losses_mw": 34.144,
+   "losses_pct": 7.3,
+   "vm_min_pu": 0.9411,
+   "vm_min_name": "Koulikoro 30 kV",
+   "max_line_loading_pct": 72.0,
+   "max_trafo_loading_pct": 102.5,
+   "violations": 2,
+   "reactive_shortfall_mvar": 63.3
+  },
+  {
+   "case": "solar_noon",
+   "timestamp": "2024-04-08 13:00:00+00:00",
+   "demand_mw": 478.39,
+   "generation_mw": 506.75,
+   "losses_mw": 28.365,
+   "losses_pct": 5.93,
+   "vm_min_pu": 0.9391,
+   "vm_min_name": "Koulikoro 30 kV",
+   "max_line_loading_pct": 72.0,
+   "max_trafo_loading_pct": 103.0,
+   "violations": 4,
+   "reactive_shortfall_mvar": 0.0
+  },
+  {
+   "case": "night_min",
+   "timestamp": "2024-08-11 04:00:00+00:00",
+   "demand_mw": 248.44,
+   "generation_mw": 260.9,
+   "losses_mw": 12.464,
+   "losses_pct": 5.02,
+   "vm_min_pu": 0.9752,
+   "vm_min_name": "Kati 30 kV",
+   "max_line_loading_pct": 51.4,
+   "max_trafo_loading_pct": 100.9,
+   "violations": 1,
+   "reactive_shortfall_mvar": 0.0
+  }
+ ],
+ "months": [
+  {
+   "month": 1,
+   "hydro_gwh": 83.01,
+   "solar_gwh": 6.73,
+   "import_gwh": 9.45,
+   "thermal_gwh": 182.13,
+   "losses_gwh": 18.09,
+   "peak_mw": 446.43
+  },
+  {
+   "month": 2,
+   "hydro_gwh": 67.41,
+   "solar_gwh": 6.48,
+   "import_gwh": 8.84,
+   "thermal_gwh": 197.61,
+   "losses_gwh": 15.8,
+   "peak_mw": 469.79
+  },
+  {
+   "month": 3,
+   "hydro_gwh": 68.52,
+   "solar_gwh": 7.02,
+   "import_gwh": 9.45,
+   "thermal_gwh": 250.38,
+   "losses_gwh": 17.37,
+   "peak_mw": 523.21
+  },
+  {
+   "month": 4,
+   "hydro_gwh": 74.0,
+   "solar_gwh": 6.84,
+   "import_gwh": 9.14,
+   "thermal_gwh": 253.9,
+   "losses_gwh": 17.78,
+   "peak_mw": 549.31
+  },
+  {
+   "month": 5,
+   "hydro_gwh": 71.89,
+   "solar_gwh": 7.01,
+   "import_gwh": 9.45,
+   "thermal_gwh": 254.7,
+   "losses_gwh": 17.15,
+   "peak_mw": 531.24
+  },
+  {
+   "month": 6,
+   "hydro_gwh": 64.59,
+   "solar_gwh": 6.62,
+   "import_gwh": 9.14,
+   "thermal_gwh": 219.42,
+   "losses_gwh": 15.75,
+   "peak_mw": 478.51
+  },
+  {
+   "month": 7,
+   "hydro_gwh": 68.24,
+   "solar_gwh": 6.64,
+   "import_gwh": 9.45,
+   "thermal_gwh": 201.11,
+   "losses_gwh": 16.95,
+   "peak_mw": 441.12
+  },
+  {
+   "month": 8,
+   "hydro_gwh": 91.17,
+   "solar_gwh": 6.77,
+   "import_gwh": 9.45,
+   "thermal_gwh": 170.04,
+   "losses_gwh": 20.88,
+   "peak_mw": 426.28
+  },
+  {
+   "month": 9,
+   "hydro_gwh": 86.14,
+   "solar_gwh": 6.86,
+   "import_gwh": 9.14,
+   "thermal_gwh": 172.37,
+   "losses_gwh": 20.11,
+   "peak_mw": 436.29
+  },
+  {
+   "month": 10,
+   "hydro_gwh": 111.65,
+   "solar_gwh": 7.31,
+   "import_gwh": 9.45,
+   "thermal_gwh": 170.22,
+   "losses_gwh": 25.9,
+   "peak_mw": 461.35
+  },
+  {
+   "month": 11,
+   "hydro_gwh": 99.55,
+   "solar_gwh": 6.85,
+   "import_gwh": 9.14,
+   "thermal_gwh": 162.28,
+   "losses_gwh": 21.74,
+   "peak_mw": 449.8
+  },
+  {
+   "month": 12,
+   "hydro_gwh": 83.52,
+   "solar_gwh": 6.87,
+   "import_gwh": 9.45,
+   "thermal_gwh": 180.71,
+   "losses_gwh": 18.33,
+   "peak_mw": 440.01
+  }
+ ],
+ "months_as_burnt": [
+  {
+   "month": 1,
+   "hydro": 83.01,
+   "solar": 6.77,
+   "import": 9.45,
+   "thermal": 50.9,
+   "unserved": 131.51
+  },
+  {
+   "month": 2,
+   "hydro": 67.41,
+   "solar": 6.49,
+   "import": 8.84,
+   "thermal": 41.57,
+   "unserved": 156.37
+  },
+  {
+   "month": 3,
+   "hydro": 68.52,
+   "solar": 7.02,
+   "import": 9.45,
+   "thermal": 89.69,
+   "unserved": 161.07
+  },
+  {
+   "month": 4,
+   "hydro": 74.0,
+   "solar": 6.85,
+   "import": 9.14,
+   "thermal": 82.07,
+   "unserved": 172.18
+  },
+  {
+   "month": 5,
+   "hydro": 71.89,
+   "solar": 7.04,
+   "import": 9.45,
+   "thermal": 57.86,
+   "unserved": 197.16
+  },
+  {
+   "month": 6,
+   "hydro": 64.59,
+   "solar": 6.63,
+   "import": 9.14,
+   "thermal": 47.72,
+   "unserved": 171.94
+  },
+  {
+   "month": 7,
+   "hydro": 68.24,
+   "solar": 6.63,
+   "import": 9.45,
+   "thermal": 40.16,
+   "unserved": 161.24
+  },
+  {
+   "month": 8,
+   "hydro": 91.17,
+   "solar": 6.78,
+   "import": 9.45,
+   "thermal": 31.38,
+   "unserved": 138.94
+  },
+  {
+   "month": 9,
+   "hydro": 86.14,
+   "solar": 6.9,
+   "import": 9.14,
+   "thermal": 27.85,
+   "unserved": 144.72
+  },
+  {
+   "month": 10,
+   "hydro": 111.65,
+   "solar": 7.34,
+   "import": 9.45,
+   "thermal": 20.18,
+   "unserved": 150.13
+  },
+  {
+   "month": 11,
+   "hydro": 99.55,
+   "solar": 6.85,
+   "import": 9.14,
+   "thermal": 21.05,
+   "unserved": 141.53
+  },
+  {
+   "month": 12,
+   "hydro": 83.52,
+   "solar": 6.9,
+   "import": 9.45,
+   "thermal": 29.11,
+   "unserved": 151.88
+  }
+ ],
+ "shortage": {
+  "thermal_needed_gwh": 2418.0,
+  "thermal_produced_gwh": 540.0,
+  "missing_at_the_plants_gwh": 1879.0,
+  "missing_at_the_meters_gwh": 1524.0,
+  "extra_diesel_million_litres": 21.0,
+  "extra_heavy_fuel_million_litres": 370.0,
+  "extra_running_cost_billion_fcfa": 231.0,
+  "extra_sales_billion_fcfa": 153.0,
+  "price_fcfa_per_kwh": 100.13,
+  "running_cost_fcfa_per_kwh_sold": 152.0
+ },
+ "solar_by_month": [
+  {
+   "month": 1,
+   "model_gwh": 6.77,
+   "measured_gwh": 7.23,
+   "deviation_pct": -6.3
+  },
+  {
+   "month": 2,
+   "model_gwh": 6.49,
+   "measured_gwh": 7.68,
+   "deviation_pct": -15.5
+  },
+  {
+   "month": 3,
+   "model_gwh": 7.02,
+   "measured_gwh": 7.93,
+   "deviation_pct": -11.5
+  },
+  {
+   "month": 4,
+   "model_gwh": 6.85,
+   "measured_gwh": 7.35,
+   "deviation_pct": -6.7
+  },
+  {
+   "month": 5,
+   "model_gwh": 7.04,
+   "measured_gwh": 7.24,
+   "deviation_pct": -2.8
+  },
+  {
+   "month": 6,
+   "model_gwh": 6.63,
+   "measured_gwh": 6.58,
+   "deviation_pct": 0.8
+  },
+  {
+   "month": 7,
+   "model_gwh": 6.63,
+   "measured_gwh": 5.67,
+   "deviation_pct": 16.9
+  },
+  {
+   "month": 8,
+   "model_gwh": 6.78,
+   "measured_gwh": 5.88,
+   "deviation_pct": 15.3
+  },
+  {
+   "month": 9,
+   "model_gwh": 6.9,
+   "measured_gwh": 5.96,
+   "deviation_pct": 15.8
+  },
+  {
+   "month": 10,
+   "model_gwh": 7.34,
+   "measured_gwh": 6.84,
+   "deviation_pct": 7.2
+  },
+  {
+   "month": 11,
+   "model_gwh": 6.85,
+   "measured_gwh": 7.17,
+   "deviation_pct": -4.5
+  },
+  {
+   "month": 12,
+   "model_gwh": 6.9,
+   "measured_gwh": 6.96,
+   "deviation_pct": -0.9
+  }
+ ],
+ "outages": [
+  {
+   "outage": "LN_SIK_FER_225",
+   "name": "Sikasso - Ferkessedougou 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "non-convergent",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": null,
+   "max_loading_pct": null
+  },
+  {
+   "outage": "LN_MAN_KIT_225",
+   "name": "Manantali - Kita 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 129.7,
+   "vm_min_pu": 0.9488,
+   "max_loading_pct": 98.1
+  },
+  {
+   "outage": "LN_KIT_KOD_225",
+   "name": "Kita - Bamako Kodialani 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 121.9,
+   "vm_min_pu": 0.9476,
+   "max_loading_pct": 98.1
+  },
+  {
+   "outage": "LN_KOD_LAF_150",
+   "name": "Kodialani - Lafia 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 82.5,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 104.6
+  },
+  {
+   "outage": "LN_SIR_FAN_150",
+   "name": "Sirakoro - Fana 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 43.5,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 106.7
+  },
+  {
+   "outage": "LN_FAN_SEG_150",
+   "name": "Fana - Segou 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 38.1,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 106.6
+  },
+  {
+   "outage": "TR_SEG_150_30",
+   "name": "Segou 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 19.6,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 106.5
+  },
+  {
+   "outage": "TR_KAY_225_30",
+   "name": "Kayes 225/30 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 19.5,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_SEG_KOU_225",
+   "name": "Segou - Koutiala 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 15.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 110.0
+  },
+  {
+   "outage": "TR_SEG_225_150",
+   "name": "Segou 225/150 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 15.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 109.8
+  },
+  {
+   "outage": "TR_KOD_150_30",
+   "name": "Kodialani 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 14.5,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 106.6
+  },
+  {
+   "outage": "TR_SIK_225_33",
+   "name": "Sikasso 225/33 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 13.9,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 106.9
+  },
+  {
+   "outage": "TR_KOU_225_33",
+   "name": "Koutiala 225/33 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 9.8,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.0
+  },
+  {
+   "outage": "TR_KIT_225_33",
+   "name": "Kita 225/33 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 7.8,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.4
+  },
+  {
+   "outage": "TR_FAN_150_30",
+   "name": "Fana 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 5.4,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.2
+  },
+  {
+   "outage": "LN_KOU_SIK_225",
+   "name": "Koutiala - Sikasso 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 5.1,
+   "vm_min_pu": 0.8397,
+   "max_loading_pct": 120.9
+  },
+  {
+   "outage": "TR_SEL_150_63",
+   "name": "Selingue 150/63 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 4.1,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.5
+  },
+  {
+   "outage": "LN_SEG_PTA_63",
+   "name": "Segou - Pointe A 63 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 3.5,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.3
+  },
+  {
+   "outage": "TR_SEG_150_63",
+   "name": "Segou 150/63 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 3.5,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.3
+  },
+  {
+   "outage": "TR_BOU_225_33",
+   "name": "Bougouni 225/33 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 3.3,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.4
+  },
+  {
+   "outage": "LN_SEL_YAN_63",
+   "name": "Selingue - Yanfolila 63 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 2.2,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.5
+  },
+  {
+   "outage": "LN_PTA_NIO_63",
+   "name": "Pointe A - Niono 63 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "load lost",
+   "demand_lost_mw": 1.8,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.4
+  },
+  {
+   "outage": "TR_LAF_150_30",
+   "name": "Lafia 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 2,
+   "status": "violated",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 175.6
+  },
+  {
+   "outage": "TR_KAL_150_30",
+   "name": "Kalaban 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 3,
+   "status": "violated",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 164.7
+  },
+  {
+   "outage": "TR_KOD_225_150",
+   "name": "Kodialani 225/150 kV",
+   "element": "transformer",
+   "circuits_before": 2,
+   "status": "violated",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 158.8
+  },
+  {
+   "outage": "LN_BAL_KOU_30",
+   "name": "Balingue - Koulikoro 30 kV",
+   "element": "line",
+   "circuits_before": 3,
+   "status": "violated",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.8577,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_KAL_BAD_30",
+   "name": "Kalaban - Badala 30 kV",
+   "element": "line",
+   "circuits_before": 3,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 119.7
+  },
+  {
+   "outage": "LN_KAL_SIR_150",
+   "name": "Kalabancoro - Sirakoro 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 112.9
+  },
+  {
+   "outage": "TR_SIR_150_30",
+   "name": "Sirakoro 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 108.8
+  },
+  {
+   "outage": "LN_KOD_KAL_150",
+   "name": "Kodialani - Kalabancoro 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 108.3
+  },
+  {
+   "outage": "LN_SIR_SEL_150",
+   "name": "Sirakoro - Selingue 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 108.1
+  },
+  {
+   "outage": "LN_KOD_SIR_150",
+   "name": "Kodialani - Sirakoro 150 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.9
+  },
+  {
+   "outage": "LN_MAN_KAY_225",
+   "name": "Manantali - Kayes 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_GOU_FEL_225",
+   "name": "Gouina - Felou 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_FEL_KAY_225",
+   "name": "Felou - Kayes 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_KAY_BAK_225",
+   "name": "Kayes - Bakel 225 kV",
+   "element": "line",
+   "circuits_before": 1,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_LAF_DCO_30",
+   "name": "Lafia - DCO 30 kV",
+   "element": "line",
+   "circuits_before": 3,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_BAL_DAR_30",
+   "name": "Balingue - Darsalam 30 kV",
+   "element": "line",
+   "circuits_before": 2,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_DAR_KAT_30",
+   "name": "Darsalam - Kati 30 kV",
+   "element": "line",
+   "circuits_before": 2,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_BAL_SOT_30",
+   "name": "Balingue - Sotuba 30 kV",
+   "element": "line",
+   "circuits_before": 4,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "LN_BAL_BLK_30",
+   "name": "Balingue - Balkou 30 kV",
+   "element": "line",
+   "circuits_before": 6,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.6
+  },
+  {
+   "outage": "TR_BAL_150_30",
+   "name": "Balingue 150/30 kV",
+   "element": "transformer",
+   "circuits_before": 2,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.4
+  },
+  {
+   "outage": "LN_SIR_BAL_150",
+   "name": "Sirakoro - Balingue 150 kV",
+   "element": "line",
+   "circuits_before": 2,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.1
+  },
+  {
+   "outage": "LN_SIK_BOU_225",
+   "name": "Sikasso - Bougouni 225 kV",
+   "element": "line",
+   "circuits_before": 2,
+   "status": "secure",
+   "demand_lost_mw": 0.0,
+   "vm_min_pu": 0.9219,
+   "max_loading_pct": 107.0
+  }
+ ],
+ "hosting": [
+  {
+   "name": "Manantali 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 400.0,
+   "binding_constraint": "none within the search range"
+  },
+  {
+   "name": "Kita 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 400.0,
+   "binding_constraint": "none within the search range"
+  },
+  {
+   "name": "Bamako Kodialani 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 353.1,
+   "binding_constraint": "thermal limit on TR_BAL_150_30"
+  },
+  {
+   "name": "Gouina 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 300.0,
+   "binding_constraint": "thermal limit on LN_MAN_KAY_225"
+  },
+  {
+   "name": "Kayes Medine 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 293.8,
+   "binding_constraint": "thermal limit on LN_MAN_KAY_225"
+  },
+  {
+   "name": "Felou 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 293.8,
+   "binding_constraint": "thermal limit on LN_MAN_KAY_225"
+  },
+  {
+   "name": "Bamako Kodialani 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 287.5,
+   "binding_constraint": "thermal limit on TR_KOD_225_150"
+  },
+  {
+   "name": "Bamako Balingue 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 262.5,
+   "binding_constraint": "thermal limit on LN_KAL_SIR_150"
+  },
+  {
+   "name": "Bamako Sirakoro 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 259.4,
+   "binding_constraint": "thermal limit on LN_KAL_SIR_150"
+  },
+  {
+   "name": "Bamako Kalabancoro 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 225.0,
+   "binding_constraint": "thermal limit on LN_KOD_KAL_150"
+  },
+  {
+   "name": "Bamako Balkou 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 196.9,
+   "binding_constraint": "thermal limit on LN_BAL_BLK_30"
+  },
+  {
+   "name": "Bamako Balingue 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 196.9,
+   "binding_constraint": "thermal limit on TR_BAL_150_30"
+  },
+  {
+   "name": "Bamako Kalabancoro 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 193.8,
+   "binding_constraint": "thermal limit on TR_KAL_150_30"
+  },
+  {
+   "name": "Bamako Lafia 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 190.6,
+   "binding_constraint": "thermal limit on LN_KOD_LAF_150"
+  },
+  {
+   "name": "Bamako Lafiabougou 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 146.9,
+   "binding_constraint": "thermal limit on TR_LAF_150_30"
+  },
+  {
+   "name": "Bamako Sotuba 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 131.2,
+   "binding_constraint": "thermal limit on LN_BAL_SOT_30"
+  },
+  {
+   "name": "Bamako DCO 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 109.4,
+   "binding_constraint": "thermal limit on LN_LAF_DCO_30"
+  },
+  {
+   "name": "Segou 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Segou",
+   "hosting_capacity_mw": 87.5,
+   "binding_constraint": "thermal limit on TR_BAL_150_30"
+  },
+  {
+   "name": "Bamako Darsalam 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 81.2,
+   "binding_constraint": "overvoltage at BUS_DARSALAM_30"
+  },
+  {
+   "name": "Koutiala 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 78.1,
+   "binding_constraint": "thermal limit on TR_SEG_225_150"
+  },
+  {
+   "name": "Sikasso 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 78.1,
+   "binding_constraint": "thermal limit on TR_SEG_225_150"
+  },
+  {
+   "name": "Bougouni 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 75.0,
+   "binding_constraint": "thermal limit on TR_BAL_150_30"
+  },
+  {
+   "name": "Segou 225 kV",
+   "vn_kv": 225.0,
+   "zone": "Segou",
+   "hosting_capacity_mw": 71.9,
+   "binding_constraint": "thermal limit on TR_BAL_150_30"
+  },
+  {
+   "name": "Fana 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Koulikoro",
+   "hosting_capacity_mw": 71.9,
+   "binding_constraint": "overvoltage at BUS_FANA_150"
+  },
+  {
+   "name": "Bamako Badalabougou 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 65.6,
+   "binding_constraint": "overvoltage at BUS_BADALABOUGOU_30"
+  },
+  {
+   "name": "Kita 33 kV",
+   "vn_kv": 33.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 53.1,
+   "binding_constraint": "thermal limit on TR_KIT_225_33"
+  },
+  {
+   "name": "Bamako Sirakoro 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 40.6,
+   "binding_constraint": "thermal limit on TR_SIR_150_30"
+  },
+  {
+   "name": "Selingue 150 kV",
+   "vn_kv": 150.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 40.6,
+   "binding_constraint": "no solution"
+  },
+  {
+   "name": "Kati 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Koulikoro",
+   "hosting_capacity_mw": 37.5,
+   "binding_constraint": "overvoltage at BUS_KATI_30"
+  },
+  {
+   "name": "Kayes 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Kayes",
+   "hosting_capacity_mw": 31.2,
+   "binding_constraint": "thermal limit on TR_KAY_225_30"
+  },
+  {
+   "name": "Segou 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Segou",
+   "hosting_capacity_mw": 28.1,
+   "binding_constraint": "thermal limit on TR_SEG_150_30"
+  },
+  {
+   "name": "Sikasso 33 kV",
+   "vn_kv": 33.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 25.0,
+   "binding_constraint": "thermal limit on TR_SIK_225_33"
+  },
+  {
+   "name": "Bamako Kodialani 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Bamako",
+   "hosting_capacity_mw": 25.0,
+   "binding_constraint": "thermal limit on TR_KOD_150_30"
+  },
+  {
+   "name": "Koutiala 33 kV",
+   "vn_kv": 33.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 18.8,
+   "binding_constraint": "thermal limit on TR_KOU_225_33"
+  },
+  {
+   "name": "Koulikoro 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Koulikoro",
+   "hosting_capacity_mw": 15.6,
+   "binding_constraint": "overvoltage at BUS_KOULIKORO_30"
+  },
+  {
+   "name": "Segou 63 kV",
+   "vn_kv": 63.0,
+   "zone": "Segou",
+   "hosting_capacity_mw": 9.4,
+   "binding_constraint": "thermal limit on TR_SEG_150_63"
+  },
+  {
+   "name": "Fana 30 kV",
+   "vn_kv": 30.0,
+   "zone": "Koulikoro",
+   "hosting_capacity_mw": 9.4,
+   "binding_constraint": "thermal limit on TR_FAN_150_30"
+  },
+  {
+   "name": "Pointe A 63 kV",
+   "vn_kv": 63.0,
+   "zone": "Segou",
+   "hosting_capacity_mw": 9.4,
+   "binding_constraint": "thermal limit on TR_SEG_150_63"
+  },
+  {
+   "name": "Selingue 63 kV",
+   "vn_kv": 63.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 6.2,
+   "binding_constraint": "thermal limit on TR_SEL_150_63"
+  },
+  {
+   "name": "Yanfolila 63 kV",
+   "vn_kv": 63.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 6.2,
+   "binding_constraint": "overvoltage at BUS_YANFOLILA_63"
+  },
+  {
+   "name": "Bougouni 33 kV",
+   "vn_kv": 33.0,
+   "zone": "Sikasso",
+   "hosting_capacity_mw": 6.2,
+   "binding_constraint": "thermal limit on TR_BOU_225_33"
+  },
+  {
+   "name": "Niono 63 kV",
+   "vn_kv": 63.0,
+   "zone": "Segou",
+   "hosting_capacity_mw": 3.1,
+   "binding_constraint": "overvoltage at BUS_NIONO_63"
+  }
+ ],
+ "faults": [
+  {
+   "name": "Kayes Medine 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 6.73,
+   "sk_max_mva": 2624.3
+  },
+  {
+   "name": "Felou 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 6.56,
+   "sk_max_mva": 2554.9
+  },
+  {
+   "name": "Bakel 225 kV (Senegal)",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 5.71,
+   "sk_max_mva": 2224.1
+  },
+  {
+   "name": "Gouina 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 4.63,
+   "sk_max_mva": 1803.6
+  },
+  {
+   "name": "Manantali 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 4.54,
+   "sk_max_mva": 1771.2
+  },
+  {
+   "name": "Ferkessedougou 225 kV (CI)",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 2.92,
+   "sk_max_mva": 1139.5
+  },
+  {
+   "name": "Bamako Kodialani 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 2.92,
+   "sk_max_mva": 1136.0
+  },
+  {
+   "name": "Kita 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 2.61,
+   "sk_max_mva": 1017.1
+  },
+  {
+   "name": "Sikasso 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 1.28,
+   "sk_max_mva": 498.4
+  },
+  {
+   "name": "Koutiala 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 1.06,
+   "sk_max_mva": 411.1
+  },
+  {
+   "name": "Segou 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 0.96,
+   "sk_max_mva": 374.5
+  },
+  {
+   "name": "Bougouni 225 kV",
+   "vn_kv": 225.0,
+   "ikss_3ph_max_ka": 0.94,
+   "sk_max_mva": 367.5
+  },
+  {
+   "name": "Bamako Sirakoro 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 8.6,
+   "sk_max_mva": 2234.1
+  },
+  {
+   "name": "Bamako Balingue 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 7.64,
+   "sk_max_mva": 1985.2
+  },
+  {
+   "name": "Bamako Kodialani 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 7.08,
+   "sk_max_mva": 1839.2
+  },
+  {
+   "name": "Bamako Kalabancoro 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 7.03,
+   "sk_max_mva": 1825.7
+  },
+  {
+   "name": "Bamako Lafia 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 6.06,
+   "sk_max_mva": 1575.0
+  },
+  {
+   "name": "Selingue 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 2.3,
+   "sk_max_mva": 597.6
+  },
+  {
+   "name": "Fana 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 2.04,
+   "sk_max_mva": 528.7
+  },
+  {
+   "name": "Segou 150 kV",
+   "vn_kv": 150.0,
+   "ikss_3ph_max_ka": 1.45,
+   "sk_max_mva": 377.0
+  },
+  {
+   "name": "Segou 63 kV",
+   "vn_kv": 63.0,
+   "ikss_3ph_max_ka": 0.55,
+   "sk_max_mva": 59.6
+  },
+  {
+   "name": "Pointe A 63 kV",
+   "vn_kv": 63.0,
+   "ikss_3ph_max_ka": 0.42,
+   "sk_max_mva": 46.4
+  },
+  {
+   "name": "Selingue 63 kV",
+   "vn_kv": 63.0,
+   "ikss_3ph_max_ka": 0.4,
+   "sk_max_mva": 43.6
+  },
+  {
+   "name": "Niono 63 kV",
+   "vn_kv": 63.0,
+   "ikss_3ph_max_ka": 0.33,
+   "sk_max_mva": 36.1
+  },
+  {
+   "name": "Yanfolila 63 kV",
+   "vn_kv": 63.0,
+   "ikss_3ph_max_ka": 0.32,
+   "sk_max_mva": 35.0
+  },
+  {
+   "name": "Kita 33 kV",
+   "vn_kv": 33.0,
+   "ikss_3ph_max_ka": 5.35,
+   "sk_max_mva": 305.7
+  },
+  {
+   "name": "Sikasso 33 kV",
+   "vn_kv": 33.0,
+   "ikss_3ph_max_ka": 2.27,
+   "sk_max_mva": 129.5
+  },
+  {
+   "name": "Koutiala 33 kV",
+   "vn_kv": 33.0,
+   "ikss_3ph_max_ka": 1.74,
+   "sk_max_mva": 99.5
+  },
+  {
+   "name": "Bougouni 33 kV",
+   "vn_kv": 33.0,
+   "ikss_3ph_max_ka": 0.68,
+   "sk_max_mva": 39.0
+  },
+  {
+   "name": "Bamako Balingue 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 33.02,
+   "sk_max_mva": 1715.8
+  },
+  {
+   "name": "Bamako Balkou 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 24.0,
+   "sk_max_mva": 1246.8
+  },
+  {
+   "name": "Bamako Sotuba 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 17.86,
+   "sk_max_mva": 928.0
+  },
+  {
+   "name": "Bamako Kalabancoro 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 16.76,
+   "sk_max_mva": 870.7
+  },
+  {
+   "name": "Bamako Darsalam 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 16.44,
+   "sk_max_mva": 854.1
+  },
+  {
+   "name": "Bamako Lafiabougou 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 15.18,
+   "sk_max_mva": 788.7
+  },
+  {
+   "name": "Bamako Sirakoro 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 11.93,
+   "sk_max_mva": 620.0
+  },
+  {
+   "name": "Kati 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 11.43,
+   "sk_max_mva": 593.7
+  },
+  {
+   "name": "Bamako Badalabougou 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 10.1,
+   "sk_max_mva": 524.9
+  },
+  {
+   "name": "Bamako DCO 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 9.88,
+   "sk_max_mva": 513.4
+  },
+  {
+   "name": "Kayes 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 3.88,
+   "sk_max_mva": 201.5
+  },
+  {
+   "name": "Bamako Kodialani 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 3.28,
+   "sk_max_mva": 170.7
+  },
+  {
+   "name": "Koulikoro 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 2.54,
+   "sk_max_mva": 132.2
+  },
+  {
+   "name": "Segou 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 2.43,
+   "sk_max_mva": 126.2
+  },
+  {
+   "name": "Fana 30 kV",
+   "vn_kv": 30.0,
+   "ikss_3ph_max_ka": 1.2,
+   "sk_max_mva": 62.5
+  }
+ ],
+ "inertia": [
+  {
+   "case": "dry_peak",
+   "stored_energy_mws": 2675.0,
+   "demand_mw": 557.6,
+   "inertia_seconds_of_demand": 4.8,
+   "largest_infeed_mw": 154.67,
+   "largest_infeed": "LN_MAN_KIT_225",
+   "primary_reserve_left_mw": 46.4,
+   "stored_energy_left_mws": 918.0,
+   "stations": 15
+  },
+  {
+   "case": "wet_peak",
+   "stored_energy_mws": 2418.0,
+   "demand_mw": 467.5,
+   "inertia_seconds_of_demand": 5.17,
+   "largest_infeed_mw": 202.15,
+   "largest_infeed": "LN_MAN_KIT_225",
+   "primary_reserve_left_mw": 30.9,
+   "stored_energy_left_mws": 660.0,
+   "stations": 10
+  },
+  {
+   "case": "solar_noon",
+   "stored_energy_mws": 2500.0,
+   "demand_mw": 478.4,
+   "inertia_seconds_of_demand": 5.23,
+   "largest_infeed_mw": 182.72,
+   "largest_infeed": "LN_KIT_KOD_225",
+   "primary_reserve_left_mw": 54.4,
+   "stored_energy_left_mws": 743.0,
+   "stations": 11
+  },
+  {
+   "case": "night_min",
+   "stored_energy_mws": 2135.0,
+   "demand_mw": 248.4,
+   "inertia_seconds_of_demand": 8.59,
+   "largest_infeed_mw": 119.81,
+   "largest_infeed": "LN_MAN_KIT_225",
+   "primary_reserve_left_mw": 15.3,
+   "stored_energy_left_mws": 378.0,
+   "stations": 6
+  }
+ ],
+ "frequency": [
+  {
+   "scenario": "one engine lost, dry-season peak",
+   "tool": "scipy reference",
+   "demand_mw": 557.55,
+   "stored_energy_mws": 2675.0,
+   "primary_reserve_mw": 46.45,
+   "trip_mw": 12.5,
+   "rocof_hz_s": -0.1116,
+   "nadir_hz": 49.7011,
+   "nadir_time_s": 9.89,
+   "settled_hz": 49.8846,
+   "shed_mw": 0.0,
+   "collapsed": false
+  },
+  {
+   "scenario": "largest power station lost, dry-season peak",
+   "tool": "scipy reference",
+   "demand_mw": 557.55,
+   "stored_energy_mws": 2675.0,
+   "primary_reserve_mw": 46.45,
+   "trip_mw": 100.0,
+   "rocof_hz_s": -0.8987,
+   "nadir_hz": 48.6,
+   "nadir_time_s": 7.5,
+   "settled_hz": 50.0889,
+   "shed_mw": 83.63,
+   "collapsed": false
+  },
+  {
+   "scenario": "western line lost, dry-season peak",
+   "tool": "scipy reference",
+   "demand_mw": 538.03,
+   "stored_energy_mws": 917.9,
+   "primary_reserve_mw": 46.45,
+   "trip_mw": 154.67,
+   "rocof_hz_s": -3.0734,
+   "nadir_hz": 48.2,
+   "nadir_time_s": 5.84,
+   "settled_hz": 50.2297,
+   "shed_mw": 134.51,
+   "collapsed": false
+  },
+  {
+   "scenario": "western line lost, wet-season peak",
+   "tool": "scipy reference",
+   "demand_mw": 451.41,
+   "stored_energy_mws": 660.4,
+   "primary_reserve_mw": 30.9,
+   "trip_mw": 202.15,
+   "rocof_hz_s": -4.4098,
+   "nadir_hz": 47.5189,
+   "nadir_time_s": 7.86,
+   "settled_hz": 50.0356,
+   "shed_mw": 180.56,
+   "collapsed": false
+  },
+  {
+   "scenario": "western line lost, midday",
+   "tool": "scipy reference",
+   "demand_mw": 455.22,
+   "stored_energy_mws": 742.7,
+   "primary_reserve_mw": 54.39,
+   "trip_mw": 182.72,
+   "rocof_hz_s": -3.929,
+   "nadir_hz": 47.6353,
+   "nadir_time_s": 8.43,
+   "settled_hz": 49.6616,
+   "shed_mw": 159.33,
+   "collapsed": false
+  },
+  {
+   "scenario": "western line lost, midday with 250 MW of solar",
+   "tool": "scipy reference",
+   "demand_mw": 455.22,
+   "stored_energy_mws": 165.8,
+   "primary_reserve_mw": 54.39,
+   "trip_mw": 182.72,
+   "rocof_hz_s": -5.3301,
+   "nadir_hz": 47.8,
+   "nadir_time_s": 5.22,
+   "settled_hz": 49.6506,
+   "shed_mw": 159.33,
+   "collapsed": false
+  },
+  {
+   "scenario": "the same, solar plants help to hold the frequency",
+   "tool": "scipy reference",
+   "demand_mw": 455.22,
+   "stored_energy_mws": 165.8,
+   "primary_reserve_mw": 54.39,
+   "trip_mw": 182.72,
+   "rocof_hz_s": -3.3822,
+   "nadir_hz": 48.0026,
+   "nadir_time_s": 5.22,
+   "settled_hz": 49.7936,
+   "shed_mw": 136.57,
+   "collapsed": false
+  }
+ ],
+ "frequency_traces": [
+  {
+   "time_s": 0.0,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.0,
+   "high_solar_ffr": 50.0
+  },
+  {
+   "time_s": 0.1,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.147,
+   "high_solar_ffr": 50.092
+  },
+  {
+   "time_s": 0.2,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.267,
+   "high_solar_ffr": 50.075
+  },
+  {
+   "time_s": 0.3,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.364,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 0.4,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.443,
+   "high_solar_ffr": 50.071
+  },
+  {
+   "time_s": 0.5,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.507,
+   "high_solar_ffr": 50.071
+  },
+  {
+   "time_s": 0.6,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.558,
+   "high_solar_ffr": 50.07
+  },
+  {
+   "time_s": 0.7,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.6,
+   "high_solar_ffr": 50.07
+  },
+  {
+   "time_s": 0.8,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.634,
+   "high_solar_ffr": 50.07
+  },
+  {
+   "time_s": 0.9,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.661,
+   "high_solar_ffr": 50.07
+  },
+  {
+   "time_s": 1.0,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.682,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.1,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.699,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.2,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.712,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.3,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.722,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.4,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.73,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.5,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.735,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.6,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.739,
+   "high_solar_ffr": 50.069
+  },
+  {
+   "time_s": 1.7,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.741,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 1.8,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.742,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 1.9,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.742,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.0,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.741,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.1,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.739,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.2,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.737,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.3,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.734,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.4,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.731,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.5,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.728,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.6,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.724,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.7,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.72,
+   "high_solar_ffr": 50.068
+  },
+  {
+   "time_s": 2.8,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.715,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 2.9,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.71,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.0,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.706,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.1,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.701,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.2,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.695,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.3,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.69,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.4,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.684,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.5,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.679,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.6,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.673,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.7,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.667,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.8,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.661,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 3.9,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.655,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.0,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.649,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.1,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.643,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.2,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.637,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.3,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.63,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.4,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.624,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.5,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.618,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.6,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.611,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.7,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.605,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.8,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.598,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 4.9,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.591,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 5.0,
+   "dry_peak_one_engine": 50.0,
+   "dry_peak_western_line": 50.0,
+   "high_solar": 50.585,
+   "high_solar_ffr": 50.067
+  },
+  {
+   "time_s": 5.1,
+   "dry_peak_one_engine": 49.989,
+   "dry_peak_western_line": 49.588,
+   "high_solar": 48.371,
+   "high_solar_ffr": 48.317
+  },
+  {
+   "time_s": 5.2,
+   "dry_peak_one_engine": 49.977,
+   "dry_peak_western_line": 49.193,
+   "high_solar": 47.854,
+   "high_solar_ffr": 48.037
+  },
+  {
+   "time_s": 5.3,
+   "dry_peak_one_engine": 49.966,
+   "dry_peak_western_line": 48.851,
+   "high_solar": 47.84,
+   "high_solar_ffr": 48.119
+  },
+  {
+   "time_s": 5.4,
+   "dry_peak_one_engine": 49.955,
+   "dry_peak_western_line": 48.614,
+   "high_solar": 47.883,
+   "high_solar_ffr": 48.256
+  },
+  {
+   "time_s": 5.5,
+   "dry_peak_one_engine": 49.944,
+   "dry_peak_western_line": 48.463,
+   "high_solar": 47.92,
+   "high_solar_ffr": 48.376
+  },
+  {
+   "time_s": 5.6,
+   "dry_peak_one_engine": 49.934,
+   "dry_peak_western_line": 48.361,
+   "high_solar": 47.951,
+   "high_solar_ffr": 48.479
+  },
+  {
+   "time_s": 5.7,
+   "dry_peak_one_engine": 49.923,
+   "dry_peak_western_line": 48.292,
+   "high_solar": 47.978,
+   "high_solar_ffr": 48.569
+  },
+  {
+   "time_s": 5.8,
+   "dry_peak_one_engine": 49.913,
+   "dry_peak_western_line": 48.225,
+   "high_solar": 48.002,
+   "high_solar_ffr": 48.648
+  },
+  {
+   "time_s": 5.9,
+   "dry_peak_one_engine": 49.903,
+   "dry_peak_western_line": 48.203,
+   "high_solar": 48.022,
+   "high_solar_ffr": 48.716
+  },
+  {
+   "time_s": 6.0,
+   "dry_peak_one_engine": 49.893,
+   "dry_peak_western_line": 48.208,
+   "high_solar": 48.039,
+   "high_solar_ffr": 48.776
+  },
+  {
+   "time_s": 6.1,
+   "dry_peak_one_engine": 49.884,
+   "dry_peak_western_line": 48.213,
+   "high_solar": 48.054,
+   "high_solar_ffr": 48.828
+  },
+  {
+   "time_s": 6.2,
+   "dry_peak_one_engine": 49.874,
+   "dry_peak_western_line": 48.218,
+   "high_solar": 48.067,
+   "high_solar_ffr": 48.874
+  },
+  {
+   "time_s": 6.3,
+   "dry_peak_one_engine": 49.865,
+   "dry_peak_western_line": 48.223,
+   "high_solar": 48.079,
+   "high_solar_ffr": 48.913
+  },
+  {
+   "time_s": 6.4,
+   "dry_peak_one_engine": 49.856,
+   "dry_peak_western_line": 48.228,
+   "high_solar": 48.089,
+   "high_solar_ffr": 48.948
+  },
+  {
+   "time_s": 6.5,
+   "dry_peak_one_engine": 49.848,
+   "dry_peak_western_line": 48.233,
+   "high_solar": 48.098,
+   "high_solar_ffr": 48.979
+  },
+  {
+   "time_s": 6.6,
+   "dry_peak_one_engine": 49.839,
+   "dry_peak_western_line": 48.239,
+   "high_solar": 48.106,
+   "high_solar_ffr": 49.006
+  },
+  {
+   "time_s": 6.7,
+   "dry_peak_one_engine": 49.831,
+   "dry_peak_western_line": 48.244,
+   "high_solar": 48.114,
+   "high_solar_ffr": 49.03
+  },
+  {
+   "time_s": 6.8,
+   "dry_peak_one_engine": 49.823,
+   "dry_peak_western_line": 48.249,
+   "high_solar": 48.121,
+   "high_solar_ffr": 49.051
+  },
+  {
+   "time_s": 6.9,
+   "dry_peak_one_engine": 49.815,
+   "dry_peak_western_line": 48.255,
+   "high_solar": 48.128,
+   "high_solar_ffr": 49.069
+  },
+  {
+   "time_s": 7.0,
+   "dry_peak_one_engine": 49.808,
+   "dry_peak_western_line": 48.261,
+   "high_solar": 48.134,
+   "high_solar_ffr": 49.086
+  },
+  {
+   "time_s": 7.1,
+   "dry_peak_one_engine": 49.801,
+   "dry_peak_western_line": 48.266,
+   "high_solar": 48.141,
+   "high_solar_ffr": 49.101
+  },
+  {
+   "time_s": 7.2,
+   "dry_peak_one_engine": 49.794,
+   "dry_peak_western_line": 48.272,
+   "high_solar": 48.147,
+   "high_solar_ffr": 49.114
+  },
+  {
+   "time_s": 7.3,
+   "dry_peak_one_engine": 49.787,
+   "dry_peak_western_line": 48.278,
+   "high_solar": 48.153,
+   "high_solar_ffr": 49.125
+  },
+  {
+   "time_s": 7.4,
+   "dry_peak_one_engine": 49.781,
+   "dry_peak_western_line": 48.284,
+   "high_solar": 48.159,
+   "high_solar_ffr": 49.136
+  },
+  {
+   "time_s": 7.5,
+   "dry_peak_one_engine": 49.774,
+   "dry_peak_western_line": 48.291,
+   "high_solar": 48.166,
+   "high_solar_ffr": 49.146
+  },
+  {
+   "time_s": 7.6,
+   "dry_peak_one_engine": 49.768,
+   "dry_peak_western_line": 48.297,
+   "high_solar": 48.172,
+   "high_solar_ffr": 49.154
+  },
+  {
+   "time_s": 7.7,
+   "dry_peak_one_engine": 49.763,
+   "dry_peak_western_line": 48.304,
+   "high_solar": 48.179,
+   "high_solar_ffr": 49.162
+  },
+  {
+   "time_s": 7.8,
+   "dry_peak_one_engine": 49.757,
+   "dry_peak_western_line": 48.31,
+   "high_solar": 48.186,
+   "high_solar_ffr": 49.17
+  },
+  {
+   "time_s": 7.9,
+   "dry_peak_one_engine": 49.752,
+   "dry_peak_western_line": 48.317,
+   "high_solar": 48.193,
+   "high_solar_ffr": 49.177
+  },
+  {
+   "time_s": 8.0,
+   "dry_peak_one_engine": 49.747,
+   "dry_peak_western_line": 48.324,
+   "high_solar": 48.2,
+   "high_solar_ffr": 49.183
+  },
+  {
+   "time_s": 8.1,
+   "dry_peak_one_engine": 49.742,
+   "dry_peak_western_line": 48.332,
+   "high_solar": 48.207,
+   "high_solar_ffr": 49.189
+  },
+  {
+   "time_s": 8.2,
+   "dry_peak_one_engine": 49.738,
+   "dry_peak_western_line": 48.339,
+   "high_solar": 48.215,
+   "high_solar_ffr": 49.194
+  },
+  {
+   "time_s": 8.3,
+   "dry_peak_one_engine": 49.734,
+   "dry_peak_western_line": 48.347,
+   "high_solar": 48.223,
+   "high_solar_ffr": 49.199
+  },
+  {
+   "time_s": 8.4,
+   "dry_peak_one_engine": 49.73,
+   "dry_peak_western_line": 48.355,
+   "high_solar": 48.231,
+   "high_solar_ffr": 49.204
+  },
+  {
+   "time_s": 8.5,
+   "dry_peak_one_engine": 49.726,
+   "dry_peak_western_line": 48.363,
+   "high_solar": 48.239,
+   "high_solar_ffr": 49.209
+  },
+  {
+   "time_s": 8.6,
+   "dry_peak_one_engine": 49.722,
+   "dry_peak_western_line": 48.371,
+   "high_solar": 48.248,
+   "high_solar_ffr": 49.213
+  },
+  {
+   "time_s": 8.7,
+   "dry_peak_one_engine": 49.719,
+   "dry_peak_western_line": 48.38,
+   "high_solar": 48.257,
+   "high_solar_ffr": 49.218
+  },
+  {
+   "time_s": 8.8,
+   "dry_peak_one_engine": 49.716,
+   "dry_peak_western_line": 48.389,
+   "high_solar": 48.266,
+   "high_solar_ffr": 49.222
+  },
+  {
+   "time_s": 8.9,
+   "dry_peak_one_engine": 49.714,
+   "dry_peak_western_line": 48.398,
+   "high_solar": 48.275,
+   "high_solar_ffr": 49.226
+  },
+  {
+   "time_s": 9.0,
+   "dry_peak_one_engine": 49.711,
+   "dry_peak_western_line": 48.407,
+   "high_solar": 48.285,
+   "high_solar_ffr": 49.23
+  },
+  {
+   "time_s": 9.1,
+   "dry_peak_one_engine": 49.709,
+   "dry_peak_western_line": 48.416,
+   "high_solar": 48.295,
+   "high_solar_ffr": 49.234
+  },
+  {
+   "time_s": 9.2,
+   "dry_peak_one_engine": 49.707,
+   "dry_peak_western_line": 48.426,
+   "high_solar": 48.305,
+   "high_solar_ffr": 49.238
+  },
+  {
+   "time_s": 9.3,
+   "dry_peak_one_engine": 49.706,
+   "dry_peak_western_line": 48.436,
+   "high_solar": 48.316,
+   "high_solar_ffr": 49.241
+  },
+  {
+   "time_s": 9.4,
+   "dry_peak_one_engine": 49.704,
+   "dry_peak_western_line": 48.446,
+   "high_solar": 48.326,
+   "high_solar_ffr": 49.245
+  },
+  {
+   "time_s": 9.5,
+   "dry_peak_one_engine": 49.703,
+   "dry_peak_western_line": 48.456,
+   "high_solar": 48.337,
+   "high_solar_ffr": 49.249
+  },
+  {
+   "time_s": 9.6,
+   "dry_peak_one_engine": 49.702,
+   "dry_peak_western_line": 48.466,
+   "high_solar": 48.348,
+   "high_solar_ffr": 49.252
+  },
+  {
+   "time_s": 9.7,
+   "dry_peak_one_engine": 49.702,
+   "dry_peak_western_line": 48.477,
+   "high_solar": 48.359,
+   "high_solar_ffr": 49.256
+  },
+  {
+   "time_s": 9.8,
+   "dry_peak_one_engine": 49.701,
+   "dry_peak_western_line": 48.488,
+   "high_solar": 48.37,
+   "high_solar_ffr": 49.259
+  },
+  {
+   "time_s": 9.9,
+   "dry_peak_one_engine": 49.701,
+   "dry_peak_western_line": 48.499,
+   "high_solar": 48.382,
+   "high_solar_ffr": 49.263
+  },
+  {
+   "time_s": 10.0,
+   "dry_peak_one_engine": 49.701,
+   "dry_peak_western_line": 48.511,
+   "high_solar": 48.394,
+   "high_solar_ffr": 49.267
+  },
+  {
+   "time_s": 10.1,
+   "dry_peak_one_engine": 49.702,
+   "dry_peak_western_line": 48.522,
+   "high_solar": 48.406,
+   "high_solar_ffr": 49.27
+  },
+  {
+   "time_s": 10.2,
+   "dry_peak_one_engine": 49.702,
+   "dry_peak_western_line": 48.534,
+   "high_solar": 48.418,
+   "high_solar_ffr": 49.274
+  },
+  {
+   "time_s": 10.3,
+   "dry_peak_one_engine": 49.703,
+   "dry_peak_western_line": 48.546,
+   "high_solar": 48.43,
+   "high_solar_ffr": 49.277
+  },
+  {
+   "time_s": 10.4,
+   "dry_peak_one_engine": 49.704,
+   "dry_peak_western_line": 48.559,
+   "high_solar": 48.442,
+   "high_solar_ffr": 49.281
+  },
+  {
+   "time_s": 10.5,
+   "dry_peak_one_engine": 49.706,
+   "dry_peak_western_line": 48.571,
+   "high_solar": 48.454,
+   "high_solar_ffr": 49.284
+  },
+  {
+   "time_s": 10.6,
+   "dry_peak_one_engine": 49.707,
+   "dry_peak_western_line": 48.584,
+   "high_solar": 48.466,
+   "high_solar_ffr": 49.288
+  },
+  {
+   "time_s": 10.7,
+   "dry_peak_one_engine": 49.709,
+   "dry_peak_western_line": 48.597,
+   "high_solar": 48.477,
+   "high_solar_ffr": 49.292
+  },
+  {
+   "time_s": 10.8,
+   "dry_peak_one_engine": 49.712,
+   "dry_peak_western_line": 48.611,
+   "high_solar": 48.489,
+   "high_solar_ffr": 49.295
+  },
+  {
+   "time_s": 10.9,
+   "dry_peak_one_engine": 49.714,
+   "dry_peak_western_line": 48.624,
+   "high_solar": 48.5,
+   "high_solar_ffr": 49.299
+  },
+  {
+   "time_s": 11.0,
+   "dry_peak_one_engine": 49.717,
+   "dry_peak_western_line": 48.638,
+   "high_solar": 48.512,
+   "high_solar_ffr": 49.302
+  },
+  {
+   "time_s": 11.1,
+   "dry_peak_one_engine": 49.719,
+   "dry_peak_western_line": 48.652,
+   "high_solar": 48.523,
+   "high_solar_ffr": 49.306
+  },
+  {
+   "time_s": 11.2,
+   "dry_peak_one_engine": 49.723,
+   "dry_peak_western_line": 48.666,
+   "high_solar": 48.534,
+   "high_solar_ffr": 49.31
+  },
+  {
+   "time_s": 11.3,
+   "dry_peak_one_engine": 49.726,
+   "dry_peak_western_line": 48.68,
+   "high_solar": 48.544,
+   "high_solar_ffr": 49.314
+  },
+  {
+   "time_s": 11.4,
+   "dry_peak_one_engine": 49.73,
+   "dry_peak_western_line": 48.695,
+   "high_solar": 48.555,
+   "high_solar_ffr": 49.317
+  },
+  {
+   "time_s": 11.5,
+   "dry_peak_one_engine": 49.733,
+   "dry_peak_western_line": 48.71,
+   "high_solar": 48.565,
+   "high_solar_ffr": 49.321
+  },
+  {
+   "time_s": 11.6,
+   "dry_peak_one_engine": 49.738,
+   "dry_peak_western_line": 48.725,
+   "high_solar": 48.575,
+   "high_solar_ffr": 49.325
+  },
+  {
+   "time_s": 11.7,
+   "dry_peak_one_engine": 49.742,
+   "dry_peak_western_line": 48.74,
+   "high_solar": 48.585,
+   "high_solar_ffr": 49.329
+  },
+  {
+   "time_s": 11.8,
+   "dry_peak_one_engine": 49.746,
+   "dry_peak_western_line": 48.756,
+   "high_solar": 48.595,
+   "high_solar_ffr": 49.332
+  },
+  {
+   "time_s": 11.9,
+   "dry_peak_one_engine": 49.751,
+   "dry_peak_western_line": 48.771,
+   "high_solar": 48.604,
+   "high_solar_ffr": 49.336
+  },
+  {
+   "time_s": 12.0,
+   "dry_peak_one_engine": 49.756,
+   "dry_peak_western_line": 48.787,
+   "high_solar": 48.614,
+   "high_solar_ffr": 49.34
+  },
+  {
+   "time_s": 12.1,
+   "dry_peak_one_engine": 49.762,
+   "dry_peak_western_line": 48.803,
+   "high_solar": 48.623,
+   "high_solar_ffr": 49.344
+  },
+  {
+   "time_s": 12.2,
+   "dry_peak_one_engine": 49.767,
+   "dry_peak_western_line": 48.82,
+   "high_solar": 48.632,
+   "high_solar_ffr": 49.348
+  },
+  {
+   "time_s": 12.3,
+   "dry_peak_one_engine": 49.773,
+   "dry_peak_western_line": 48.836,
+   "high_solar": 48.641,
+   "high_solar_ffr": 49.352
+  },
+  {
+   "time_s": 12.4,
+   "dry_peak_one_engine": 49.779,
+   "dry_peak_western_line": 48.853,
+   "high_solar": 48.649,
+   "high_solar_ffr": 49.356
+  },
+  {
+   "time_s": 12.5,
+   "dry_peak_one_engine": 49.785,
+   "dry_peak_western_line": 48.87,
+   "high_solar": 48.658,
+   "high_solar_ffr": 49.36
+  },
+  {
+   "time_s": 12.6,
+   "dry_peak_one_engine": 49.791,
+   "dry_peak_western_line": 48.887,
+   "high_solar": 48.666,
+   "high_solar_ffr": 49.364
+  },
+  {
+   "time_s": 12.7,
+   "dry_peak_one_engine": 49.798,
+   "dry_peak_western_line": 48.905,
+   "high_solar": 48.674,
+   "high_solar_ffr": 49.368
+  },
+  {
+   "time_s": 12.8,
+   "dry_peak_one_engine": 49.805,
+   "dry_peak_western_line": 48.922,
+   "high_solar": 48.682,
+   "high_solar_ffr": 49.372
+  },
+  {
+   "time_s": 12.9,
+   "dry_peak_one_engine": 49.812,
+   "dry_peak_western_line": 48.94,
+   "high_solar": 48.69,
+   "high_solar_ffr": 49.376
+  },
+  {
+   "time_s": 13.0,
+   "dry_peak_one_engine": 49.819,
+   "dry_peak_western_line": 48.958,
+   "high_solar": 48.698,
+   "high_solar_ffr": 49.38
+  },
+  {
+   "time_s": 13.1,
+   "dry_peak_one_engine": 49.827,
+   "dry_peak_western_line": 48.976,
+   "high_solar": 48.705,
+   "high_solar_ffr": 49.384
+  },
+  {
+   "time_s": 13.2,
+   "dry_peak_one_engine": 49.835,
+   "dry_peak_western_line": 48.995,
+   "high_solar": 48.713,
+   "high_solar_ffr": 49.388
+  },
+  {
+   "time_s": 13.3,
+   "dry_peak_one_engine": 49.843,
+   "dry_peak_western_line": 49.013,
+   "high_solar": 48.72,
+   "high_solar_ffr": 49.393
+  },
+  {
+   "time_s": 13.4,
+   "dry_peak_one_engine": 49.851,
+   "dry_peak_western_line": 49.032,
+   "high_solar": 48.727,
+   "high_solar_ffr": 49.397
+  },
+  {
+   "time_s": 13.5,
+   "dry_peak_one_engine": 49.859,
+   "dry_peak_western_line": 49.051,
+   "high_solar": 48.734,
+   "high_solar_ffr": 49.401
+  },
+  {
+   "time_s": 13.6,
+   "dry_peak_one_engine": 49.868,
+   "dry_peak_western_line": 49.07,
+   "high_solar": 48.741,
+   "high_solar_ffr": 49.405
+  },
+  {
+   "time_s": 13.7,
+   "dry_peak_one_engine": 49.876,
+   "dry_peak_western_line": 49.09,
+   "high_solar": 48.748,
+   "high_solar_ffr": 49.409
+  },
+  {
+   "time_s": 13.8,
+   "dry_peak_one_engine": 49.885,
+   "dry_peak_western_line": 49.109,
+   "high_solar": 48.755,
+   "high_solar_ffr": 49.414
+  },
+  {
+   "time_s": 13.9,
+   "dry_peak_one_engine": 49.894,
+   "dry_peak_western_line": 49.129,
+   "high_solar": 48.762,
+   "high_solar_ffr": 49.418
+  },
+  {
+   "time_s": 14.0,
+   "dry_peak_one_engine": 49.903,
+   "dry_peak_western_line": 49.149,
+   "high_solar": 48.769,
+   "high_solar_ffr": 49.422
+  },
+  {
+   "time_s": 14.1,
+   "dry_peak_one_engine": 49.912,
+   "dry_peak_western_line": 49.169,
+   "high_solar": 48.775,
+   "high_solar_ffr": 49.427
+  },
+  {
+   "time_s": 14.2,
+   "dry_peak_one_engine": 49.922,
+   "dry_peak_western_line": 49.189,
+   "high_solar": 48.782,
+   "high_solar_ffr": 49.431
+  },
+  {
+   "time_s": 14.3,
+   "dry_peak_one_engine": 49.931,
+   "dry_peak_western_line": 49.21,
+   "high_solar": 48.788,
+   "high_solar_ffr": 49.435
+  },
+  {
+   "time_s": 14.4,
+   "dry_peak_one_engine": 49.94,
+   "dry_peak_western_line": 49.23,
+   "high_solar": 48.795,
+   "high_solar_ffr": 49.44
+  },
+  {
+   "time_s": 14.5,
+   "dry_peak_one_engine": 49.95,
+   "dry_peak_western_line": 49.251,
+   "high_solar": 48.801,
+   "high_solar_ffr": 49.444
+  },
+  {
+   "time_s": 14.6,
+   "dry_peak_one_engine": 49.959,
+   "dry_peak_western_line": 49.272,
+   "high_solar": 48.807,
+   "high_solar_ffr": 49.449
+  },
+  {
+   "time_s": 14.7,
+   "dry_peak_one_engine": 49.969,
+   "dry_peak_western_line": 49.293,
+   "high_solar": 48.814,
+   "high_solar_ffr": 49.453
+  },
+  {
+   "time_s": 14.8,
+   "dry_peak_one_engine": 49.978,
+   "dry_peak_western_line": 49.314,
+   "high_solar": 48.82,
+   "high_solar_ffr": 49.458
+  },
+  {
+   "time_s": 14.9,
+   "dry_peak_one_engine": 49.988,
+   "dry_peak_western_line": 49.336,
+   "high_solar": 48.826,
+   "high_solar_ffr": 49.462
+  },
+  {
+   "time_s": 15.0,
+   "dry_peak_one_engine": 49.997,
+   "dry_peak_western_line": 49.358,
+   "high_solar": 48.832,
+   "high_solar_ffr": 49.466
+  },
+  {
+   "time_s": 15.1,
+   "dry_peak_one_engine": 50.007,
+   "dry_peak_western_line": 49.379,
+   "high_solar": 48.838,
+   "high_solar_ffr": 49.471
+  },
+  {
+   "time_s": 15.2,
+   "dry_peak_one_engine": 50.017,
+   "dry_peak_western_line": 49.401,
+   "high_solar": 48.844,
+   "high_solar_ffr": 49.476
+  },
+  {
+   "time_s": 15.3,
+   "dry_peak_one_engine": 50.026,
+   "dry_peak_western_line": 49.423,
+   "high_solar": 48.85,
+   "high_solar_ffr": 49.48
+  },
+  {
+   "time_s": 15.4,
+   "dry_peak_one_engine": 50.035,
+   "dry_peak_western_line": 49.446,
+   "high_solar": 48.856,
+   "high_solar_ffr": 49.485
+  },
+  {
+   "time_s": 15.5,
+   "dry_peak_one_engine": 50.045,
+   "dry_peak_western_line": 49.468,
+   "high_solar": 48.862,
+   "high_solar_ffr": 49.489
+  },
+  {
+   "time_s": 15.6,
+   "dry_peak_one_engine": 50.054,
+   "dry_peak_western_line": 49.491,
+   "high_solar": 48.868,
+   "high_solar_ffr": 49.494
+  },
+  {
+   "time_s": 15.7,
+   "dry_peak_one_engine": 50.063,
+   "dry_peak_western_line": 49.513,
+   "high_solar": 48.874,
+   "high_solar_ffr": 49.499
+  },
+  {
+   "time_s": 15.8,
+   "dry_peak_one_engine": 50.072,
+   "dry_peak_western_line": 49.536,
+   "high_solar": 48.88,
+   "high_solar_ffr": 49.503
+  },
+  {
+   "time_s": 15.9,
+   "dry_peak_one_engine": 50.08,
+   "dry_peak_western_line": 49.559,
+   "high_solar": 48.885,
+   "high_solar_ffr": 49.508
+  },
+  {
+   "time_s": 16.0,
+   "dry_peak_one_engine": 50.089,
+   "dry_peak_western_line": 49.582,
+   "high_solar": 48.891,
+   "high_solar_ffr": 49.513
+  },
+  {
+   "time_s": 16.1,
+   "dry_peak_one_engine": 50.097,
+   "dry_peak_western_line": 49.606,
+   "high_solar": 48.897,
+   "high_solar_ffr": 49.517
+  },
+  {
+   "time_s": 16.2,
+   "dry_peak_one_engine": 50.105,
+   "dry_peak_western_line": 49.629,
+   "high_solar": 48.903,
+   "high_solar_ffr": 49.522
+  },
+  {
+   "time_s": 16.3,
+   "dry_peak_one_engine": 50.113,
+   "dry_peak_western_line": 49.653,
+   "high_solar": 48.909,
+   "high_solar_ffr": 49.527
+  },
+  {
+   "time_s": 16.4,
+   "dry_peak_one_engine": 50.12,
+   "dry_peak_western_line": 49.676,
+   "high_solar": 48.914,
+   "high_solar_ffr": 49.531
+  },
+  {
+   "time_s": 16.5,
+   "dry_peak_one_engine": 50.128,
+   "dry_peak_western_line": 49.7,
+   "high_solar": 48.92,
+   "high_solar_ffr": 49.536
+  },
+  {
+   "time_s": 16.6,
+   "dry_peak_one_engine": 50.135,
+   "dry_peak_western_line": 49.724,
+   "high_solar": 48.926,
+   "high_solar_ffr": 49.541
+  },
+  {
+   "time_s": 16.7,
+   "dry_peak_one_engine": 50.141,
+   "dry_peak_western_line": 49.748,
+   "high_solar": 48.931,
+   "high_solar_ffr": 49.546
+  },
+  {
+   "time_s": 16.8,
+   "dry_peak_one_engine": 50.147,
+   "dry_peak_western_line": 49.772,
+   "high_solar": 48.937,
+   "high_solar_ffr": 49.55
+  },
+  {
+   "time_s": 16.9,
+   "dry_peak_one_engine": 50.153,
+   "dry_peak_western_line": 49.797,
+   "high_solar": 48.943,
+   "high_solar_ffr": 49.555
+  },
+  {
+   "time_s": 17.0,
+   "dry_peak_one_engine": 50.159,
+   "dry_peak_western_line": 49.821,
+   "high_solar": 48.948,
+   "high_solar_ffr": 49.56
+  },
+  {
+   "time_s": 17.1,
+   "dry_peak_one_engine": 50.164,
+   "dry_peak_western_line": 49.845,
+   "high_solar": 48.954,
+   "high_solar_ffr": 49.565
+  },
+  {
+   "time_s": 17.2,
+   "dry_peak_one_engine": 50.169,
+   "dry_peak_western_line": 49.87,
+   "high_solar": 48.96,
+   "high_solar_ffr": 49.57
+  },
+  {
+   "time_s": 17.3,
+   "dry_peak_one_engine": 50.174,
+   "dry_peak_western_line": 49.894,
+   "high_solar": 48.965,
+   "high_solar_ffr": 49.575
+  },
+  {
+   "time_s": 17.4,
+   "dry_peak_one_engine": 50.178,
+   "dry_peak_western_line": 49.919,
+   "high_solar": 48.971,
+   "high_solar_ffr": 49.58
+  },
+  {
+   "time_s": 17.5,
+   "dry_peak_one_engine": 50.182,
+   "dry_peak_western_line": 49.943,
+   "high_solar": 48.976,
+   "high_solar_ffr": 49.584
+  },
+  {
+   "time_s": 17.6,
+   "dry_peak_one_engine": 50.185,
+   "dry_peak_western_line": 49.967,
+   "high_solar": 48.982,
+   "high_solar_ffr": 49.589
+  },
+  {
+   "time_s": 17.7,
+   "dry_peak_one_engine": 50.188,
+   "dry_peak_western_line": 49.991,
+   "high_solar": 48.988,
+   "high_solar_ffr": 49.594
+  },
+  {
+   "time_s": 17.8,
+   "dry_peak_one_engine": 50.191,
+   "dry_peak_western_line": 50.015,
+   "high_solar": 48.993,
+   "high_solar_ffr": 49.599
+  },
+  {
+   "time_s": 17.9,
+   "dry_peak_one_engine": 50.194,
+   "dry_peak_western_line": 50.038,
+   "high_solar": 48.999,
+   "high_solar_ffr": 49.604
+  },
+  {
+   "time_s": 18.0,
+   "dry_peak_one_engine": 50.196,
+   "dry_peak_western_line": 50.062,
+   "high_solar": 49.005,
+   "high_solar_ffr": 49.609
+  },
+  {
+   "time_s": 18.1,
+   "dry_peak_one_engine": 50.197,
+   "dry_peak_western_line": 50.085,
+   "high_solar": 49.01,
+   "high_solar_ffr": 49.614
+  },
+  {
+   "time_s": 18.2,
+   "dry_peak_one_engine": 50.199,
+   "dry_peak_western_line": 50.108,
+   "high_solar": 49.016,
+   "high_solar_ffr": 49.619
+  },
+  {
+   "time_s": 18.3,
+   "dry_peak_one_engine": 50.2,
+   "dry_peak_western_line": 50.13,
+   "high_solar": 49.021,
+   "high_solar_ffr": 49.624
+  },
+  {
+   "time_s": 18.4,
+   "dry_peak_one_engine": 50.201,
+   "dry_peak_western_line": 50.153,
+   "high_solar": 49.027,
+   "high_solar_ffr": 49.629
+  },
+  {
+   "time_s": 18.5,
+   "dry_peak_one_engine": 50.201,
+   "dry_peak_western_line": 50.174,
+   "high_solar": 49.033,
+   "high_solar_ffr": 49.634
+  },
+  {
+   "time_s": 18.6,
+   "dry_peak_one_engine": 50.201,
+   "dry_peak_western_line": 50.196,
+   "high_solar": 49.038,
+   "high_solar_ffr": 49.639
+  },
+  {
+   "time_s": 18.7,
+   "dry_peak_one_engine": 50.201,
+   "dry_peak_western_line": 50.217,
+   "high_solar": 49.044,
+   "high_solar_ffr": 49.644
+  },
+  {
+   "time_s": 18.8,
+   "dry_peak_one_engine": 50.2,
+   "dry_peak_western_line": 50.238,
+   "high_solar": 49.049,
+   "high_solar_ffr": 49.649
+  },
+  {
+   "time_s": 18.9,
+   "dry_peak_one_engine": 50.2,
+   "dry_peak_western_line": 50.258,
+   "high_solar": 49.055,
+   "high_solar_ffr": 49.654
+  },
+  {
+   "time_s": 19.0,
+   "dry_peak_one_engine": 50.199,
+   "dry_peak_western_line": 50.277,
+   "high_solar": 49.061,
+   "high_solar_ffr": 49.659
+  },
+  {
+   "time_s": 19.1,
+   "dry_peak_one_engine": 50.197,
+   "dry_peak_western_line": 50.297,
+   "high_solar": 49.066,
+   "high_solar_ffr": 49.664
+  },
+  {
+   "time_s": 19.2,
+   "dry_peak_one_engine": 50.196,
+   "dry_peak_western_line": 50.316,
+   "high_solar": 49.072,
+   "high_solar_ffr": 49.669
+  },
+  {
+   "time_s": 19.3,
+   "dry_peak_one_engine": 50.194,
+   "dry_peak_western_line": 50.334,
+   "high_solar": 49.078,
+   "high_solar_ffr": 49.675
+  },
+  {
+   "time_s": 19.4,
+   "dry_peak_one_engine": 50.192,
+   "dry_peak_western_line": 50.352,
+   "high_solar": 49.083,
+   "high_solar_ffr": 49.68
+  },
+  {
+   "time_s": 19.5,
+   "dry_peak_one_engine": 50.189,
+   "dry_peak_western_line": 50.369,
+   "high_solar": 49.089,
+   "high_solar_ffr": 49.685
+  },
+  {
+   "time_s": 19.6,
+   "dry_peak_one_engine": 50.186,
+   "dry_peak_western_line": 50.385,
+   "high_solar": 49.094,
+   "high_solar_ffr": 49.69
+  },
+  {
+   "time_s": 19.7,
+   "dry_peak_one_engine": 50.184,
+   "dry_peak_western_line": 50.402,
+   "high_solar": 49.1,
+   "high_solar_ffr": 49.695
+  },
+  {
+   "time_s": 19.8,
+   "dry_peak_one_engine": 50.181,
+   "dry_peak_western_line": 50.417,
+   "high_solar": 49.106,
+   "high_solar_ffr": 49.7
+  },
+  {
+   "time_s": 19.9,
+   "dry_peak_one_engine": 50.177,
+   "dry_peak_western_line": 50.432,
+   "high_solar": 49.111,
+   "high_solar_ffr": 49.705
+  },
+  {
+   "time_s": 20.0,
+   "dry_peak_one_engine": 50.174,
+   "dry_peak_western_line": 50.447,
+   "high_solar": 49.117,
+   "high_solar_ffr": 49.71
+  },
+  {
+   "time_s": 20.1,
+   "dry_peak_one_engine": 50.17,
+   "dry_peak_western_line": 50.46,
+   "high_solar": 49.123,
+   "high_solar_ffr": 49.716
+  },
+  {
+   "time_s": 20.2,
+   "dry_peak_one_engine": 50.166,
+   "dry_peak_western_line": 50.474,
+   "high_solar": 49.128,
+   "high_solar_ffr": 49.721
+  },
+  {
+   "time_s": 20.3,
+   "dry_peak_one_engine": 50.162,
+   "dry_peak_western_line": 50.487,
+   "high_solar": 49.134,
+   "high_solar_ffr": 49.726
+  },
+  {
+   "time_s": 20.4,
+   "dry_peak_one_engine": 50.158,
+   "dry_peak_western_line": 50.499,
+   "high_solar": 49.14,
+   "high_solar_ffr": 49.731
+  },
+  {
+   "time_s": 20.5,
+   "dry_peak_one_engine": 50.154,
+   "dry_peak_western_line": 50.51,
+   "high_solar": 49.145,
+   "high_solar_ffr": 49.736
+  },
+  {
+   "time_s": 20.6,
+   "dry_peak_one_engine": 50.149,
+   "dry_peak_western_line": 50.521,
+   "high_solar": 49.151,
+   "high_solar_ffr": 49.74
+  },
+  {
+   "time_s": 20.7,
+   "dry_peak_one_engine": 50.144,
+   "dry_peak_western_line": 50.532,
+   "high_solar": 49.157,
+   "high_solar_ffr": 49.745
+  },
+  {
+   "time_s": 20.8,
+   "dry_peak_one_engine": 50.14,
+   "dry_peak_western_line": 50.541,
+   "high_solar": 49.162,
+   "high_solar_ffr": 49.749
+  },
+  {
+   "time_s": 20.9,
+   "dry_peak_one_engine": 50.135,
+   "dry_peak_western_line": 50.551,
+   "high_solar": 49.168,
+   "high_solar_ffr": 49.754
+  },
+  {
+   "time_s": 21.0,
+   "dry_peak_one_engine": 50.13,
+   "dry_peak_western_line": 50.559,
+   "high_solar": 49.174,
+   "high_solar_ffr": 49.758
+  },
+  {
+   "time_s": 21.1,
+   "dry_peak_one_engine": 50.124,
+   "dry_peak_western_line": 50.567,
+   "high_solar": 49.18,
+   "high_solar_ffr": 49.762
+  },
+  {
+   "time_s": 21.2,
+   "dry_peak_one_engine": 50.119,
+   "dry_peak_western_line": 50.575,
+   "high_solar": 49.185,
+   "high_solar_ffr": 49.766
+  },
+  {
+   "time_s": 21.3,
+   "dry_peak_one_engine": 50.114,
+   "dry_peak_western_line": 50.581,
+   "high_solar": 49.191,
+   "high_solar_ffr": 49.77
+  },
+  {
+   "time_s": 21.4,
+   "dry_peak_one_engine": 50.108,
+   "dry_peak_western_line": 50.588,
+   "high_solar": 49.197,
+   "high_solar_ffr": 49.774
+  },
+  {
+   "time_s": 21.5,
+   "dry_peak_one_engine": 50.103,
+   "dry_peak_western_line": 50.593,
+   "high_solar": 49.202,
+   "high_solar_ffr": 49.778
+  },
+  {
+   "time_s": 21.6,
+   "dry_peak_one_engine": 50.097,
+   "dry_peak_western_line": 50.598,
+   "high_solar": 49.208,
+   "high_solar_ffr": 49.781
+  },
+  {
+   "time_s": 21.7,
+   "dry_peak_one_engine": 50.092,
+   "dry_peak_western_line": 50.603,
+   "high_solar": 49.214,
+   "high_solar_ffr": 49.785
+  },
+  {
+   "time_s": 21.8,
+   "dry_peak_one_engine": 50.086,
+   "dry_peak_western_line": 50.607,
+   "high_solar": 49.22,
+   "high_solar_ffr": 49.788
+  },
+  {
+   "time_s": 21.9,
+   "dry_peak_one_engine": 50.08,
+   "dry_peak_western_line": 50.61,
+   "high_solar": 49.225,
+   "high_solar_ffr": 49.791
+  },
+  {
+   "time_s": 22.0,
+   "dry_peak_one_engine": 50.074,
+   "dry_peak_western_line": 50.613,
+   "high_solar": 49.231,
+   "high_solar_ffr": 49.794
+  },
+  {
+   "time_s": 22.1,
+   "dry_peak_one_engine": 50.068,
+   "dry_peak_western_line": 50.615,
+   "high_solar": 49.237,
+   "high_solar_ffr": 49.797
+  },
+  {
+   "time_s": 22.2,
+   "dry_peak_one_engine": 50.062,
+   "dry_peak_western_line": 50.616,
+   "high_solar": 49.243,
+   "high_solar_ffr": 49.799
+  },
+  {
+   "time_s": 22.3,
+   "dry_peak_one_engine": 50.056,
+   "dry_peak_western_line": 50.617,
+   "high_solar": 49.248,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 22.4,
+   "dry_peak_one_engine": 50.05,
+   "dry_peak_western_line": 50.618,
+   "high_solar": 49.254,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 22.5,
+   "dry_peak_one_engine": 50.044,
+   "dry_peak_western_line": 50.618,
+   "high_solar": 49.26,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 22.6,
+   "dry_peak_one_engine": 50.038,
+   "dry_peak_western_line": 50.617,
+   "high_solar": 49.266,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 22.7,
+   "dry_peak_one_engine": 50.032,
+   "dry_peak_western_line": 50.616,
+   "high_solar": 49.272,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 22.8,
+   "dry_peak_one_engine": 50.026,
+   "dry_peak_western_line": 50.614,
+   "high_solar": 49.277,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 22.9,
+   "dry_peak_one_engine": 50.02,
+   "dry_peak_western_line": 50.612,
+   "high_solar": 49.283,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.0,
+   "dry_peak_one_engine": 50.014,
+   "dry_peak_western_line": 50.609,
+   "high_solar": 49.289,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.1,
+   "dry_peak_one_engine": 50.008,
+   "dry_peak_western_line": 50.606,
+   "high_solar": 49.295,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.2,
+   "dry_peak_one_engine": 50.002,
+   "dry_peak_western_line": 50.602,
+   "high_solar": 49.3,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.3,
+   "dry_peak_one_engine": 49.996,
+   "dry_peak_western_line": 50.597,
+   "high_solar": 49.306,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.4,
+   "dry_peak_one_engine": 49.99,
+   "dry_peak_western_line": 50.592,
+   "high_solar": 49.312,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.5,
+   "dry_peak_one_engine": 49.984,
+   "dry_peak_western_line": 50.587,
+   "high_solar": 49.318,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.6,
+   "dry_peak_one_engine": 49.978,
+   "dry_peak_western_line": 50.581,
+   "high_solar": 49.324,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.7,
+   "dry_peak_one_engine": 49.972,
+   "dry_peak_western_line": 50.574,
+   "high_solar": 49.33,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.8,
+   "dry_peak_one_engine": 49.967,
+   "dry_peak_western_line": 50.567,
+   "high_solar": 49.335,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 23.9,
+   "dry_peak_one_engine": 49.961,
+   "dry_peak_western_line": 50.56,
+   "high_solar": 49.341,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.0,
+   "dry_peak_one_engine": 49.956,
+   "dry_peak_western_line": 50.552,
+   "high_solar": 49.347,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.1,
+   "dry_peak_one_engine": 49.95,
+   "dry_peak_western_line": 50.544,
+   "high_solar": 49.353,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.2,
+   "dry_peak_one_engine": 49.945,
+   "dry_peak_western_line": 50.535,
+   "high_solar": 49.359,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.3,
+   "dry_peak_one_engine": 49.94,
+   "dry_peak_western_line": 50.526,
+   "high_solar": 49.365,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.4,
+   "dry_peak_one_engine": 49.935,
+   "dry_peak_western_line": 50.517,
+   "high_solar": 49.371,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.5,
+   "dry_peak_one_engine": 49.929,
+   "dry_peak_western_line": 50.507,
+   "high_solar": 49.376,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.6,
+   "dry_peak_one_engine": 49.925,
+   "dry_peak_western_line": 50.497,
+   "high_solar": 49.382,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.7,
+   "dry_peak_one_engine": 49.92,
+   "dry_peak_western_line": 50.487,
+   "high_solar": 49.388,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.8,
+   "dry_peak_one_engine": 49.915,
+   "dry_peak_western_line": 50.477,
+   "high_solar": 49.394,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 24.9,
+   "dry_peak_one_engine": 49.91,
+   "dry_peak_western_line": 50.466,
+   "high_solar": 49.4,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 25.0,
+   "dry_peak_one_engine": 49.906,
+   "dry_peak_western_line": 50.455,
+   "high_solar": 49.406,
+   "high_solar_ffr": 49.802
+  },
+  {
+   "time_s": 25.1,
+   "dry_peak_one_engine": 49.901,
+   "dry_peak_western_line": 50.443,
+   "high_solar": 49.412,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.2,
+   "dry_peak_one_engine": 49.897,
+   "dry_peak_western_line": 50.432,
+   "high_solar": 49.418,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.3,
+   "dry_peak_one_engine": 49.893,
+   "dry_peak_western_line": 50.42,
+   "high_solar": 49.423,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.4,
+   "dry_peak_one_engine": 49.889,
+   "dry_peak_western_line": 50.408,
+   "high_solar": 49.429,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.5,
+   "dry_peak_one_engine": 49.885,
+   "dry_peak_western_line": 50.396,
+   "high_solar": 49.435,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.6,
+   "dry_peak_one_engine": 49.881,
+   "dry_peak_western_line": 50.384,
+   "high_solar": 49.441,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.7,
+   "dry_peak_one_engine": 49.877,
+   "dry_peak_western_line": 50.372,
+   "high_solar": 49.447,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.8,
+   "dry_peak_one_engine": 49.873,
+   "dry_peak_western_line": 50.359,
+   "high_solar": 49.453,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 25.9,
+   "dry_peak_one_engine": 49.87,
+   "dry_peak_western_line": 50.346,
+   "high_solar": 49.459,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.0,
+   "dry_peak_one_engine": 49.866,
+   "dry_peak_western_line": 50.334,
+   "high_solar": 49.465,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.1,
+   "dry_peak_one_engine": 49.863,
+   "dry_peak_western_line": 50.321,
+   "high_solar": 49.471,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.2,
+   "dry_peak_one_engine": 49.86,
+   "dry_peak_western_line": 50.308,
+   "high_solar": 49.477,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.3,
+   "dry_peak_one_engine": 49.857,
+   "dry_peak_western_line": 50.294,
+   "high_solar": 49.483,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.4,
+   "dry_peak_one_engine": 49.854,
+   "dry_peak_western_line": 50.281,
+   "high_solar": 49.489,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.5,
+   "dry_peak_one_engine": 49.851,
+   "dry_peak_western_line": 50.268,
+   "high_solar": 49.494,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.6,
+   "dry_peak_one_engine": 49.849,
+   "dry_peak_western_line": 50.254,
+   "high_solar": 49.5,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.7,
+   "dry_peak_one_engine": 49.846,
+   "dry_peak_western_line": 50.241,
+   "high_solar": 49.506,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.8,
+   "dry_peak_one_engine": 49.844,
+   "dry_peak_western_line": 50.227,
+   "high_solar": 49.512,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 26.9,
+   "dry_peak_one_engine": 49.842,
+   "dry_peak_western_line": 50.213,
+   "high_solar": 49.518,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 27.0,
+   "dry_peak_one_engine": 49.84,
+   "dry_peak_western_line": 50.199,
+   "high_solar": 49.524,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 27.1,
+   "dry_peak_one_engine": 49.838,
+   "dry_peak_western_line": 50.185,
+   "high_solar": 49.53,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 27.2,
+   "dry_peak_one_engine": 49.836,
+   "dry_peak_western_line": 50.171,
+   "high_solar": 49.536,
+   "high_solar_ffr": 49.801
+  },
+  {
+   "time_s": 27.3,
+   "dry_peak_one_engine": 49.835,
+   "dry_peak_western_line": 50.157,
+   "high_solar": 49.542,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 27.4,
+   "dry_peak_one_engine": 49.833,
+   "dry_peak_western_line": 50.143,
+   "high_solar": 49.548,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 27.5,
+   "dry_peak_one_engine": 49.832,
+   "dry_peak_western_line": 50.128,
+   "high_solar": 49.554,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 27.6,
+   "dry_peak_one_engine": 49.831,
+   "dry_peak_western_line": 50.114,
+   "high_solar": 49.56,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 27.7,
+   "dry_peak_one_engine": 49.83,
+   "dry_peak_western_line": 50.099,
+   "high_solar": 49.566,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 27.8,
+   "dry_peak_one_engine": 49.829,
+   "dry_peak_western_line": 50.085,
+   "high_solar": 49.572,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 27.9,
+   "dry_peak_one_engine": 49.829,
+   "dry_peak_western_line": 50.07,
+   "high_solar": 49.578,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.0,
+   "dry_peak_one_engine": 49.828,
+   "dry_peak_western_line": 50.056,
+   "high_solar": 49.583,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.1,
+   "dry_peak_one_engine": 49.828,
+   "dry_peak_western_line": 50.041,
+   "high_solar": 49.589,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.2,
+   "dry_peak_one_engine": 49.828,
+   "dry_peak_western_line": 50.026,
+   "high_solar": 49.594,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.3,
+   "dry_peak_one_engine": 49.828,
+   "dry_peak_western_line": 50.011,
+   "high_solar": 49.6,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.4,
+   "dry_peak_one_engine": 49.828,
+   "dry_peak_western_line": 49.996,
+   "high_solar": 49.605,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.5,
+   "dry_peak_one_engine": 49.828,
+   "dry_peak_western_line": 49.981,
+   "high_solar": 49.61,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.6,
+   "dry_peak_one_engine": 49.829,
+   "dry_peak_western_line": 49.966,
+   "high_solar": 49.615,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.7,
+   "dry_peak_one_engine": 49.83,
+   "dry_peak_western_line": 49.951,
+   "high_solar": 49.62,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.8,
+   "dry_peak_one_engine": 49.831,
+   "dry_peak_western_line": 49.936,
+   "high_solar": 49.625,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 28.9,
+   "dry_peak_one_engine": 49.832,
+   "dry_peak_western_line": 49.921,
+   "high_solar": 49.629,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 29.0,
+   "dry_peak_one_engine": 49.833,
+   "dry_peak_western_line": 49.906,
+   "high_solar": 49.634,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 29.1,
+   "dry_peak_one_engine": 49.835,
+   "dry_peak_western_line": 49.891,
+   "high_solar": 49.638,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 29.2,
+   "dry_peak_one_engine": 49.836,
+   "dry_peak_western_line": 49.876,
+   "high_solar": 49.642,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 29.3,
+   "dry_peak_one_engine": 49.838,
+   "dry_peak_western_line": 49.862,
+   "high_solar": 49.646,
+   "high_solar_ffr": 49.8
+  },
+  {
+   "time_s": 29.4,
+   "dry_peak_one_engine": 49.84,
+   "dry_peak_western_line": 49.848,
+   "high_solar": 49.65,
+   "high_solar_ffr": 49.799
+  },
+  {
+   "time_s": 29.5,
+   "dry_peak_one_engine": 49.842,
+   "dry_peak_western_line": 49.834,
+   "high_solar": 49.654,
+   "high_solar_ffr": 49.799
+  },
+  {
+   "time_s": 29.6,
+   "dry_peak_one_engine": 49.845,
+   "dry_peak_western_line": 49.82,
+   "high_solar": 49.657,
+   "high_solar_ffr": 49.799
+  },
+  {
+   "time_s": 29.7,
+   "dry_peak_one_engine": 49.847,
+   "dry_peak_western_line": 49.806,
+   "high_solar": 49.661,
+   "high_solar_ffr": 49.799
+  },
+  {
+   "time_s": 29.8,
+   "dry_peak_one_engine": 49.85,
+   "dry_peak_western_line": 49.793,
+   "high_solar": 49.664,
+   "high_solar_ffr": 49.798
+  },
+  {
+   "time_s": 29.9,
+   "dry_peak_one_engine": 49.853,
+   "dry_peak_western_line": 49.78,
+   "high_solar": 49.667,
+   "high_solar_ffr": 49.798
+  },
+  {
+   "time_s": 30.0,
+   "dry_peak_one_engine": 49.856,
+   "dry_peak_western_line": 49.767,
+   "high_solar": 49.67,
+   "high_solar_ffr": 49.798
+  }
+ ],
+ "converters": [
+  {
+   "plant": "GEN_PV_SIKASSO",
+   "bus": "BUS_SIKASSO_33",
+   "vn_kv": 33.0,
+   "plant_mw": 40.0,
+   "sk_mva": 129.5,
+   "scr": 3.24,
+   "strength": "weak"
+  },
+  {
+   "plant": "GEN_PV_SEGOU",
+   "bus": "BUS_SEGOU_30",
+   "vn_kv": 30.0,
+   "plant_mw": 33.0,
+   "sk_mva": 126.2,
+   "scr": 3.82,
+   "strength": "weak"
+  },
+  {
+   "plant": "GEN_PV_SANANKOROBA",
+   "bus": "BUS_SANANKOROBA_225",
+   "vn_kv": 225.0,
+   "plant_mw": 160.0,
+   "sk_mva": 1200.0,
+   "scr": 7.5,
+   "strength": "moderate"
+  },
+  {
+   "plant": "GEN_PV_KITA",
+   "bus": "BUS_KITA_33",
+   "vn_kv": 33.0,
+   "plant_mw": 40.0,
+   "sk_mva": 305.7,
+   "scr": 7.64,
+   "strength": "moderate"
+  },
+  {
+   "plant": "GEN_PV_SAFO",
+   "bus": "BUS_KATI_30",
+   "vn_kv": 30.0,
+   "plant_mw": 40.0,
+   "sk_mva": 593.7,
+   "scr": 14.84,
+   "strength": "strong"
+  }
+ ],
+ "water": {
+  "cases": [
+   {
+    "case": "average",
+    "production_m3_day": 256721.0,
+    "electrical_power_kw": 5104.8,
+    "specific_energy_kwh_m3": 0.477,
+    "deficient_nodes": 0
+   },
+   {
+    "case": "peak",
+    "production_m3_day": 395814.0,
+    "electrical_power_kw": 478.0,
+    "specific_energy_kwh_m3": 0.029,
+    "deficient_nodes": 2
+   },
+   {
+    "case": "night",
+    "production_m3_day": 115524.0,
+    "electrical_power_kw": 2908.4,
+    "specific_energy_kwh_m3": 0.604,
+    "deficient_nodes": 0
+   }
+  ],
+  "pumps": [
+   {
+    "name": "Kabala high lift pumps",
+    "rated_power_kw": 1059.0,
+    "population_affected": 1920000
+   },
+   {
+    "name": "Point G booster pumps",
+    "rated_power_kw": 2600.0,
+    "population_affected": 1440000
+   },
+   {
+    "name": "Magnambougou high lift pumps",
+    "rated_power_kw": 463.0,
+    "population_affected": 665000
+   },
+   {
+    "name": "Faladie booster pumps",
+    "rated_power_kw": 426.0,
+    "population_affected": 480000
+   },
+   {
+    "name": "Djicoroni high lift pumps",
+    "rated_power_kw": 417.0,
+    "population_affected": 180000
+   },
+   {
+    "name": "Kati transfer pumps",
+    "rated_power_kw": 89.0,
+    "population_affected": 180000
+   }
+  ],
+  "flexibility": {
+   "storage_hours": 6.0,
+   "electrical_peak_hour": 19,
+   "load_following_peak_kw": 10591.3,
+   "storage_scheduled_peak_kw": 5104.8,
+   "reduction_at_system_peak_kw": 4351.7,
+   "daily_energy_load_following_mwh": 137.19,
+   "daily_energy_scheduled_mwh": 122.52,
+   "total_pumping_load_mw": 5.105
+  }
+ },
+ "hydrogen": {
+  "scenario": "Segou to Bamako",
+  "pv_capacity_mw": 200.0,
+  "electrolyser_mw": 100.0,
+  "full_load_hours": 4030.0,
+  "hydrogen_t_per_year": 7603.0,
+  "hydrogen_kg_per_hour": 1886.8,
+  "energy_in_hydrogen_gwh_per_year": 253.4,
+  "water_m3_per_year": 114045.0,
+  "pipeline_km": 250.0,
+  "pipeline_diameter_mm": 300.0,
+  "converged": true,
+  "outlet_pressure_bar": 59.21,
+  "pressure_drop_bar": 0.79,
+  "velocity_m_s": 1.63,
+  "feasible": true,
+  "electrolysis_efficiency_pct": 62.9,
+  "transmission_alternative": {
+   "delivered_gwh_per_year": 339.7,
+   "line_loss_pct": 15.7,
+   "note": "the same electricity sent to Bamako on the 150 kV line that already exists arrives as electricity, not as hydrogen that then has to be burned or converted back"
+  },
+  "energy_penalty_gwh": 86.3,
+  "conclusion": "converting to hydrogen and piping it delivers 253 GWh of chemical energy against 340 GWh of electricity on the existing line. Hydrogen is worth building for what electricity cannot do — fertiliser feedstock, long-term storage, heavy transport — and not for moving energy to Bamako."
+ },
+ "minigrid": [
+  {
+   "design": "diesel only",
+   "pv_kw": 0.0,
+   "battery_kwh": 0.0,
+   "diesel_kw": 150.0,
+   "served_kwh": 520452.0,
+   "unserved_pct": 0.0,
+   "diesel_share_pct": 100.0,
+   "diesel_hours": 8784.0,
+   "diesel_starts": 1,
+   "fuel_litres": 248806.8,
+   "fuel_per_delivered_kwh": 0.4781,
+   "pv_curtailed_pct": 0.0
+  },
+  {
+   "design": "solar and diesel, no battery",
+   "pv_kw": 150.0,
+   "battery_kwh": 0.0,
+   "diesel_kw": 120.0,
+   "served_kwh": 520452.0,
+   "unserved_pct": 0.0,
+   "diesel_share_pct": 66.6,
+   "diesel_hours": 8784.0,
+   "diesel_starts": 1,
+   "fuel_litres": 192636.9,
+   "fuel_per_delivered_kwh": 0.3701,
+   "pv_curtailed_pct": 59.8
+  },
+  {
+   "design": "solar, battery and diesel",
+   "pv_kw": 150.0,
+   "battery_kwh": 320.0,
+   "diesel_kw": 100.0,
+   "served_kwh": 519714.7,
+   "unserved_pct": 0.14,
+   "diesel_share_pct": 58.8,
+   "diesel_hours": 6565.0,
+   "diesel_starts": 475,
+   "fuel_litres": 129757.6,
+   "fuel_per_delivered_kwh": 0.2497,
+   "pv_curtailed_pct": 0.0
+  },
+  {
+   "design": "solar, battery, diesel sized to peak",
+   "pv_kw": 150.0,
+   "battery_kwh": 320.0,
+   "diesel_kw": 130.0,
+   "served_kwh": 519186.4,
+   "unserved_pct": 0.24,
+   "diesel_share_pct": 58.9,
+   "diesel_hours": 5666.0,
+   "diesel_starts": 727,
+   "fuel_litres": 136726.8,
+   "fuel_per_delivered_kwh": 0.2633,
+   "pv_curtailed_pct": 0.0
+  },
+  {
+   "design": "solar heavy, large battery",
+   "pv_kw": 250.0,
+   "battery_kwh": 700.0,
+   "diesel_kw": 80.0,
+   "served_kwh": 520452.0,
+   "unserved_pct": 0.0,
+   "diesel_share_pct": 32.7,
+   "diesel_hours": 5808.0,
+   "diesel_starts": 367,
+   "fuel_litres": 81151.3,
+   "fuel_per_delivered_kwh": 0.1559,
+   "pv_curtailed_pct": 0.1
+  }
+ ],
+ "checks": {
+  "modelica": {
+   "compiler": "rumoca 0.11.1",
+   "cases": 4,
+   "largest_difference_hz": 0.0003
+  },
+  "simscape": {
+   "cases": 18
+  }
+ },
+ "network": {
+  "stations": [
+   {
+    "id": "S01",
+    "name": "Manantali",
+    "zone": "Kayes",
+    "latitude": 13.1989,
+    "longitude": -10.4311,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S02",
+    "name": "Gouina",
+    "zone": "Kayes",
+    "latitude": 14.0105,
+    "longitude": -11.1062,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S03",
+    "name": "Felou",
+    "zone": "Kayes",
+    "latitude": 14.358,
+    "longitude": -11.3501,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S04",
+    "name": "Kayes Medine",
+    "zone": "Kayes",
+    "latitude": 14.3789,
+    "longitude": -11.3792,
+    "voltages_kv": [
+     225.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 25.0
+   },
+   {
+    "id": "S05",
+    "name": "Kita",
+    "zone": "Kayes",
+    "latitude": 13.0242,
+    "longitude": -9.5135,
+    "voltages_kv": [
+     225.0,
+     33.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 50.0
+   },
+   {
+    "id": "S06",
+    "name": "Bamako Kodialani",
+    "zone": "Bamako",
+    "latitude": 12.5745,
+    "longitude": -8.0772,
+    "voltages_kv": [
+     225.0,
+     150.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 200.0
+   },
+   {
+    "id": "S07",
+    "name": "Segou",
+    "zone": "Segou",
+    "latitude": 13.4198,
+    "longitude": -6.2326,
+    "voltages_kv": [
+     225.0,
+     150.0,
+     63.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 102.5
+   },
+   {
+    "id": "S08",
+    "name": "Koutiala",
+    "zone": "Sikasso",
+    "latitude": 12.4004,
+    "longitude": -5.5033,
+    "voltages_kv": [
+     225.0,
+     33.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 15.0
+   },
+   {
+    "id": "S09",
+    "name": "Sikasso",
+    "zone": "Sikasso",
+    "latitude": 11.305,
+    "longitude": -5.736,
+    "voltages_kv": [
+     225.0,
+     33.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 20.0
+   },
+   {
+    "id": "S10",
+    "name": "Bougouni",
+    "zone": "Sikasso",
+    "latitude": 11.4168,
+    "longitude": -7.4395,
+    "voltages_kv": [
+     225.0,
+     33.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 5.0
+   },
+   {
+    "id": "S11",
+    "name": "Bamako Kalabancoro",
+    "zone": "Bamako",
+    "latitude": 12.5409,
+    "longitude": -8.0237,
+    "voltages_kv": [
+     150.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 135.0
+   },
+   {
+    "id": "S12",
+    "name": "Bamako Sirakoro",
+    "zone": "Bamako",
+    "latitude": 12.5725,
+    "longitude": -7.8945,
+    "voltages_kv": [
+     150.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 40.0
+   },
+   {
+    "id": "S13",
+    "name": "Bamako Lafia",
+    "zone": "Bamako",
+    "latitude": 12.6171,
+    "longitude": -8.0446,
+    "voltages_kv": [
+     150.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 100.0
+   },
+   {
+    "id": "S14",
+    "name": "Bamako Balingue",
+    "zone": "Bamako",
+    "latitude": 12.6444,
+    "longitude": -7.9615,
+    "voltages_kv": [
+     150.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 100.0
+   },
+   {
+    "id": "S15",
+    "name": "Fana",
+    "zone": "Koulikoro",
+    "latitude": 12.7668,
+    "longitude": -6.9613,
+    "voltages_kv": [
+     150.0,
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 7.5
+   },
+   {
+    "id": "S16",
+    "name": "Selingue",
+    "zone": "Sikasso",
+    "latitude": 11.639,
+    "longitude": -8.2284,
+    "voltages_kv": [
+     150.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 5.0
+   },
+   {
+    "id": "S17",
+    "name": "Pointe A",
+    "zone": "Segou",
+    "latitude": 13.7392,
+    "longitude": -6.0714,
+    "voltages_kv": [
+     63.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S18",
+    "name": "Niono",
+    "zone": "Segou",
+    "latitude": 14.2176,
+    "longitude": -5.9748,
+    "voltages_kv": [
+     63.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S19",
+    "name": "Selingue",
+    "zone": "Sikasso",
+    "latitude": 11.6394,
+    "longitude": -8.2275,
+    "voltages_kv": [
+     63.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S20",
+    "name": "Yanfolila",
+    "zone": "Sikasso",
+    "latitude": 11.1801,
+    "longitude": -8.1445,
+    "voltages_kv": [
+     63.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S21",
+    "name": "Bamako DCO",
+    "zone": "Bamako",
+    "latitude": 12.633,
+    "longitude": -8.01,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "approximate",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S22",
+    "name": "Bamako Darsalam",
+    "zone": "Bamako",
+    "latitude": 12.6528,
+    "longitude": -8.0105,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S23",
+    "name": "Kati",
+    "zone": "Koulikoro",
+    "latitude": 12.7441,
+    "longitude": -8.0725,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "approximate",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S24",
+    "name": "Bamako Sotuba",
+    "zone": "Bamako",
+    "latitude": 12.6379,
+    "longitude": -7.9253,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S25",
+    "name": "Bamako Balkou",
+    "zone": "Bamako",
+    "latitude": 12.66,
+    "longitude": -7.935,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "approximate",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S26",
+    "name": "Koulikoro",
+    "zone": "Koulikoro",
+    "latitude": 12.8627,
+    "longitude": -7.5599,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "approximate",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S27",
+    "name": "Bamako Badalabougou",
+    "zone": "Bamako",
+    "latitude": 12.612,
+    "longitude": -7.985,
+    "voltages_kv": [
+     30.0
+    ],
+    "in_service": true,
+    "position": "approximate",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S28",
+    "name": "Ferkessedougou",
+    "zone": "External",
+    "latitude": 9.622,
+    "longitude": -5.185,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S29",
+    "name": "Bakel",
+    "zone": "External",
+    "latitude": 14.889,
+    "longitude": -12.474,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": true,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S30",
+    "name": "Sanankoroba",
+    "zone": "Koulikoro",
+    "latitude": 12.3386,
+    "longitude": -7.9759,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": false,
+    "position": "mapped",
+    "transformers_mva": 0.0
+   },
+   {
+    "id": "S31",
+    "name": "Guinea border",
+    "zone": "External",
+    "latitude": 11.42,
+    "longitude": -9.17,
+    "voltages_kv": [
+     225.0
+    ],
+    "in_service": false,
+    "position": "approximate",
+    "transformers_mva": 0.0
+   }
+  ],
+  "lines": [
+   {
+    "id": "LN_MAN_KAY_225",
+    "name": "Manantali - Kayes 225 kV",
+    "from": "S01",
+    "to": "S04",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 181.2,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_GOU_FEL_225",
+    "name": "Gouina - Felou 225 kV",
+    "from": "S02",
+    "to": "S03",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 55.8,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_FEL_KAY_225",
+    "name": "Felou - Kayes 225 kV",
+    "from": "S03",
+    "to": "S04",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 3.9,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_KAY_BAK_225",
+    "name": "Kayes - Bakel 225 kV",
+    "from": "S04",
+    "to": "S29",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 133.2,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_MAN_KIT_225",
+    "name": "Manantali - Kita 225 kV",
+    "from": "S01",
+    "to": "S05",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 118.9,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_KIT_KOD_225",
+    "name": "Kita - Bamako Kodialani 225 kV",
+    "from": "S05",
+    "to": "S06",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 182.0,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SEG_KOU_225",
+    "name": "Segou - Koutiala 225 kV",
+    "from": "S07",
+    "to": "S08",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 150.7,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_KOU_SIK_225",
+    "name": "Koutiala - Sikasso 225 kV",
+    "from": "S08",
+    "to": "S09",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 136.7,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SIK_FER_225",
+    "name": "Sikasso - Ferkessedougou 225 kV",
+    "from": "S09",
+    "to": "S28",
+    "voltage_kv": 225.0,
+    "circuits": 1,
+    "length_km": 225.1,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SIK_BOU_225",
+    "name": "Sikasso - Bougouni 225 kV",
+    "from": "S09",
+    "to": "S10",
+    "voltage_kv": 225.0,
+    "circuits": 2,
+    "length_km": 193.3,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_BOU_SAN_225",
+    "name": "Bougouni - Sanankoroba 225 kV",
+    "from": "S10",
+    "to": "S30",
+    "voltage_kv": 225.0,
+    "circuits": 2,
+    "length_km": 124.9,
+    "in_service": false,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SAN_KOD_225",
+    "name": "Sanankoroba - Bamako 225 kV",
+    "from": "S30",
+    "to": "S06",
+    "voltage_kv": 225.0,
+    "circuits": 2,
+    "length_km": 30.5,
+    "in_service": false,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SAN_GUI_225",
+    "name": "Sanankoroba - Guinea border 225 kV",
+    "from": "S30",
+    "to": "S31",
+    "voltage_kv": 225.0,
+    "circuits": 2,
+    "length_km": 127.0,
+    "in_service": false,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_KOD_SIR_150",
+    "name": "Kodialani - Sirakoro 150 kV",
+    "from": "S06",
+    "to": "S12",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 22.4,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_KOD_KAL_150",
+    "name": "Kodialani - Kalabancoro 150 kV",
+    "from": "S06",
+    "to": "S11",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 7.1,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_KAL_SIR_150",
+    "name": "Kalabancoro - Sirakoro 150 kV",
+    "from": "S11",
+    "to": "S12",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 15.3,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_KOD_LAF_150",
+    "name": "Kodialani - Lafia 150 kV",
+    "from": "S06",
+    "to": "S13",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 6.4,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SIR_BAL_150",
+    "name": "Sirakoro - Balingue 150 kV",
+    "from": "S12",
+    "to": "S14",
+    "voltage_kv": 150.0,
+    "circuits": 2,
+    "length_km": 12.1,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SIR_SEL_150",
+    "name": "Sirakoro - Selingue 150 kV",
+    "from": "S12",
+    "to": "S16",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 118.0,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SIR_FAN_150",
+    "name": "Sirakoro - Fana 150 kV",
+    "from": "S12",
+    "to": "S15",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 107.9,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_FAN_SEG_150",
+    "name": "Fana - Segou 150 kV",
+    "from": "S15",
+    "to": "S07",
+    "voltage_kv": 150.0,
+    "circuits": 1,
+    "length_km": 113.0,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SEG_PTA_63",
+    "name": "Segou - Pointe A 63 kV",
+    "from": "S07",
+    "to": "S17",
+    "voltage_kv": 63.0,
+    "circuits": 1,
+    "length_km": 47.9,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_PTA_NIO_63",
+    "name": "Pointe A - Niono 63 kV",
+    "from": "S17",
+    "to": "S18",
+    "voltage_kv": 63.0,
+    "circuits": 1,
+    "length_km": 58.4,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_SEL_YAN_63",
+    "name": "Selingue - Yanfolila 63 kV",
+    "from": "S19",
+    "to": "S20",
+    "voltage_kv": 63.0,
+    "circuits": 1,
+    "length_km": null,
+    "in_service": true,
+    "route": "mapped"
+   },
+   {
+    "id": "LN_LAF_DCO_30",
+    "name": "Lafia - DCO 30 kV",
+    "from": "S13",
+    "to": "S21",
+    "voltage_kv": 30.0,
+    "circuits": 3,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_BAL_DAR_30",
+    "name": "Balingue - Darsalam 30 kV",
+    "from": "S14",
+    "to": "S22",
+    "voltage_kv": 30.0,
+    "circuits": 2,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_DAR_KAT_30",
+    "name": "Darsalam - Kati 30 kV",
+    "from": "S22",
+    "to": "S23",
+    "voltage_kv": 30.0,
+    "circuits": 2,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_BAL_SOT_30",
+    "name": "Balingue - Sotuba 30 kV",
+    "from": "S14",
+    "to": "S24",
+    "voltage_kv": 30.0,
+    "circuits": 4,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_BAL_BLK_30",
+    "name": "Balingue - Balkou 30 kV",
+    "from": "S14",
+    "to": "S25",
+    "voltage_kv": 30.0,
+    "circuits": 6,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_BAL_KOU_30",
+    "name": "Balingue - Koulikoro 30 kV",
+    "from": "S14",
+    "to": "S26",
+    "voltage_kv": 30.0,
+    "circuits": 3,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_KAL_BAD_30",
+    "name": "Kalaban - Badala 30 kV",
+    "from": "S11",
+    "to": "S27",
+    "voltage_kv": 30.0,
+    "circuits": 3,
+    "length_km": null,
+    "in_service": true,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_LAF_DAR_30",
+    "name": "Lafia - Darsalam 30 kV",
+    "from": "S13",
+    "to": "S22",
+    "voltage_kv": 30.0,
+    "circuits": 4,
+    "length_km": null,
+    "in_service": false,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_LAF_KAT_30",
+    "name": "Lafia - Kati 30 kV",
+    "from": "S13",
+    "to": "S23",
+    "voltage_kv": 30.0,
+    "circuits": 1,
+    "length_km": null,
+    "in_service": false,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_DCO_BAD_30",
+    "name": "DCO - Badala 30 kV",
+    "from": "S21",
+    "to": "S27",
+    "voltage_kv": 30.0,
+    "circuits": 3,
+    "length_km": null,
+    "in_service": false,
+    "route": "estimated"
+   },
+   {
+    "id": "LN_SIR_SOT_30",
+    "name": "Sirakoro - Sotuba 30 kV",
+    "from": "S12",
+    "to": "S24",
+    "voltage_kv": 30.0,
+    "circuits": 2,
+    "length_km": null,
+    "in_service": false,
+    "route": "estimated"
+   }
+  ],
+  "plants": [
+   {
+    "id": "GEN_MANANTALI",
+    "name": "Manantali",
+    "technology": "hydro",
+    "fuel": "water",
+    "capacity_mw": 200.0,
+    "mali_share": 0.52,
+    "latitude": 13.1965,
+    "longitude": -10.4299,
+    "station": "S01",
+    "in_service": true
+   },
+   {
+    "id": "GEN_GOUINA",
+    "name": "Gouina",
+    "technology": "hydro",
+    "fuel": "water",
+    "capacity_mw": 140.0,
+    "mali_share": 0.34,
+    "latitude": 14.0115,
+    "longitude": -11.1051,
+    "station": "S02",
+    "in_service": true
+   },
+   {
+    "id": "GEN_FELOU",
+    "name": "Felou",
+    "technology": "hydro",
+    "fuel": "water",
+    "capacity_mw": 60.0,
+    "mali_share": 0.45,
+    "latitude": 14.3577,
+    "longitude": -11.3493,
+    "station": "S03",
+    "in_service": true
+   },
+   {
+    "id": "GEN_SELINGUE",
+    "name": "Selingue",
+    "technology": "hydro",
+    "fuel": "water",
+    "capacity_mw": 47.0,
+    "mali_share": 1.0,
+    "latitude": 11.6384,
+    "longitude": -8.2291,
+    "station": "S16",
+    "in_service": true
+   },
+   {
+    "id": "GEN_SOTUBA",
+    "name": "Sotuba",
+    "technology": "hydro",
+    "fuel": "water",
+    "capacity_mw": 5.7,
+    "mali_share": 1.0,
+    "latitude": 12.6379,
+    "longitude": -7.9253,
+    "station": "S24",
+    "in_service": false
+   },
+   {
+    "id": "GEN_SIRAKORO_BID",
+    "name": "Sirakoro (BID 100)",
+    "technology": "thermal",
+    "fuel": "hfo",
+    "capacity_mw": 100.0,
+    "mali_share": 1.0,
+    "latitude": 12.5824,
+    "longitude": -7.8943,
+    "station": "S12",
+    "in_service": true
+   },
+   {
+    "id": "GEN_KAYES_ALBATROS",
+    "name": "Albatros Energy Mali - Kayes",
+    "technology": "thermal",
+    "fuel": "hfo",
+    "capacity_mw": 92.0,
+    "mali_share": 1.0,
+    "latitude": 14.3773,
+    "longitude": -11.38,
+    "station": "S04",
+    "in_service": true
+   },
+   {
+    "id": "GEN_BALINGUE_BID",
+    "name": "Balingue BID",
+    "technology": "thermal",
+    "fuel": "hfo",
+    "capacity_mw": 71.6,
+    "mali_share": 1.0,
+    "latitude": 12.6453,
+    "longitude": -7.9617,
+    "station": "S14",
+    "in_service": true
+   },
+   {
+    "id": "GEN_SIRAKORO_AKSA",
+    "name": "Sirakoro rental (Aksa)",
+    "technology": "thermal",
+    "fuel": "hfo",
+    "capacity_mw": 40.0,
+    "mali_share": 1.0,
+    "latitude": 12.5824,
+    "longitude": -7.8943,
+    "station": "S12",
+    "in_service": true
+   },
+   {
+    "id": "GEN_BALKOU_AKSA",
+    "name": "Balkou rental (Aksa)",
+    "technology": "thermal",
+    "fuel": "hfo",
+    "capacity_mw": 20.0,
+    "mali_share": 1.0,
+    "latitude": 12.66,
+    "longitude": -7.935,
+    "station": "S25",
+    "in_service": true
+   },
+   {
+    "id": "GEN_DARSALAM_HFO",
+    "name": "Darsalam 2 x 6 MW",
+    "technology": "thermal",
+    "fuel": "hfo",
+    "capacity_mw": 12.0,
+    "mali_share": 1.0,
+    "latitude": 12.6528,
+    "longitude": -8.0105,
+    "station": "S22",
+    "in_service": true
+   },
+   {
+    "id": "GEN_KATI_BDK",
+    "name": "Kati rental (BDK)",
+    "technology": "thermal",
+    "fuel": "diesel",
+    "capacity_mw": 50.0,
+    "mali_share": 1.0,
+    "latitude": 12.7441,
+    "longitude": -8.0725,
+    "station": "S23",
+    "in_service": true
+   },
+   {
+    "id": "GEN_LAFIA_SES",
+    "name": "Lafiabougou rental (SES)",
+    "technology": "thermal",
+    "fuel": "diesel",
+    "capacity_mw": 30.0,
+    "mali_share": 1.0,
+    "latitude": 12.6171,
+    "longitude": -8.0446,
+    "station": "S13",
+    "in_service": true
+   },
+   {
+    "id": "GEN_DARSALAM_GO",
+    "name": "Darsalam diesel",
+    "technology": "thermal",
+    "fuel": "diesel",
+    "capacity_mw": 24.6,
+    "mali_share": 1.0,
+    "latitude": 12.6528,
+    "longitude": -8.0105,
+    "station": "S22",
+    "in_service": true
+   },
+   {
+    "id": "GEN_BALINGUE_DEUTZ",
+    "name": "Balingue Deutz",
+    "technology": "thermal",
+    "fuel": "diesel",
+    "capacity_mw": 24.32,
+    "mali_share": 1.0,
+    "latitude": 12.6453,
+    "longitude": -7.9617,
+    "station": "S14",
+    "in_service": true
+   },
+   {
+    "id": "GEN_BADALA_SES",
+    "name": "Badalabougou rental (SES)",
+    "technology": "thermal",
+    "fuel": "diesel",
+    "capacity_mw": 24.0,
+    "mali_share": 1.0,
+    "latitude": 12.612,
+    "longitude": -7.985,
+    "station": "S27",
+    "in_service": true
+   },
+   {
+    "id": "GEN_DARSALAM_SES",
+    "name": "Darsalam rental (SES)",
+    "technology": "thermal",
+    "fuel": "diesel",
+    "capacity_mw": 10.0,
+    "mali_share": 1.0,
+    "latitude": 12.6528,
+    "longitude": -8.0105,
+    "station": "S22",
+    "in_service": true
+   },
+   {
+    "id": "GEN_PV_KITA",
+    "name": "Kita solar",
+    "technology": "solar",
+    "fuel": "sun",
+    "capacity_mw": 40.0,
+    "mali_share": 1.0,
+    "latitude": 13.0283,
+    "longitude": -9.5212,
+    "station": "S05",
+    "in_service": true
+   },
+   {
+    "id": "GEN_PV_SAFO",
+    "name": "Safo solar phase 1",
+    "technology": "solar",
+    "fuel": "sun",
+    "capacity_mw": 40.0,
+    "mali_share": 1.0,
+    "latitude": 12.77,
+    "longitude": -7.95,
+    "station": "S23",
+    "in_service": false
+   },
+   {
+    "id": "GEN_PV_SANANKOROBA",
+    "name": "Sanankoroba solar",
+    "technology": "solar",
+    "fuel": "sun",
+    "capacity_mw": 160.0,
+    "mali_share": 1.0,
+    "latitude": 12.3386,
+    "longitude": -7.9759,
+    "station": "S30",
+    "in_service": false
+   },
+   {
+    "id": "GEN_PV_SEGOU",
+    "name": "Segou solar (Pelengana)",
+    "technology": "solar",
+    "fuel": "sun",
+    "capacity_mw": 33.0,
+    "mali_share": 1.0,
+    "latitude": 13.44,
+    "longitude": -6.26,
+    "station": "S07",
+    "in_service": false
+   },
+   {
+    "id": "GEN_PV_SIKASSO",
+    "name": "Sikasso solar",
+    "technology": "solar",
+    "fuel": "sun",
+    "capacity_mw": 40.0,
+    "mali_share": 1.0,
+    "latitude": 11.32,
+    "longitude": -5.66,
+    "station": "S09",
+    "in_service": false
+   },
+   {
+    "id": "GEN_BESS_BKO",
+    "name": "Sirakoro battery storage",
+    "technology": "storage",
+    "fuel": "battery",
+    "capacity_mw": 40.0,
+    "mali_share": 1.0,
+    "latitude": 12.5725,
+    "longitude": -7.8945,
+    "station": "S12",
+    "in_service": false
+   }
+  ],
+  "attribution": "Positions and routes: OpenStreetMap contributors, ODbL"
+ }
+}

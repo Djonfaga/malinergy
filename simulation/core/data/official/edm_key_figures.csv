@@ -1,0 +1,23 @@
+key,unit,2020,2021,2022,2023,2024,pdf_page,description
+grid_gross_production,MWh,2394905.89,2579434.65,2665328.91,2645880.73,1703130.73,92,Production and purchases on the interconnected grid
+grid_auxiliaries,MWh,,,,,15981.96,86,Own consumption of the plants
+grid_net_production,MWh,,,,,1687148.78,86,Production less own consumption
+grid_delivered,MWh,,,,,1514079.91,86,Energy delivered to the distribution network
+grid_sold,MWh,1818527.80,1982956.86,2029120.30,2094662.40,1368407.64,132,Energy sold on the interconnected grid
+grid_undelivered,MWh,,,,401750,1699000,46,Energy not delivered on the interconnected grid
+grid_peak,MW,408.69,414.34,443.58,474.91,385.67,99,Highest load of the interconnected grid
+overall_efficiency,%,76.10,76.40,75.88,78.97,79.99,13,Energy sold divided by energy produced; whole company
+diesel_grid,litre,91827119,162873989,189589825,182389788,82960556,103,Diesel burnt on the interconnected grid
+heavy_fuel_grid,litre,91392154,181554040,90502207,147114732,46751729,103,Heavy fuel oil burnt on the interconnected grid
+fuel_isolated,litre,57242438,64038915,62165709,53238896,37391527,104,Diesel burnt in the isolated centres
+fuel_purchases,thousand FCFA,,,,246865047,110166759,72,Fuel bought for the plants
+electricity_purchases,thousand FCFA,,,,92017794,74052024,72,Electricity bought for resale
+import_contract,MW,100,100,80,30,10,12,Contract with Cote d'Ivoire
+lines_225kv,km,390,390,390,788,788,45,225 kV lines of the utility
+lines_150kv,km,377.5,377.5,377.5,377.5,377.5,45,150 kV lines
+lines_63kv,km,225.9,225.9,225.9,225.9,225.9,45,63 kV lines
+average_price,FCFA/kWh,101.01,99.78,103.26,106.21,100.13,13,Average price of a kilowatt hour sold without taxes; whole company
+full_cost,FCFA/kWh,162.70,158.00,219.40,222.50,198.00,13,Full cost of a kilowatt hour sold; whole company
+net_result,million FCFA,-75056,-55015,-209587,-180116,-62189,13,Net result of the year; whole company
+specific_diesel_grid,g/kWh,,,,,207.38,105,Diesel used per kilowatt hour generated on the interconnected grid
+specific_heavy_fuel_grid,g/kWh,,,,,197.96,105,Heavy fuel oil used per kilowatt hour generated on the interconnected grid

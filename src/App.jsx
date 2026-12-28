@@ -3,6 +3,8 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import DataPanel from './components/DataPanel';
 import SimulationTools from './components/SimulationTools';
+import DecisionBoard from './components/DecisionBoard';
+import CorpusPanel from './components/CorpusPanel';
 import { Pillars, LatestGrid, Footer } from './components/Sections';
 import './styles/colors_and_type.css';
 
@@ -51,6 +53,8 @@ function App() {
             <Pillars setRoute={setRoute}/>
             <LatestGrid />
             <DataPanel />
+            <CorpusPanel />
+            <DecisionBoard />
           </>
         ) : (
           <Subpage route={route} setRoute={setRoute}/>

@@ -3,7 +3,12 @@
 import numpy as np
 import pytest
 
-from mali_openmodelica.generate import frequency_case, high_solar_case, load_default_exchange
+from mali_openmodelica.generate import (
+    frequency_case,
+    high_solar_case,
+    load_default_exchange,
+    study_cases,
+)
 from mali_openmodelica.reference import FrequencyCase, simulate_frequency
 
 
@@ -61,12 +66,37 @@ def test_opening_a_line_of_a_ring_cuts_nobody_off(exchange):
 
 
 def test_cases_are_balanced_before_the_trip(exchange):
-    for name in exchange["cases"]:
-        case = frequency_case(exchange, name)
+    cases = [frequency_case(exchange, name) for name in exchange["cases"]]
+    cases += [high_solar_case(exchange, solar_mw=mw) for mw in (100.0, 200.0, 250.0)]
+    cases.append(high_solar_case(exchange, solar_mw=250.0, solar_response=True))
+    for case in cases:
         imbalance = (
             case.hydro_mw + case.thermal_mw + case.solar_mw + case.import_mw - case.demand_mw
         )
-        assert abs(imbalance) < 0.1, f"{name} is unbalanced by {imbalance:.2f} MW"
+        assert abs(imbalance) < 0.1, f"{case.name} is unbalanced by {imbalance:.2f} MW"
+
+
+def test_nothing_moves_before_the_trip_in_any_published_case(exchange):
+    for name, (_, case) in study_cases(exchange).items():
+        result = simulate_frequency(case, duration_s=6.0)
+        before = result.time_s < case.trip_time_s
+        assert np.allclose(result.frequency_hz[before], 50.0, atol=2e-3), name
+
+
+def test_more_solar_than_the_hour_can_take_is_refused(exchange):
+    with pytest.raises(ValueError, match="more than this hour can take"):
+        high_solar_case(exchange, solar_mw=400.0)
+
+
+def test_engines_kept_for_reserve_keep_their_inertia(exchange):
+    base = frequency_case(exchange, "solar_noon")
+    high = high_solar_case(exchange, solar_mw=250.0)
+    share = high.thermal_capacity_mw / base.thermal_capacity_mw
+    assert 0.0 < share < 1.0
+    assert high.inertia_h_s > share * base.inertia_h_s
+    # The engines that are left are exactly those that carry the reserve.
+    reserve = base.thermal_capacity_mw - base.thermal_mw
+    assert high.thermal_capacity_mw - high.thermal_mw == pytest.approx(reserve, abs=0.02)
 
 
 def test_frequency_holds_before_the_trip(exchange):

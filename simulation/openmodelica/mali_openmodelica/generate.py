@@ -228,34 +228,39 @@ def high_solar_case(
 ) -> FrequencyCase:
     """A future midday with more photovoltaic capacity than exists today.
 
-    Solar displaces thermal output megawatt for megawatt, and the machines that
-    back off are assumed to come off the bars once their output reaches zero,
-    which is what removes their inertia.
+    Solar pushes the engines back megawatt for megawatt. When none of their output
+    is left, the dam holds water back for the rest, so that the case is in balance
+    before anything trips. The engines that carry the reserve of the hour stay on
+    the bars and keep their inertia; the others are switched off and take theirs
+    with them.
     """
     base = frequency_case(exchange, base_case)
     added = max(0.0, solar_mw - base.solar_mw)
     thermal = max(0.0, base.thermal_mw - added)
     displaced = base.thermal_mw - thermal
+    hydro = max(0.0, base.hydro_mw - (added - displaced))
+    left_over = added - displaced - (base.hydro_mw - hydro)
+    if left_over > 0.1:
+        raise ValueError(
+            f"{solar_mw:.0f} MW of solar is {left_over:.0f} MW more than this hour can take"
+        )
 
     _, _, behind = largest_corridor(exchange, base_case)
     energy, contributions = stored_energy_mws(exchange, base_case, without=behind)
-    # Remove the stored energy of the thermal machines in proportion to the
-    # output they no longer produce, because a machine backed off to zero comes
-    # off the bars and takes its inertia with it.
     thermal_energy = sum(
         value for gen_id, value in contributions.items() if _is_thermal(exchange, gen_id)
     )
-    removed = (
-        thermal_energy * min(1.0, displaced / base.thermal_mw) if base.thermal_mw > 0 else 0.0
-    )
+    capacity = base.thermal_capacity_mw - displaced
+    switched_off = displaced / base.thermal_capacity_mw if base.thermal_capacity_mw > 0 else 0.0
 
     return replace(
         base,
         name=f"high_solar_{int(solar_mw)}mw" + ("_ffr" if solar_response else ""),
         solar_mw=round(solar_mw, 2),
         thermal_mw=round(thermal, 2),
-        thermal_capacity_mw=round(max(thermal, base.thermal_capacity_mw - displaced), 2),
-        inertia_h_s=(energy - removed) / S_BASE_MW,
+        hydro_mw=round(hydro, 2),
+        thermal_capacity_mw=round(capacity, 2),
+        inertia_h_s=(energy - thermal_energy * switched_off) / S_BASE_MW,
         solar_response=solar_response,
     )
 

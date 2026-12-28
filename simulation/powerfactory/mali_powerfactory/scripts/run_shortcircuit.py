@@ -1,8 +1,7 @@
 """Short-circuit currents to IEC 60909, run inside PowerFactory.
 
-Maximum and minimum, three-phase and single-phase, at every busbar. The same
-four quantities the pandapower branch reports, so the comparison in
-sim/benchmark is like for like.
+Maximum and minimum, three-phase and single-phase, at every busbar: the same four
+quantities the pandapower study reports, so the two can be compared.
 """
 
 import os
@@ -64,7 +63,7 @@ def main():
             }
         )
 
-    # The two findings the pandapower branch reports, repeated here so the
+    # The two findings the pandapower study reports, repeated here so the
     # comparison covers the interpretation and not only the numbers.
     for row in rows:
         if row["ikss_1ph_max_ka"] < 0.05:

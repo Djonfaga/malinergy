@@ -2,7 +2,7 @@ function points = gridStrength(data, shortCircuitPath)
 %GRIDSTRENGTH Short-circuit ratio at every photovoltaic connection point.
 %
 %   The fault levels come from the IEC 60909 calculation performed by the
-%   pandapower branch on the same network. Below a short-circuit ratio of about
+%   pandapower package on the same network. Below a short-circuit ratio of about
 %   three, a grid-following converter's phase-locked loop begins to interact
 %   with the network impedance: the design that is comfortable at Segou is not
 %   necessarily comfortable at Kita.

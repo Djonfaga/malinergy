@@ -6,6 +6,7 @@ labelled as such, so that nobody can present an input as a success.
 """
 
 import pytest
+
 from mali_pypsa.validate import (
     Comparison,
     ValidationReport,

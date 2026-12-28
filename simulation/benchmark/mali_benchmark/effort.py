@@ -1,4 +1,4 @@
-"""What each branch cost, measured rather than asserted.
+"""What each package cost, measured rather than asserted.
 
 Lines of code are a poor measure of anything on their own. They are used here
 for one narrow purpose: to show how much had to be written to obtain a
@@ -14,7 +14,7 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-BRANCHES = {
+PACKAGES = {
     "core (shared data layer)": ["core/mali_energy"],
     "pandapower": ["pandapower/mali_pandapower"],
     "pandapipes": ["pandapipes/mali_pandapipes"],
@@ -70,17 +70,17 @@ def _count(path: Path) -> tuple[int, int, int]:
 
 def effort_table() -> pd.DataFrame:
     rows = []
-    for branch, directories in BRANCHES.items():
+    for package, directories in PACKAGES.items():
         files = code = commentary = 0
         for directory in directories:
             f, c, d = _count(REPO_ROOT / directory)
             files += f
             code += c
             commentary += d
-        test_files, test_code, _ = _count(REPO_ROOT / TEST_DIRS[branch])
+        test_files, test_code, _ = _count(REPO_ROOT / TEST_DIRS[package])
         rows.append(
             {
-                "branch": branch,
+                "package": package,
                 "files": files,
                 "code_lines": code,
                 "commentary_lines": commentary,
@@ -91,7 +91,7 @@ def effort_table() -> pd.DataFrame:
         )
     frame = pd.DataFrame(rows)
     total = {
-        "branch": "total",
+        "package": "total",
         "files": frame["files"].sum(),
         "code_lines": frame["code_lines"].sum(),
         "commentary_lines": frame["commentary_lines"].sum(),

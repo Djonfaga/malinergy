@@ -8,7 +8,7 @@ make the model harder to check rather than more useful.
 
 Everything the model knows about the Malian system comes from the shared
 catalogue in ``simulation/core``, so this model and the power-flow studies in
-the sibling branches describe the same fleet rather than two similar ones.
+the sibling packages describe the same fleet rather than two similar ones.
 """
 
 __version__ = "0.1.0"

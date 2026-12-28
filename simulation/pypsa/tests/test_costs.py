@@ -8,6 +8,7 @@ heat rate inverted by mistake still produces a plausible-looking dollar figure.
 
 import pandas as pd
 import pytest
+
 from mali_pypsa.costs import (
     CONFIDENCE_LEVELS,
     REFERENCE_DIR,
@@ -58,9 +59,8 @@ def test_the_interchange_table_is_held_to_the_same_rule(tmp_path):
 
 def test_the_fuel_prices_follow_from_the_bills_of_the_utility():
     """Two years of bills and litres give two prices."""
-    from mali_pypsa.costs import FCFA_PER_USD, KG_PER_LITRE
-
     from mali_energy.calibration import fuel_prices_fcfa_per_litre
+    from mali_pypsa.costs import FCFA_PER_USD, KG_PER_LITRE
 
     prices, costs = fuel_prices_fcfa_per_litre(), load_costs()
     for fuel in ("diesel", "hfo"):

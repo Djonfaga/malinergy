@@ -119,8 +119,8 @@ def test_every_line_on_the_map_joins_two_stations(record):
 
 def test_effort_table_totals_add_up():
     frame = effort_table()
-    total = frame[frame["branch"] == "total"].iloc[0]
-    parts = frame[frame["branch"] != "total"]
+    total = frame[frame["package"] == "total"].iloc[0]
+    parts = frame[frame["package"] != "total"]
     assert total["code_lines"] == parts["code_lines"].sum()
     assert total["files"] == parts["files"].sum()
 

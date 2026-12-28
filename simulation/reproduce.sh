@@ -1,82 +1,64 @@
 #!/usr/bin/env bash
-# Reproduce every result in the repository, in the order they depend on.
+# Run every study again, in the order they depend on each other, then all tests.
 #
-# Run from the repository root on the sim/benchmark branch, which carries all
-# five environments. On a single-tool branch the missing steps are skipped.
+#   ./simulation/reproduce.sh            as published, about half an hour
+#   ./simulation/reproduce.sh --quick    coarser steps in time, for a fast check
 #
-#   ./simulation/reproduce.sh            full run, three-hour annual sampling
-#   ./simulation/reproduce.sh --quick    six-hour sampling, for a fast check
-#
-# PowerFactory and MATLAB are not invoked: both need licences. Their exports
-# are produced and verified, and the scripts that drive them are printed at the
-# end with the command to run them on a machine that has them.
+# PowerFactory and MATLAB need licences and are not started here. The last lines say
+# how to run them.
 
 set -euo pipefail
 
-STEP_HOURS=3
-[[ "${1:-}" == "--quick" ]] && STEP_HOURS=6
+YEAR_STEP=3     # hours between two load flows of the year
+COST_STEP=1     # hours per step of the cost model
+if [[ "${1:-}" == "--quick" ]]; then
+  YEAR_STEP=6
+  COST_STEP=3
+fi
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
+cd "$(dirname "${BASH_SOURCE[0]}")"
 
-have() { [[ -f "simulation/$1/pyproject.toml" ]]; }
 step() { printf '\n\033[1m== %s\033[0m\n' "$1"; }
 
-step "Canonical dataset"
-cd simulation/core
-mali-energy fetch || echo "  (some sources unreachable; committed snapshots will be used)"
-mali-energy validate
-mali-energy build
-mali-energy gaps | tail -3
-cd "$ROOT"
+step "Shared data"
+(cd core
+ mali-energy validate
+ mali-energy build
+ mali-energy gaps | tail -3)
 
-if have pandapower; then
-  step "pandapower: load flow, N-1, short circuit, annual run, hosting capacity"
-  (cd simulation/pandapower && mali-pandapower --studies all --step-hours "$STEP_HOURS")
-fi
+step "pandapower: load flows, outages, short circuits, the year, room for solar"
+(cd pandapower && mali-pandapower --studies all --step-hours "$YEAR_STEP")
+cp pandapower/results/shortcircuit_dry_peak.csv simscape/data/
 
-if have pandapipes; then
-  step "pandapipes: water supply, coupling, hydrogen"
-  (cd simulation/pandapipes && mali-pandapipes --studies all)
-fi
+step "pandapipes: water and hydrogen"
+(cd pandapipes && mali-pandapipes --studies all)
 
-if have openmodelica; then
-  step "OpenModelica: inertia, frequency response, mini-grid"
-  (cd simulation/openmodelica && mali-openmodelica --studies all)
-fi
+step "Modelica: frequency after a loss, village grid"
+(cd openmodelica && mali-openmodelica --studies all)
 
-if have simscape; then
-  step "Simscape Electrical: grid strength, converter limits, ride-through"
-  (cd simulation/simscape && mali-simscape --studies all)
-fi
+step "Inverters: strength of the grid, voltage dips"
+(cd simscape && mali-simscape --studies all)
 
-if have powerfactory; then
-  step "PowerFactory: export and verify"
-  (cd simulation/powerfactory && mali-powerfactory --output build)
-fi
+step "PowerFactory: write the file and check it"
+(cd powerfactory && mali-powerfactory --output build)
 
-if have benchmark; then
-  step "Benchmark: capability, effort, findings, comparison, figures"
-  (cd simulation/benchmark && mali-benchmark --sections all --step-hours "$STEP_HOURS")
-fi
+step "PyPSA: cost and missing fuel"
+(cd pypsa
+ mali-pypsa solve --figures --step-hours "$COST_STEP"
+ mali-pypsa shortage --step-hours "$COST_STEP"
+ mali-pypsa compare --step-hours "$COST_STEP"
+ mali-pypsa validate --step-hours "$COST_STEP")
+
+step "All results together"
+(cd benchmark && mali-benchmark --sections all --step-hours "$YEAR_STEP")
 
 step "Tests"
-paths=""
-for package in core pandapower pandapipes openmodelica simscape powerfactory benchmark; do
-  [[ -d "simulation/$package/tests" ]] && paths="$paths simulation/$package/tests"
-done
-pytest -q --import-mode=importlib $paths
+pytest -q --import-mode=importlib {core,pandapower,pandapipes,openmodelica,simscape,powerfactory,pypsa,benchmark}/tests
 
-step "Not run here"
+step "With a licence"
 cat <<'NOTE'
-  PowerFactory  import simulation/powerfactory/build/mali_dry_peak.dgs, then
-                run mali_powerfactory/scripts/run_loadflow.py from a ComPython
-                object, or: mali-powerfactory --run run_loadflow.py
-  MATLAB        matlab -batch "addpath('.'); mali.runStudies()" from
-                simulation/simscape/matlab
-  OpenModelica  omc simulation/openmodelica/modelica/run_dry_peak.mos
+  MATLAB        matlab -batch "addpath('simulation/simscape/matlab'); mali.runStudies()"
+  PowerFactory  simulation/powerfactory/docs/importing.md
 
-  With any of those present, re-run:
-      cd simulation/benchmark && mali-benchmark --sections compare
-  to add their columns to the numerical comparison.
+  Afterwards: cd simulation/benchmark && mali-benchmark --sections compare
 NOTE

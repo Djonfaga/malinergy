@@ -9,6 +9,7 @@ code actually catches a violation when one is introduced.
 
 import pandas as pd
 import pytest
+
 from mali_pypsa.dispatch import (
     DispatchResult,
     check_results,

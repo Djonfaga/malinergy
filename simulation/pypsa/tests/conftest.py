@@ -8,11 +8,11 @@ errors.
 """
 
 import pytest
+
+from mali_energy.grid import load_catalog
 from mali_pypsa.demand import snapshots
 from mali_pypsa.dispatch import solve
 from mali_pypsa.network import build_network
-
-from mali_energy.grid import load_catalog
 
 YEAR = 2024
 STEP_HOURS = 3

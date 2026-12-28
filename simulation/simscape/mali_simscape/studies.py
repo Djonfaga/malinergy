@@ -75,7 +75,7 @@ def bandwidth_study(
 ) -> pd.DataFrame:
     """Phase-locked loop bandwidth against stability at the weakest connection.
 
-    This is the design question the branch exists to answer. A bandwidth that
+    This is the design question the package exists to answer. A bandwidth that
     is perfectly stable at Segou will not necessarily be stable at Kita, and
     the difference is the network, not the inverter.
     """

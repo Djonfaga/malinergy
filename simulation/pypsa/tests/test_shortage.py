@@ -1,11 +1,11 @@
 """The year with fuel against the year as it was."""
 
 import pytest
+
+from mali_energy.calibration import key_figure, monthly_production_gwh
 from mali_pypsa.dispatch import check_results, monthly_balance
 from mali_pypsa.network import build_network
 from mali_pypsa.shortage import fuel_shortage
-
-from mali_energy.calibration import key_figure, monthly_production_gwh
 
 
 def test_the_engines_produce_what_they_produced(as_burnt):

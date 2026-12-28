@@ -1,14 +1,9 @@
 """Grid strength at the connection points of the Malian photovoltaic plants.
 
-This is the bridge between the steady-state branch and this one. The
-short-circuit levels computed to IEC 60909 in ``sim/pandapower`` decide whether
-a converter can be controlled at all: below a short-circuit ratio of about 3 a
-grid-following inverter's phase-locked loop and its current controller start to
-interact with the network impedance, and the design that works at Segou will
-oscillate at Kita.
-
-Nothing here is assumed. The ratios come from the fault levels of the same
-network the load flows use.
+The fault levels calculated by ``mali_pandapower`` decide how firmly a plant is held.
+Below a ratio of about 3 between fault level and plant size, the control of a
+grid-following inverter starts to react to the grid's own impedance and needs special
+care.
 """
 
 from __future__ import annotations

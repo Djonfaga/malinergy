@@ -9,6 +9,7 @@ from dataclasses import replace
 
 import pandas as pd
 import pytest
+
 from mali_pypsa.demand import snapshots
 from mali_pypsa.fleet import (
     OMVS_PLANTS,

@@ -72,6 +72,7 @@ The system cost includes unserved energy priced at the value of lost load, which
 
 ## Modelling notes
 
+- atlite is not installed; install the 'atlite' extra to use ERA5
 - resource is modelled, not measured: clear-sky geometry with the SoDa Linke turbidity climatology and a monthly cloud factor, validated against published irradiation for Mali
 - XC_CIV: import of up to 13 MW at $107/MWh (contracted basis; the line is rated 100 MW and the contracted exchange is 13 MW)
 - XC_SEN: bidirectional with no net exchange recorded, so no energy is offered on it in either direction. The shares of Senegal and Mauritania are withheld at the plants, once

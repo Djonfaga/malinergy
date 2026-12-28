@@ -168,7 +168,7 @@ def against_official_figures(result: DispatchResult) -> ValidationReport:
 
 
 def against_sibling_model(result: DispatchResult, *, step_hours: int = 6) -> dict:
-    """Compare with the chronological run in the pandapower branch.
+    """Compare with the chronological run in the pandapower package.
 
     Both models dispatch the same fleet against the same demand shape, by
     different means: a merit order followed by an AC load flow there, a linear
@@ -182,7 +182,7 @@ def against_sibling_model(result: DispatchResult, *, step_hours: int = 6) -> dic
         return {
             "status": "not run",
             "note": f"the pandapower package is not importable here ({error}). "
-                    "Check out sim/pandapower or sim/benchmark and re-run.",
+                    "Install simulation/pandapower and run this again.",
         }
 
     from mali_energy.config import BUILD_DIR

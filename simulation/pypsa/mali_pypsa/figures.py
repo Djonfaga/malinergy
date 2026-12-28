@@ -213,6 +213,7 @@ def validation_figure(result: DispatchResult, path: Path) -> Path:
             ha="center",
             fontsize=8,
         )
+    ax.margins(y=0.12)
     ax.set_xticks(list(positions))
     ax.set_xticklabels(frame["quantity"], fontsize=8)
     ax.set_ylabel("GWh")

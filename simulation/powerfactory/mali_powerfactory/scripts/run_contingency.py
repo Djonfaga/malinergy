@@ -2,7 +2,7 @@
 
 Uses the built-in contingency analysis rather than a scripted loop, because
 that is the point of the comparison: PowerFactory does in one object what the
-pandapower branch had to write out, including the post-fault actions and the
+pandapower package had to write out, including the post-fault actions and the
 accounting of demand isolated by an outage.
 """
 

@@ -1,4 +1,4 @@
-# Shared lint configuration for every simulation branch.
+# Shared lint configuration for every simulation package.
 #
 # The selected rules are the ones that catch real defects in scientific code:
 # unused imports and variables (usually the residue of a refactor that left a
@@ -28,4 +28,5 @@ ignore = [
 known-first-party = [
     "mali_energy", "mali_pandapower", "mali_pandapipes",
     "mali_openmodelica", "mali_simscape", "mali_powerfactory", "mali_benchmark",
+    "mali_pypsa",
 ]

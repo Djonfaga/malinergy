@@ -60,9 +60,12 @@ about 17 % of single months. Hydro and imports are inputs, so their agreement pr
 nothing. What the utility could not deliver in 2024 is its own estimate, and the
 demand here is built on it.
 
-## What could not be run here
+## What ran and what did not
 
-PowerFactory and MATLAB need licences, OpenModelica an installation. For OpenModelica
-and Simscape the same equations are written a second time in Python and those ran; for
-PowerFactory the exported file was compared with its source. A test makes sure that no
-number appears under a tool that did not run.
+- **pandapower, pandapipes, PyPSA:** run on every change.
+- **Modelica models:** compiled and run on every change with the small compiler rumoca,
+  and compared with the same equations in Python. OpenModelica itself was not available.
+- **Simscape Electrical:** run in MATLAB R2026a. Its results are kept in
+  `simscape/data/matlab` and compared with the Python version on every change.
+- **PowerFactory:** not run, for want of a licence. The file written for it is read back
+  and compared with its source.

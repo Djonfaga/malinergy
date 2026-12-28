@@ -2,6 +2,7 @@
 
 import pandas as pd
 import pytest
+
 from mali_pypsa.report import markdown_report, table, write_tables
 
 

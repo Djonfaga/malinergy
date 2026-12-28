@@ -1,5 +1,5 @@
 """The DGS export is the only thing that crosses into PowerFactory, so it is
-checked more carefully than anything else in this branch."""
+checked more carefully than anything else in this package."""
 
 import pytest
 

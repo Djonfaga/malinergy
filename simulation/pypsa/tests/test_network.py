@@ -9,6 +9,7 @@ priced below a diesel engine so the optimiser sheds load to save fuel.
 
 import pandas as pd
 import pytest
+
 from mali_pypsa.costs import VALUE_OF_LOST_LOAD_USD_PER_MWH, load_interchange_costs
 from mali_pypsa.network import BUS, CARRIERS, UNSERVED, build_network
 

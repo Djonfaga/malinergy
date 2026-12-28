@@ -9,6 +9,7 @@ quietly swapped one for the other would be unciteable.
 
 import pandas as pd
 import pytest
+
 from mali_pypsa.resource import (
     MALI_BOUNDS,
     PANEL,

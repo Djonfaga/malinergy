@@ -310,7 +310,7 @@ def build(
             min_q_mvar=-record["sn_mva"] * math.sin(math.acos(record["cos_phi"])) * 0.6,
             in_service=bool(record["in_service"]) and setpoint["p_mw"] > 0,
             slack=False,
-            # Machine data for IEC 60909 and for the dynamic branches.
+            # Machine data for IEC 60909 and for the dynamic models.
             vn_kv=net.bus.at[bus, "vn_kv"],
             xdss_pu=max(record["xdpp_pu"], 0.05),
             rdss_ohm=0.0015 * net.bus.at[bus, "vn_kv"] ** 2 / max(record["sn_mva"], 1.0),

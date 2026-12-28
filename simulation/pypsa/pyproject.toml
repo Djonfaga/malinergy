@@ -9,7 +9,7 @@ description = "Single-node PyPSA model of the Malian power system: EDM-SA fleet,
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Bourama DJONFGA", email = "bourama.phd@gmail.com" }]
+authors = [{ name = "Bourama Djonfaga", email = "bourama.phd@gmail.com" }]
 dependencies = [
     "mali-energy-core",
     "pypsa>=0.28",

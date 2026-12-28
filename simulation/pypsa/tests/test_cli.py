@@ -8,6 +8,7 @@ cover at a resolution where they mean something.
 import json
 
 import pytest
+
 from mali_pypsa.cli import main
 
 

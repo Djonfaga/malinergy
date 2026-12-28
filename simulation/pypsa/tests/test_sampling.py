@@ -8,6 +8,7 @@ it, solar energy at twelve-hourly sampling came out four fifths too high.
 import numpy as np
 import pandas as pd
 import pytest
+
 from mali_pypsa.sampling import downsample, resolves_day, step_hours
 
 INDEX = pd.date_range("2024-01-01", "2024-12-31 23:00", freq="h", tz="UTC")

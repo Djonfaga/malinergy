@@ -8,6 +8,7 @@ figure is understated by that fifth while the model still solves cleanly.
 """
 
 import pytest
+
 from mali_pypsa.demand import (
     build_demand,
     check_energy_balance,

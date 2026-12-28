@@ -226,7 +226,7 @@ Kita runs; the others are planned or under construction.
   compiled and run with rumoca 0.11.1; in 4 cases the two frequency curves are never more
   than 0.0003 Hz apart. OpenModelica itself was not available.
 - **Solar inverters.** The Simscape Electrical model ran in MATLAB R2026a and agrees with
-  the Python version in all 17 cases, including the one where the plant loses its hold on
+  the Python version in all 18 cases, including the one where the plant loses its hold on
   a weak grid.
 - **PowerFactory** was not run, for want of a licence. The network file written for it was
   read back and compared with its source.

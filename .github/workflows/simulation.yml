@@ -1,12 +1,8 @@
 name: simulation
 
-# Checks the simulation tools. The job looks for the tools that are present
-# instead of assuming a fixed layout, so it also works on a branch that carries
-# only some of them.
-
 on:
   push:
-    branches: [main, "sim/**"]
+    branches: [main]
     paths: ["simulation/**", ".github/workflows/simulation.yml"]
   pull_request:
     paths: ["simulation/**", ".github/workflows/simulation.yml"]
@@ -27,45 +23,30 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+          cache-dependency-path: simulation/*/pyproject.toml
 
-      - name: Install the packages present on this branch
+      - name: Install
         run: |
           python -m pip install --upgrade pip
+          # One after the other: pandapower and PyPSA ask for different versions of
+          # pandas and cannot be resolved in one step.
           for package in core pandapower pandapipes openmodelica simscape powerfactory pypsa benchmark; do
-            if [ -f "simulation/$package/pyproject.toml" ]; then
-              echo "installing simulation/$package"
-              pip install -e "simulation/$package"
-            fi
+            pip install -e "simulation/$package"
           done
-          # A fixed version: a newer one may bring new rules and fail old code.
-          pip install pytest pytest-xdist ruff==0.17.8
+          # rumoca compiles and runs the Modelica files. The version of ruff is fixed,
+          # because a newer one may bring new rules and fail old code.
+          pip install pytest pytest-xdist "rumoca>=0.11" ruff==0.17.8
 
-      - name: Lint
+      - name: Style
         run: ruff check --config simulation/ruff.toml simulation
 
-      - name: Build the canonical case
+      - name: Build the shared data
         working-directory: simulation/core
         run: |
-          # The committed snapshots make this work without network access; the
-          # connectors that need an open network degrade with a recorded note.
           mali-energy validate
           mali-energy build
 
       - name: Test
-        run: |
-          paths=""
-          for package in core pandapower pandapipes openmodelica simscape powerfactory pypsa benchmark; do
-            if [ -d "simulation/$package/tests" ]; then
-              paths="$paths simulation/$package/tests"
-            fi
-          done
-          echo "testing:$paths"
-          pytest -q -n auto --dist loadfile --import-mode=importlib $paths
-
-      - name: Report what could not be run here
-        if: always()
-        run: |
-          echo "PowerFactory and MATLAB need licences and OpenModelica needs an"
-          echo "installation, so those three are verified by their exports and by"
-          echo "second implementations rather than by execution. See"
-          echo "simulation/benchmark/README.md."
+        env:
+          OMP_NUM_THREADS: "1"
+        run: pytest -q -n auto --dist loadfile --import-mode=importlib simulation/*/tests

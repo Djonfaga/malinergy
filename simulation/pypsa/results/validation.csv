@@ -1,0 +1,5 @@
+quantity,model_gwh,reference_gwh,deviation_pct,basis,verdict,explanation
+solar,82.2,82.5,-0.4,"metered output of the Kita plant, 2024",consistent,"Computed from the sun and the plant's design. The resource describes a typical year, not the clouds of 2024."
+hydro,969.7,969.7,-0.0,metered in 2024,input,"The model is limited to what was delivered, so agreement confirms the bookkeeping and nothing else."
+import,111.6,111.4,0.2,metered in 2024,input,"The model is limited to what was delivered, so agreement confirms the bookkeeping and nothing else."
+thermal,2418.2,539.5,348.2,metered in 2024,shortage,"The model runs the engines as long as demand asks for them. The utility could not pay for the fuel, and the difference is what was missing."

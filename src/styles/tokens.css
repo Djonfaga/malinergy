@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+
+  --indigo-950: #0b1838;
+  --indigo-800: #1c3470;
+  --indigo-700: #24449b;
+  --ochre-900: #7a4d0e;
+  --ochre-800: #a36612;
+  --ochre-500: #f4b149;
+  --bone-100: #fbf8f2;
+  --bone-200: #f5efe1;
+  --bone-300: #e8e0ce;
+  --bone-400: #d8cdb4;
+  --ink-950: #14120b;
+  --ink-800: #3d392e;
+  --ink-600: #6b6452;
+  --ink-400: #9c9583;
+
+  --surface: var(--bone-100);
+  --rule: var(--bone-300);
+
+  /* Une couleur par source d'énergie, la même partout. Vérifiées ensemble pour les daltoniens. */
+  --hydro: #3b5bbf;
+  --thermal: #ad4935;
+  --imports: #2f9a72;
+  --solar: #c77c12;
+  /* Ce qui n'est pas une source d'énergie : argent, coupures, bilans. Gris pour le second plan. */
+  --measure: #8f3f74;
+  --context: #8a8371;
+  --previous: #bdb299;
+  --town: #6b6452;
+
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --gap-section: clamp(3rem, 7vw, 5rem);
+  --radius: 6px;
+}

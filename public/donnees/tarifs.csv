@@ -1,0 +1,14 @@
+﻿Compteur;Tarif;Location par mois, hors taxes (FCFA);Éclairage public par mois, Bamako (FCFA)
+2F 5A;social;176;320
+2F 10A;normal;540;592
+2F 15A;normal;688;881
+2F 20A;normal;972;1179
+2F 25A;normal;1215;1473
+2F 30A;normal;1566;1772
+2F 45A;normal;1769;2562
+2F 60A;normal;1890;3522
+4F 10A;normal;1566;1772
+4F 15A;normal;1769;2562
+4F 20A;normal;1890;3522
+4F 25A;normal;2985;4379
+4F 30A;normal;3160;5081

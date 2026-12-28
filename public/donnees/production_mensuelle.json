@@ -1,0 +1,161 @@
+{
+ "titre": "Production de 2024, mois par mois",
+ "resume": "Énergie produite et achetée par EDM-SA en 2024, par source, réseau et villes isolées réunis.",
+ "source": "edm-2024",
+ "pages": "94 à 96",
+ "colonnes": [
+  {
+   "cle": "mois",
+   "titre": "Mois"
+  },
+  {
+   "cle": "hydraulique_gwh",
+   "titre": "Hydraulique",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "thermique_gwh",
+   "titre": "Thermique",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "importations_gwh",
+   "titre": "Importations",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "solaire_gwh",
+   "titre": "Solaire",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "total_gwh",
+   "titre": "Total",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "dont_reseau_gwh",
+   "titre": "Dont réseau interconnecté",
+   "unite": "GWh",
+   "decimales": 1
+  }
+ ],
+ "notes": [
+  "Les douze mois redonnent les totaux annuels imprimés dans le rapport."
+ ],
+ "lignes": [
+  {
+   "mois": "janvier",
+   "hydraulique_gwh": 83.01,
+   "thermique_gwh": 61.26,
+   "importations_gwh": 9.19,
+   "solaire_gwh": 7.23,
+   "total_gwh": 160.68,
+   "dont_reseau_gwh": 150.32
+  },
+  {
+   "mois": "février",
+   "hydraulique_gwh": 67.41,
+   "thermique_gwh": 51.45,
+   "importations_gwh": 9.18,
+   "solaire_gwh": 7.68,
+   "total_gwh": 135.71,
+   "dont_reseau_gwh": 125.83
+  },
+  {
+   "mois": "mars",
+   "hydraulique_gwh": 68.53,
+   "thermique_gwh": 104.47,
+   "importations_gwh": 9.26,
+   "solaire_gwh": 7.93,
+   "total_gwh": 190.18,
+   "dont_reseau_gwh": 175.41
+  },
+  {
+   "mois": "avril",
+   "hydraulique_gwh": 74.01,
+   "thermique_gwh": 96.44,
+   "importations_gwh": 8.87,
+   "solaire_gwh": 7.35,
+   "total_gwh": 186.67,
+   "dont_reseau_gwh": 172.3
+  },
+  {
+   "mois": "mai",
+   "hydraulique_gwh": 71.9,
+   "thermique_gwh": 70.92,
+   "importations_gwh": 8.81,
+   "solaire_gwh": 7.24,
+   "total_gwh": 158.87,
+   "dont_reseau_gwh": 145.81
+  },
+  {
+   "mois": "juin",
+   "hydraulique_gwh": 64.59,
+   "thermique_gwh": 60.75,
+   "importations_gwh": 9.13,
+   "solaire_gwh": 6.58,
+   "total_gwh": 141.04,
+   "dont_reseau_gwh": 128.02
+  },
+  {
+   "mois": "juillet",
+   "hydraulique_gwh": 68.25,
+   "thermique_gwh": 52.5,
+   "importations_gwh": 8.79,
+   "solaire_gwh": 5.67,
+   "total_gwh": 135.21,
+   "dont_reseau_gwh": 122.87
+  },
+  {
+   "mois": "août",
+   "hydraulique_gwh": 91.17,
+   "thermique_gwh": 43.11,
+   "importations_gwh": 9.65,
+   "solaire_gwh": 5.88,
+   "total_gwh": 149.82,
+   "dont_reseau_gwh": 138.08
+  },
+  {
+   "mois": "septembre",
+   "hydraulique_gwh": 86.14,
+   "thermique_gwh": 38.77,
+   "importations_gwh": 9.85,
+   "solaire_gwh": 6.0,
+   "total_gwh": 140.77,
+   "dont_reseau_gwh": 129.81
+  },
+  {
+   "mois": "octobre",
+   "hydraulique_gwh": 111.64,
+   "thermique_gwh": 31.13,
+   "importations_gwh": 9.74,
+   "solaire_gwh": 6.84,
+   "total_gwh": 159.36,
+   "dont_reseau_gwh": 148.41
+  },
+  {
+   "mois": "novembre",
+   "hydraulique_gwh": 99.55,
+   "thermique_gwh": 30.34,
+   "importations_gwh": 9.36,
+   "solaire_gwh": 7.17,
+   "total_gwh": 146.43,
+   "dont_reseau_gwh": 137.14
+  },
+  {
+   "mois": "décembre",
+   "hydraulique_gwh": 83.52,
+   "thermique_gwh": 37.95,
+   "importations_gwh": 9.55,
+   "solaire_gwh": 6.96,
+   "total_gwh": 137.98,
+   "dont_reseau_gwh": 129.13
+  }
+ ]
+}

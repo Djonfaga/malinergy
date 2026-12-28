@@ -1,0 +1,135 @@
+{
+ "titre": "Les sources concordent-elles ?",
+ "resume": "La même grandeur, lue à deux endroits.",
+ "source": null,
+ "pages": null,
+ "colonnes": [
+  {
+   "cle": "grandeur",
+   "titre": "Grandeur"
+  },
+  {
+   "cle": "annee",
+   "titre": "Année"
+  },
+  {
+   "cle": "unite",
+   "titre": "Unité"
+  },
+  {
+   "cle": "valeur_a",
+   "titre": "Première valeur"
+  },
+  {
+   "cle": "source_a",
+   "titre": "Selon"
+  },
+  {
+   "cle": "page_a",
+   "titre": "Page"
+  },
+  {
+   "cle": "valeur_b",
+   "titre": "Seconde valeur"
+  },
+  {
+   "cle": "source_b",
+   "titre": "Selon"
+  },
+  {
+   "cle": "commentaire",
+   "titre": "Remarque"
+  }
+ ],
+ "notes": [],
+ "lignes": [
+  {
+   "grandeur": "Pertes entre la centrale et la facture",
+   "annee": 2019,
+   "unite": "%",
+   "valeur_a": 22.8,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 22.8,
+   "source_b": "banque-mondiale-2021",
+   "commentaire": null
+  },
+  {
+   "grandeur": "Pointe du réseau",
+   "annee": 2019,
+   "unite": "MW",
+   "valeur_a": 395.9,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 395.9,
+   "source_b": "banque-mondiale-2021",
+   "commentaire": null
+  },
+  {
+   "grandeur": "Prix moyen de vente",
+   "annee": 2018,
+   "unite": "FCFA/kWh",
+   "valeur_a": 100.5,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 100.5,
+   "source_b": "bvg-2021",
+   "commentaire": "L’audit couvre 2016 à septembre 2019 et ne date pas ce prix."
+  },
+  {
+   "grandeur": "Prix moyen de vente",
+   "annee": 2019,
+   "unite": "FCFA/kWh",
+   "valeur_a": 96.86,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 90.0,
+   "source_b": "ministre-2021",
+   "commentaire": "Le ministre cite une enquête de 2019, en chiffres ronds."
+  },
+  {
+   "grandeur": "Capitaux propres à la fin de l’année",
+   "annee": 2024,
+   "unite": "milliards FCFA",
+   "valeur_a": -488.1,
+   "source_a": "edm-2024",
+   "page_a": "64",
+   "valeur_b": -482.0,
+   "source_b": "fmi-2025",
+   "commentaire": null
+  },
+  {
+   "grandeur": "Dette bancaire restructurée",
+   "annee": 2024,
+   "unite": "milliards FCFA",
+   "valeur_a": 241.0,
+   "source_a": "edm-2024",
+   "page_a": "19, 76",
+   "valeur_b": 261.0,
+   "source_b": "fmi-2025",
+   "commentaire": "EDM-SA date l’accord d’avril 2024, le FMI de mars."
+  },
+  {
+   "grandeur": "Part de l’hydraulique dans la production",
+   "annee": 2017,
+   "unite": "%",
+   "valeur_a": 54.3,
+   "source_a": "edm-2024",
+   "page_a": "149",
+   "valeur_b": 30.0,
+   "source_b": "fmi-2025",
+   "commentaire": "Le FMI écrit « moins de 30 % » en 2017. Dans les chiffres d’EDM-SA, cette part n’approche 30 % qu’à partir de 2019."
+  },
+  {
+   "grandeur": "Accès à l’électricité",
+   "annee": 2019,
+   "unite": "% de la population",
+   "valeur_a": 47.9,
+   "source_a": "banque-mondiale",
+   "page_a": null,
+   "valeur_b": 49.0,
+   "source_b": "banque-mondiale-2021",
+   "commentaire": "Deux publications de la même institution."
+  }
+ ]
+}

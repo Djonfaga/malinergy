@@ -1,0 +1,2 @@
+thermal_needed_gwh,thermal_produced_gwh,missing_at_the_plants_gwh,missing_at_the_meters_gwh,extra_diesel_million_litres,extra_heavy_fuel_million_litres,extra_running_cost_billion_fcfa,extra_sales_billion_fcfa,price_fcfa_per_kwh,running_cost_fcfa_per_kwh_sold
+2418.0,540.0,1879.0,1524.0,21.0,370.0,231.0,153.0,100.13,152.0

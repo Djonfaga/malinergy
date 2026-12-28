@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mali-pypsa"
+version = "0.1.0"
+description = "Single-node PyPSA model of the Malian power system: EDM-SA fleet, annual demand, least-cost dispatch"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Bourama Djonfaga", email = "bourama.phd@gmail.com" }]
+dependencies = [
+    "mali-energy-core",
+    # From 1.3 on PyPSA asks for pandas 3, which pandapower cannot use yet.
+    "pypsa>=0.28,<1.3",
+    "highspy>=1.7",
+    "numpy>=1.26",
+    "pandas>=2.3,<3",
+    "xarray>=2023.1",
+]
+
+[project.optional-dependencies]
+# atlite pulls geopandas, rasterio and dask. The model runs without it, on the
+# documented fallback resource; installing it enables the ERA5 workflow.
+atlite = ["atlite>=0.2.12", "cdsapi>=0.7"]
+plots = ["matplotlib>=3.8"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mali-pypsa = "mali_pypsa.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mali_pypsa*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

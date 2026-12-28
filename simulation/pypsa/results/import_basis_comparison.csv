@@ -1,0 +1,3 @@
+import_basis,unserved_gwh,unserved_pct,snapshot_hours_with_unserved,operating_cost_musd,average_cost_usd_per_mwh,co2_kt,thermal_gwh,hydro_gwh,import_gwh,solar_gwh
+contracted,0.0,0.0,0,503.83,140.67,1505.6,2418.2,969.7,111.6,82.2
+capacity,0.0,0.0,0,425.36,118.76,1026.1,1651.4,969.7,878.4,82.2

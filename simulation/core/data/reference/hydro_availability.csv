@@ -1,0 +1,61 @@
+plant,month,availability,source,confidence,note
+GEN_MANANTALI,1,0.6176,edm-sa-2024,measured,47.8 GWh in January 2024
+GEN_MANANTALI,2,0.5225,edm-sa-2024,measured,37.8 GWh in February 2024
+GEN_MANANTALI,3,0.4978,edm-sa-2024,measured,38.5 GWh in March 2024
+GEN_MANANTALI,4,0.5111,edm-sa-2024,measured,38.3 GWh in April 2024
+GEN_MANANTALI,5,0.4679,edm-sa-2024,measured,36.2 GWh in May 2024
+GEN_MANANTALI,6,0.3462,edm-sa-2024,measured,25.9 GWh in June 2024
+GEN_MANANTALI,7,0.2291,edm-sa-2024,measured,17.7 GWh in July 2024
+GEN_MANANTALI,8,0.2742,edm-sa-2024,measured,21.2 GWh in August 2024
+GEN_MANANTALI,9,0.2663,edm-sa-2024,measured,19.9 GWh in September 2024
+GEN_MANANTALI,10,0.5752,edm-sa-2024,measured,44.5 GWh in October 2024
+GEN_MANANTALI,11,0.6276,edm-sa-2024,measured,47.0 GWh in November 2024
+GEN_MANANTALI,12,0.5422,edm-sa-2024,measured,42.0 GWh in December 2024
+GEN_GOUINA,1,0.3511,edm-sa-2024,measured,12.4 GWh in January 2024
+GEN_GOUINA,2,0.3228,edm-sa-2024,measured,10.7 GWh in February 2024
+GEN_GOUINA,3,0.3331,edm-sa-2024,measured,11.8 GWh in March 2024
+GEN_GOUINA,4,0.3563,edm-sa-2024,measured,12.2 GWh in April 2024
+GEN_GOUINA,5,0.349,edm-sa-2024,measured,12.4 GWh in May 2024
+GEN_GOUINA,6,0.4499,edm-sa-2024,measured,15.4 GWh in June 2024
+GEN_GOUINA,7,0.8158,edm-sa-2024,measured,28.9 GWh in July 2024
+GEN_GOUINA,8,0.9806,edm-sa-2024,measured,34.7 GWh in August 2024
+GEN_GOUINA,9,0.9676,edm-sa-2024,measured,33.2 GWh in September 2024
+GEN_GOUINA,10,0.9344,edm-sa-2024,measured,33.1 GWh in October 2024
+GEN_GOUINA,11,0.6002,edm-sa-2024,measured,20.6 GWh in November 2024
+GEN_GOUINA,12,0.4387,edm-sa-2024,measured,15.5 GWh in December 2024
+GEN_FELOU,1,0.4512,edm-sa-2024,measured,9.1 GWh in January 2024
+GEN_FELOU,2,0.4342,edm-sa-2024,measured,8.2 GWh in February 2024
+GEN_FELOU,3,0.4294,edm-sa-2024,measured,8.6 GWh in March 2024
+GEN_FELOU,4,0.4475,edm-sa-2024,measured,8.7 GWh in April 2024
+GEN_FELOU,5,0.4406,edm-sa-2024,measured,8.9 GWh in May 2024
+GEN_FELOU,6,0.5452,edm-sa-2024,measured,10.6 GWh in June 2024
+GEN_FELOU,7,0.5636,edm-sa-2024,measured,11.3 GWh in July 2024
+GEN_FELOU,8,0.9001,edm-sa-2024,measured,18.1 GWh in August 2024
+GEN_FELOU,9,0.8738,edm-sa-2024,measured,17.0 GWh in September 2024
+GEN_FELOU,10,0.8112,edm-sa-2024,measured,16.3 GWh in October 2024
+GEN_FELOU,11,0.7761,edm-sa-2024,measured,15.1 GWh in November 2024
+GEN_FELOU,12,0.5643,edm-sa-2024,measured,11.3 GWh in December 2024
+GEN_SELINGUE,1,0.3924,edm-sa-2024,measured,13.7 GWh in January 2024
+GEN_SELINGUE,2,0.3282,edm-sa-2024,measured,10.7 GWh in February 2024
+GEN_SELINGUE,3,0.274,edm-sa-2024,measured,9.6 GWh in March 2024
+GEN_SELINGUE,4,0.438,edm-sa-2024,measured,14.8 GWh in April 2024
+GEN_SELINGUE,5,0.4141,edm-sa-2024,measured,14.5 GWh in May 2024
+GEN_SELINGUE,6,0.3737,edm-sa-2024,measured,12.6 GWh in June 2024
+GEN_SELINGUE,7,0.2947,edm-sa-2024,measured,10.3 GWh in July 2024
+GEN_SELINGUE,8,0.4903,edm-sa-2024,measured,17.1 GWh in August 2024
+GEN_SELINGUE,9,0.4744,edm-sa-2024,measured,16.1 GWh in September 2024
+GEN_SELINGUE,10,0.5077,edm-sa-2024,measured,17.8 GWh in October 2024
+GEN_SELINGUE,11,0.4994,edm-sa-2024,measured,16.9 GWh in November 2024
+GEN_SELINGUE,12,0.4202,edm-sa-2024,measured,14.7 GWh in December 2024
+GEN_SOTUBA,1,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,2,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,3,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,4,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,5,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,6,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,7,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,8,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,9,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,10,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,11,0.0,edm-sa-2024,measured,No production from 2020 to 2024
+GEN_SOTUBA,12,0.0,edm-sa-2024,measured,No production from 2020 to 2024

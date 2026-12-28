@@ -1,0 +1,340 @@
+{
+ "titre": "Les villes du réseau interconnecté",
+ "resume": "Clients en 2024 et électricité vendue par ville, basse et moyenne tension réunies.",
+ "source": "edm-2024",
+ "pages": "8, 88, 131, 132",
+ "colonnes": [
+  {
+   "cle": "ville",
+   "titre": "Ville"
+  },
+  {
+   "cle": "clients",
+   "titre": "Clients en 2024"
+  },
+  {
+   "cle": "ventes_2020_gwh",
+   "titre": "Ventes 2020",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "ventes_2021_gwh",
+   "titre": "Ventes 2021",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "ventes_2022_gwh",
+   "titre": "Ventes 2022",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "ventes_2023_gwh",
+   "titre": "Ventes 2023",
+   "unite": "GWh",
+   "decimales": 1
+  },
+  {
+   "cle": "ventes_2024_gwh",
+   "titre": "Ventes 2024",
+   "unite": "GWh",
+   "decimales": 1
+  }
+ ],
+ "notes": [
+  "Bamako réunit ses huit agences et les clients moyenne tension de l’agence centrale.",
+  "Bougouni, Kangaba et Ouéléssébougou ont été raccordés au réseau entre 2021 et 2023 ; leurs ventes d’avant sont dans les villes isolées. Un zéro ne veut donc pas dire que la ville était sans courant."
+ ],
+ "lignes": [
+  {
+   "ville": "Bamako",
+   "clients": 633856,
+   "ventes_2020_gwh": 1388.1,
+   "ventes_2021_gwh": 1516.3,
+   "ventes_2022_gwh": 1556.5,
+   "ventes_2023_gwh": 1586.6,
+   "ventes_2024_gwh": 957.5
+  },
+  {
+   "ville": "Kati",
+   "clients": 25907,
+   "ventes_2020_gwh": 77.0,
+   "ventes_2021_gwh": 84.4,
+   "ventes_2022_gwh": 80.9,
+   "ventes_2023_gwh": 101.5,
+   "ventes_2024_gwh": 74.5
+  },
+  {
+   "ville": "Ségou",
+   "clients": 29721,
+   "ventes_2020_gwh": 74.3,
+   "ventes_2021_gwh": 69.2,
+   "ventes_2022_gwh": 67.8,
+   "ventes_2023_gwh": 71.9,
+   "ventes_2024_gwh": 55.9
+  },
+  {
+   "ville": "Kayes",
+   "clients": 26810,
+   "ventes_2020_gwh": 49.1,
+   "ventes_2021_gwh": 69.0,
+   "ventes_2022_gwh": 68.9,
+   "ventes_2023_gwh": 72.9,
+   "ventes_2024_gwh": 54.8
+  },
+  {
+   "ville": "Sikasso",
+   "clients": 22106,
+   "ventes_2020_gwh": 50.8,
+   "ventes_2021_gwh": 50.6,
+   "ventes_2022_gwh": 52.9,
+   "ventes_2023_gwh": 51.1,
+   "ventes_2024_gwh": 45.9
+  },
+  {
+   "ville": "Koutiala",
+   "clients": 15545,
+   "ventes_2020_gwh": 46.4,
+   "ventes_2021_gwh": 46.0,
+   "ventes_2022_gwh": 45.7,
+   "ventes_2023_gwh": 38.7,
+   "ventes_2024_gwh": 33.7
+  },
+  {
+   "ville": "Koulikoro",
+   "clients": 6990,
+   "ventes_2020_gwh": 46.2,
+   "ventes_2021_gwh": 47.5,
+   "ventes_2022_gwh": 48.0,
+   "ventes_2023_gwh": 42.3,
+   "ventes_2024_gwh": 27.7
+  },
+  {
+   "ville": "Kita",
+   "clients": 8225,
+   "ventes_2020_gwh": 18.2,
+   "ventes_2021_gwh": 20.3,
+   "ventes_2022_gwh": 19.2,
+   "ventes_2023_gwh": 19.7,
+   "ventes_2024_gwh": 16.8
+  },
+  {
+   "ville": "Bougouni",
+   "clients": 7405,
+   "ventes_2020_gwh": 0.0,
+   "ventes_2021_gwh": 0.0,
+   "ventes_2022_gwh": 0.0,
+   "ventes_2023_gwh": 12.8,
+   "ventes_2024_gwh": 14.3
+  },
+  {
+   "ville": "Niono",
+   "clients": 7960,
+   "ventes_2020_gwh": 9.9,
+   "ventes_2021_gwh": 10.3,
+   "ventes_2022_gwh": 10.1,
+   "ventes_2023_gwh": 11.2,
+   "ventes_2024_gwh": 10.6
+  },
+  {
+   "ville": "Sélingué",
+   "clients": 3090,
+   "ventes_2020_gwh": 6.5,
+   "ventes_2021_gwh": 6.7,
+   "ventes_2022_gwh": 7.3,
+   "ventes_2023_gwh": 8.3,
+   "ventes_2024_gwh": 8.3
+  },
+  {
+   "ville": "Fana",
+   "clients": 4283,
+   "ventes_2020_gwh": 7.4,
+   "ventes_2021_gwh": 7.8,
+   "ventes_2022_gwh": 8.8,
+   "ventes_2023_gwh": 9.1,
+   "ventes_2024_gwh": 7.5
+  },
+  {
+   "ville": "Mahina",
+   "clients": 1551,
+   "ventes_2020_gwh": 6.0,
+   "ventes_2021_gwh": 6.9,
+   "ventes_2022_gwh": 6.8,
+   "ventes_2023_gwh": 7.0,
+   "ventes_2024_gwh": 6.7
+  },
+  {
+   "ville": "Markala",
+   "clients": 3399,
+   "ventes_2020_gwh": 6.5,
+   "ventes_2021_gwh": 6.7,
+   "ventes_2022_gwh": 6.8,
+   "ventes_2023_gwh": 6.5,
+   "ventes_2024_gwh": 6.3
+  },
+  {
+   "ville": "Yanfolila",
+   "clients": 2743,
+   "ventes_2020_gwh": 4.1,
+   "ventes_2021_gwh": 4.4,
+   "ventes_2022_gwh": 4.8,
+   "ventes_2023_gwh": 5.4,
+   "ventes_2024_gwh": 5.7
+  },
+  {
+   "ville": "Dioïla",
+   "clients": 1576,
+   "ventes_2020_gwh": 6.4,
+   "ventes_2021_gwh": 6.3,
+   "ventes_2022_gwh": 7.3,
+   "ventes_2023_gwh": 5.9,
+   "ventes_2024_gwh": 4.8
+  },
+  {
+   "ville": "Kangaba",
+   "clients": 1660,
+   "ventes_2020_gwh": 0.0,
+   "ventes_2021_gwh": 0.0,
+   "ventes_2022_gwh": 3.9,
+   "ventes_2023_gwh": 4.1,
+   "ventes_2024_gwh": 4.8
+  },
+  {
+   "ville": "Kalana",
+   "clients": 1678,
+   "ventes_2020_gwh": 3.3,
+   "ventes_2021_gwh": 3.6,
+   "ventes_2022_gwh": 3.6,
+   "ventes_2023_gwh": 4.1,
+   "ventes_2024_gwh": 4.6
+  },
+  {
+   "ville": "Ouéléssébougou",
+   "clients": 1519,
+   "ventes_2020_gwh": 0.0,
+   "ventes_2021_gwh": 3.3,
+   "ventes_2022_gwh": 3.2,
+   "ventes_2023_gwh": 4.0,
+   "ventes_2024_gwh": 4.6
+  },
+  {
+   "ville": "Banankoroni",
+   "clients": 3145,
+   "ventes_2020_gwh": 2.2,
+   "ventes_2021_gwh": 2.6,
+   "ventes_2022_gwh": 3.3,
+   "ventes_2023_gwh": 4.1,
+   "ventes_2024_gwh": 4.0
+  },
+  {
+   "ville": "Baguineda",
+   "clients": 5560,
+   "ventes_2020_gwh": 4.3,
+   "ventes_2021_gwh": 5.3,
+   "ventes_2022_gwh": 6.4,
+   "ventes_2023_gwh": 7.8,
+   "ventes_2024_gwh": 3.9
+  },
+  {
+   "ville": "Sanankoroba",
+   "clients": 1893,
+   "ventes_2020_gwh": 2.3,
+   "ventes_2021_gwh": 5.8,
+   "ventes_2022_gwh": 5.9,
+   "ventes_2023_gwh": 6.8,
+   "ventes_2024_gwh": 3.8
+  },
+  {
+   "ville": "Manantali",
+   "clients": 1730,
+   "ventes_2020_gwh": 1.6,
+   "ventes_2021_gwh": 1.5,
+   "ventes_2022_gwh": 1.7,
+   "ventes_2023_gwh": 2.1,
+   "ventes_2024_gwh": 2.0
+  },
+  {
+   "ville": "Séribala",
+   "clients": 1343,
+   "ventes_2020_gwh": 1.1,
+   "ventes_2021_gwh": 1.1,
+   "ventes_2022_gwh": 1.2,
+   "ventes_2023_gwh": 1.5,
+   "ventes_2024_gwh": 1.6
+  },
+  {
+   "ville": "Baraouéli",
+   "clients": 1326,
+   "ventes_2020_gwh": 1.4,
+   "ventes_2021_gwh": 1.5,
+   "ventes_2022_gwh": 1.6,
+   "ventes_2023_gwh": 1.8,
+   "ventes_2024_gwh": 1.5
+  },
+  {
+   "ville": "Konobougou",
+   "clients": 1274,
+   "ventes_2020_gwh": 1.4,
+   "ventes_2021_gwh": 1.5,
+   "ventes_2022_gwh": 1.5,
+   "ventes_2023_gwh": 1.7,
+   "ventes_2024_gwh": 1.4
+  },
+  {
+   "ville": "Dioro",
+   "clients": 716,
+   "ventes_2020_gwh": 0.8,
+   "ventes_2021_gwh": 1.0,
+   "ventes_2022_gwh": 1.0,
+   "ventes_2023_gwh": 1.2,
+   "ventes_2024_gwh": 1.4
+  },
+  {
+   "ville": "Dougabougou",
+   "clients": 983,
+   "ventes_2020_gwh": 0.7,
+   "ventes_2021_gwh": 0.7,
+   "ventes_2022_gwh": 0.8,
+   "ventes_2023_gwh": 1.0,
+   "ventes_2024_gwh": 1.1
+  },
+  {
+   "ville": "Sansanding",
+   "clients": 987,
+   "ventes_2020_gwh": 0.8,
+   "ventes_2021_gwh": 0.8,
+   "ventes_2022_gwh": 0.9,
+   "ventes_2023_gwh": 0.9,
+   "ventes_2024_gwh": 1.0
+  },
+  {
+   "ville": "Tienfala",
+   "clients": 1119,
+   "ventes_2020_gwh": 0.9,
+   "ventes_2021_gwh": 1.0,
+   "ventes_2022_gwh": 1.2,
+   "ventes_2023_gwh": 1.5,
+   "ventes_2024_gwh": 0.8
+  },
+  {
+   "ville": "Dio",
+   "clients": 467,
+   "ventes_2020_gwh": 0.4,
+   "ventes_2021_gwh": 0.4,
+   "ventes_2022_gwh": 0.5,
+   "ventes_2023_gwh": 0.7,
+   "ventes_2024_gwh": 0.7
+  },
+  {
+   "ville": "Kambila",
+   "clients": 747,
+   "ventes_2020_gwh": 0.4,
+   "ventes_2021_gwh": 0.5,
+   "ventes_2022_gwh": 0.6,
+   "ventes_2023_gwh": 0.8,
+   "ventes_2024_gwh": 0.5
+  }
+ ]
+}

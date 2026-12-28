@@ -1,0 +1,39 @@
+{
+  "titre": "Vingt-six ans en dates",
+  "resume": "Les moments qui ont fait le secteur d’aujourd’hui.",
+  "source": null,
+  "pages": null,
+  "colonnes": [
+    {"cle": "annee", "titre": "Année"},
+    {"cle": "date", "titre": "Date"},
+    {"cle": "titre", "titre": "Événement"},
+    {"cle": "texte", "titre": "Ce qui s’est passé"},
+    {"cle": "source", "titre": "Source"},
+    {"cle": "page", "titre": "Page"}
+  ],
+  "notes": [],
+  "lignes": [
+    {"annee": 2000, "date": "15 mars 2000", "titre": "Un régulateur", "texte": "Une ordonnance crée la Commission de régulation de l’électricité et de l’eau.", "source": "loi-cree-2000", "page": "24"},
+    {"annee": 2000, "date": "20 décembre 2000", "titre": "EDM privatisée", "texte": "La société passe au groupement formé par SAUR (groupe Bouygues) et IPS (groupe Aga Khan).", "source": "akdn-2005", "page": null},
+    {"annee": 2002, "date": "1er janvier 2002", "titre": "Le régulateur relève les prix", "texte": "Hausse moyenne de 4,5 %. La première tranche du tarif normal passe à 128 FCFA par kilowattheure ; elle est à 109 aujourd’hui.", "source": "tarifs-2002", "page": "47"},
+    {"annee": 2002, "date": "2002", "titre": "Manantali produit", "texte": "Les 200 MW de la centrale entrent en exploitation ; 52 % de l’énergie revient au Mali.", "source": "sogem-2017", "page": null},
+    {"annee": 2003, "date": "21 mai 2003", "titre": "Une agence pour les villages", "texte": "La loi crée l’AMADER, chargée de l’électrification rurale.", "source": "loi-amader-2003", "page": "4"},
+    {"annee": 2005, "date": "14 octobre 2005", "titre": "L’État revient", "texte": "Bouygues vend ses 39 %. L’État monte à 66 % du capital, IPS à 34 %.", "source": "akdn-2005", "page": null},
+    {"annee": 2012, "date": "2012", "titre": "La Côte d’Ivoire au bout du fil", "texte": "Le premier contrat d’achat porte sur 30 MW. Il montera à 100 MW en 2019, puis retombera à 10 MW en 2024.", "source": "edm-2024", "page": "12, 148, 149"},
+    {"annee": 2013, "date": "2013", "titre": "Félou", "texte": "La deuxième centrale du fleuve Sénégal ajoute 60 MW.", "source": "sogem-2017", "page": null},
+    {"annee": 2018, "date": "31 mars 2018", "titre": "100 % État", "texte": "L’État malien devient l’unique actionnaire d’EDM-SA.", "source": "edm-2024", "page": "22"},
+    {"annee": 2020, "date": "Avril 2020", "titre": "Le premier grand solaire", "texte": "Kita livre ses premiers kilowattheures : 61 GWh la première année, 82,5 GWh en 2024.", "source": "wikipedia-kita", "page": null},
+    {"annee": 2022, "date": "2022", "titre": "Gouina", "texte": "Le troisième barrage de l’OMVS entre dans le bilan : 188 GWh pour le Mali dès la première année.", "source": "edm-2024", "page": "92"},
+    {"annee": 2023, "date": "2023", "titre": "Une centrale de plus, moins de carburant", "texte": "Sirakoro démarre avec 100 MW. La société perd 180 milliards de FCFA dans l’année.", "source": "edm-2024", "page": "13, 92"},
+    {"annee": 2023, "date": "Milieu de 2023", "titre": "Les coupures s’installent", "texte": "Selon le FMI, les délestages se généralisent. En 2024 ils durent dix à seize heures par jour.", "source": "fmi-2025", "page": "41, 42"},
+    {"annee": 2024, "date": "3 février 2024", "titre": "Le soir le plus chargé", "texte": "La pointe atteint 385,67 MW à 22 h, contre 474,91 MW en 2023 : le réseau ne sert plus ce qu’on lui demande.", "source": "edm-2024", "page": "35"},
+    {"annee": 2024, "date": "Avril 2024", "titre": "La dette étalée", "texte": "241 milliards de FCFA de dette bancaire sont répartis sur dix ans, avec une année de répit.", "source": "edm-2024", "page": "19, 76"},
+    {"annee": 2024, "date": "24 mai 2024", "titre": "200 MWc promis à Sanankoroba", "texte": "Le chantier est lancé pour douze mois. Aucune mise en service n’est confirmée depuis.", "source": "sanankoroba-2024", "page": null},
+    {"annee": 2024, "date": "1er juin 2024", "titre": "Tiakadougou-Dialakoro, troisième chantier", "texte": "Après Sanankoroba et Safo, une troisième première pierre en deux semaines : 100 MWc confiés à AMEA Power.", "source": "tiakadougou-2024", "page": null},
+    {"annee": 2025, "date": "25 avril 2025", "titre": "Manantali réclame son dû", "texte": "La SOGEM écrit qu’EDM-SA lui doit plus de 94 millions de dollars.", "source": "sogem-dette-2025", "page": null},
+    {"annee": 2025, "date": "12 novembre 2025", "titre": "La boucle Nord financée", "texte": "La BAD approuve 68,26 millions de dollars pour une ligne 225 kV au nord de Bamako.", "source": "bad-boucle-nord-2025", "page": null},
+    {"annee": 2026, "date": "9 janvier 2026", "titre": "Deux à cinq heures par jour", "texte": "RFI rapporte que la pénurie de carburant laisse Bamako presque sans courant.", "source": "rfi-2026", "page": null},
+    {"annee": 2026, "date": "28 avril 2026", "titre": "Vers la Mauritanie", "texte": "Nouakchott lance le tronçon mauritanien de l’interconnexion avec le Mali.", "source": "mauritanie-mali-2026", "page": null},
+    {"annee": 2026, "date": "24 décembre 2026", "titre": "Safo repoussée", "texte": "La première phase obtient dix mois de plus : 34 mois au lieu de 24.", "source": "safo-2026", "page": null}
+  ]
+}

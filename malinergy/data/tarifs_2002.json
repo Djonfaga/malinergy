@@ -1,0 +1,26 @@
+{
+  "titre": "Les prix de 2002 et ceux d’aujourd’hui",
+  "resume": "Le kilowattheure en basse tension, tranche par tranche, en janvier 2002 et en décembre 2026.",
+  "source": "tarifs-2002",
+  "pages": "47",
+  "colonnes": [
+    {"cle": "tarif", "titre": "Tarif"},
+    {"cle": "tranche", "titre": "Tranche du mois"},
+    {"cle": "prix_2002_fcfa", "titre": "Janvier 2002", "unite": "FCFA par kWh, hors taxes"},
+    {"cle": "prix_2026_fcfa", "titre": "Décembre 2026", "unite": "FCFA par kWh, hors taxes"},
+    {"cle": "ecart_pct", "titre": "Écart", "unite": "%", "decimales": 1}
+  ],
+  "notes": [
+    "Les prix de 2002 viennent de la directive du régulateur, ceux de 2026 du simulateur d’EDM-SA.",
+    "Ce sont les francs de chaque époque, sans correction de la hausse du coût de la vie.",
+    "Les tranches, la TVA de 18 % et l’exonération des cent premiers kilowattheures du compteur 2 fils, 5 ampères étaient déjà les mêmes. Une redevance de régulation de 0,6 FCFA par kilowattheure s’ajoutait au tarif normal."
+  ],
+  "lignes": [
+    {"tarif": "social", "tranche": "de 1 à 50 kWh", "prix_2002_fcfa": 67, "prix_2026_fcfa": 59, "ecart_pct": -11.9},
+    {"tarif": "social", "tranche": "de 51 à 100 kWh", "prix_2002_fcfa": 103, "prix_2026_fcfa": 94, "ecart_pct": -8.7},
+    {"tarif": "social", "tranche": "de 101 à 200 kWh", "prix_2002_fcfa": 103, "prix_2026_fcfa": 109, "ecart_pct": 5.8},
+    {"tarif": "social", "tranche": "au-delà de 200 kWh", "prix_2002_fcfa": 121, "prix_2026_fcfa": 130, "ecart_pct": 7.4},
+    {"tarif": "normal", "tranche": "de 1 à 200 kWh", "prix_2002_fcfa": 128, "prix_2026_fcfa": 109, "ecart_pct": -14.8},
+    {"tarif": "normal", "tranche": "au-delà de 200 kWh", "prix_2002_fcfa": 149, "prix_2026_fcfa": 130, "ecart_pct": -12.8}
+  ]
+}

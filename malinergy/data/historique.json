@@ -1,0 +1,52 @@
+{
+  "titre": "Vingt ans de chiffres d’EDM-SA, 2004-2024",
+  "resume": "Production, ventes, clients, prix et résultat de la société, année par année.",
+  "source": "edm-2024",
+  "pages": "12, 13, 148, 149",
+  "colonnes": [
+    {"cle": "annee", "titre": "Année"},
+    {"cle": "pointe_mw", "titre": "Pointe du réseau interconnecté", "unite": "MW", "decimales": 1},
+    {"cle": "production_gwh", "titre": "Production et achats", "unite": "GWh", "decimales": 1},
+    {"cle": "hydraulique_gwh", "titre": "Hydraulique", "unite": "GWh", "decimales": 1},
+    {"cle": "autres_gwh", "titre": "Autres sources (thermique, importations, solaire)", "unite": "GWh", "decimales": 1},
+    {"cle": "thermique_gwh", "titre": "Thermique", "unite": "GWh", "decimales": 1},
+    {"cle": "importations_gwh", "titre": "Importations", "unite": "GWh", "decimales": 1},
+    {"cle": "solaire_gwh", "titre": "Solaire", "unite": "GWh", "decimales": 1},
+    {"cle": "ventes_gwh", "titre": "Ventes", "unite": "GWh", "decimales": 1},
+    {"cle": "clients", "titre": "Clients"},
+    {"cle": "rendement_pct", "titre": "Ventes / production", "unite": "%", "decimales": 1},
+    {"cle": "chiffre_affaires_mds", "titre": "Ventes d’électricité", "unite": "milliards FCFA", "decimales": 1},
+    {"cle": "resultat_net_mds", "titre": "Résultat net", "unite": "milliards FCFA", "decimales": 1},
+    {"cle": "prix_moyen_fcfa", "titre": "Prix moyen de vente hors taxes", "unite": "FCFA/kWh", "decimales": 2},
+    {"cle": "cout_revient_fcfa", "titre": "Coût de revient", "unite": "FCFA/kWh", "decimales": 2},
+    {"cle": "cout_production_fcfa", "titre": "Coût de production", "unite": "FCFA/kWh", "decimales": 2}
+  ],
+  "notes": [
+    "Rendement : valeur imprimée par EDM-SA. Jusqu’en 2017, elle dépasse de 0,1 à 1,5 point ce que donnent les ventes et la production de la même page ; les pertes citées sur le site partent des ventes et de la production.",
+    "Jusqu’en 2017, le rapport compte les importations de Côte d’Ivoire dans le thermique ; en 2018 et 2019, ses lignes par source sont incomplètes. Le détail par source n’est donc donné qu’à partir de 2020.",
+    "Le thermique de 2020 à 2024 contient l’énergie achetée en Côte d’Ivoire pour Kadiolo et Zégoua (9,8 GWh en 2024)."
+  ],
+  "lignes": [
+    {"annee": 2004, "pointe_mw": 110.7, "production_gwh": 631.1, "hydraulique_gwh": 526.2, "autres_gwh": 104.9, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 464.2, "clients": 131029, "rendement_pct": 73.6, "chiffre_affaires_mds": 47.7, "resultat_net_mds": 0.0, "prix_moyen_fcfa": 86.05, "cout_revient_fcfa": 117.2, "cout_production_fcfa": 115.0},
+    {"annee": 2005, "pointe_mw": 123.4, "production_gwh": 720.8, "hydraulique_gwh": 582.7, "autres_gwh": 138.0, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 541.1, "clients": 145479, "rendement_pct": 75.1, "chiffre_affaires_mds": 49.9, "resultat_net_mds": 0.0, "prix_moyen_fcfa": 85.92, "cout_revient_fcfa": 105.0, "cout_production_fcfa": 101.3},
+    {"annee": 2006, "pointe_mw": 132.7, "production_gwh": 804.8, "hydraulique_gwh": 643.5, "autres_gwh": 161.4, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 616.2, "clients": 160201, "rendement_pct": 76.57, "chiffre_affaires_mds": 56.1, "resultat_net_mds": -2.4, "prix_moyen_fcfa": 86.2, "cout_revient_fcfa": 106.6, "cout_production_fcfa": 105.0},
+    {"annee": 2007, "pointe_mw": 144.8, "production_gwh": 865.6, "hydraulique_gwh": 668.2, "autres_gwh": 197.4, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 662.5, "clients": 174152, "rendement_pct": 76.5, "chiffre_affaires_mds": 60.6, "resultat_net_mds": -0.9, "prix_moyen_fcfa": 86.95, "cout_revient_fcfa": 119.7, "cout_production_fcfa": 90.0},
+    {"annee": 2008, "pointe_mw": 153.6, "production_gwh": 942.5, "hydraulique_gwh": 559.3, "autres_gwh": 383.2, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 726.6, "clients": 188363, "rendement_pct": 77.5, "chiffre_affaires_mds": 67.7, "resultat_net_mds": -6.5, "prix_moyen_fcfa": 87.33, "cout_revient_fcfa": 108.35, "cout_production_fcfa": 91.0},
+    {"annee": 2009, "pointe_mw": 168.5, "production_gwh": 1002.9, "hydraulique_gwh": 665.5, "autres_gwh": 337.3, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 784.9, "clients": 201539, "rendement_pct": 78.6, "chiffre_affaires_mds": 72.1, "resultat_net_mds": -4.1, "prix_moyen_fcfa": 87.8, "cout_revient_fcfa": 104.2, "cout_production_fcfa": 94.5},
+    {"annee": 2010, "pointe_mw": 182.4, "production_gwh": 1096.8, "hydraulique_gwh": 679.4, "autres_gwh": 417.4, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 862.1, "clients": 215814, "rendement_pct": 79.0, "chiffre_affaires_mds": 80.7, "resultat_net_mds": -0.4, "prix_moyen_fcfa": 90.8, "cout_revient_fcfa": 110.05, "cout_production_fcfa": 99.6},
+    {"annee": 2011, "pointe_mw": 198.7, "production_gwh": 1212.8, "hydraulique_gwh": 695.0, "autres_gwh": 517.8, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 945.9, "clients": 234844, "rendement_pct": 79.0, "chiffre_affaires_mds": 91.5, "resultat_net_mds": -0.0, "prix_moyen_fcfa": 90.3, "cout_revient_fcfa": 126.4, "cout_production_fcfa": 101.2},
+    {"annee": 2012, "pointe_mw": 211.8, "production_gwh": 1298.8, "hydraulique_gwh": 727.0, "autres_gwh": 571.8, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1040.1, "clients": 261008, "rendement_pct": 80.41, "chiffre_affaires_mds": 99.7, "resultat_net_mds": -18.0, "prix_moyen_fcfa": 91.48, "cout_revient_fcfa": 131.4, "cout_production_fcfa": 104.3},
+    {"annee": 2013, "pointe_mw": 245.8, "production_gwh": 1402.0, "hydraulique_gwh": 959.4, "autres_gwh": 442.6, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1093.5, "clients": 313621, "rendement_pct": 78.7, "chiffre_affaires_mds": 108.5, "resultat_net_mds": 17.5, "prix_moyen_fcfa": 95.87, "cout_revient_fcfa": 140.8, "cout_production_fcfa": 109.8},
+    {"annee": 2014, "pointe_mw": 247.8, "production_gwh": 1573.9, "hydraulique_gwh": 997.1, "autres_gwh": 576.7, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1213.9, "clients": 346978, "rendement_pct": 77.9, "chiffre_affaires_mds": 124.9, "resultat_net_mds": 0.5, "prix_moyen_fcfa": 97.4, "cout_revient_fcfa": 147.3, "cout_production_fcfa": 113.6},
+    {"annee": 2015, "pointe_mw": 274.0, "production_gwh": 1712.0, "hydraulique_gwh": 1012.4, "autres_gwh": 699.6, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1345.8, "clients": 400690, "rendement_pct": 78.63, "chiffre_affaires_mds": 139.1, "resultat_net_mds": -13.1, "prix_moyen_fcfa": 98.3, "cout_revient_fcfa": 132.15, "cout_production_fcfa": 103.89},
+    {"annee": 2016, "pointe_mw": 299.3, "production_gwh": 1905.2, "hydraulique_gwh": 1102.4, "autres_gwh": 802.9, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1488.9, "clients": 462761, "rendement_pct": 79.68, "chiffre_affaires_mds": 153.7, "resultat_net_mds": -23.6, "prix_moyen_fcfa": 96.97, "cout_revient_fcfa": 130.33, "cout_production_fcfa": 101.85},
+    {"annee": 2017, "pointe_mw": 338.4, "production_gwh": 2081.5, "hydraulique_gwh": 1130.0, "autres_gwh": 951.5, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1651.2, "clients": 515759, "rendement_pct": 80.82, "chiffre_affaires_mds": 167.9, "resultat_net_mds": -22.1, "prix_moyen_fcfa": 96.5, "cout_revient_fcfa": 128.1, "cout_production_fcfa": 101.62},
+    {"annee": 2018, "pointe_mw": 353.3, "production_gwh": 2219.7, "hydraulique_gwh": 1197.2, "autres_gwh": 1022.5, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1730.9, "clients": 569324, "rendement_pct": 78.0, "chiffre_affaires_mds": 182.3, "resultat_net_mds": -66.0, "prix_moyen_fcfa": 100.5, "cout_revient_fcfa": 132.8, "cout_production_fcfa": 103.6},
+    {"annee": 2019, "pointe_mw": 395.9, "production_gwh": 2412.6, "hydraulique_gwh": 762.5, "autres_gwh": 1650.1, "thermique_gwh": null, "importations_gwh": null, "solaire_gwh": null, "ventes_gwh": 1861.5, "clients": 627682, "rendement_pct": 77.2, "chiffre_affaires_mds": 194.1, "resultat_net_mds": -44.9, "prix_moyen_fcfa": 96.86, "cout_revient_fcfa": 164.05, "cout_production_fcfa": 126.48},
+    {"annee": 2020, "pointe_mw": 408.7, "production_gwh": 2595.2, "hydraulique_gwh": 782.4, "autres_gwh": 1812.8, "thermique_gwh": 990.0, "importations_gwh": 761.8, "solaire_gwh": 61.0, "ventes_gwh": 1976.2, "clients": 684237, "rendement_pct": 76.1, "chiffre_affaires_mds": 199.6, "resultat_net_mds": -75.1, "prix_moyen_fcfa": 101.01, "cout_revient_fcfa": 162.7, "cout_production_fcfa": 103.0},
+    {"annee": 2021, "pointe_mw": 414.3, "production_gwh": 2809.7, "hydraulique_gwh": 721.0, "autres_gwh": 2088.7, "thermique_gwh": 1605.3, "importations_gwh": 401.9, "solaire_gwh": 81.5, "ventes_gwh": 2149.8, "clients": 749025, "rendement_pct": 76.4, "chiffre_affaires_mds": 214.5, "resultat_net_mds": -55.0, "prix_moyen_fcfa": 99.78, "cout_revient_fcfa": 158.0, "cout_production_fcfa": 120.0},
+    {"annee": 2022, "pointe_mw": 443.6, "production_gwh": 2887.3, "hydraulique_gwh": 888.2, "autres_gwh": 1999.1, "thermique_gwh": 1431.4, "importations_gwh": 488.5, "solaire_gwh": 79.2, "ventes_gwh": 2190.9, "clients": 829034, "rendement_pct": 75.88, "chiffre_affaires_mds": 230.7, "resultat_net_mds": -209.6, "prix_moyen_fcfa": 103.26, "cout_revient_fcfa": 219.4, "cout_production_fcfa": 168.4},
+    {"annee": 2023, "pointe_mw": 474.9, "production_gwh": 2837.9, "hydraulique_gwh": 968.9, "autres_gwh": 1869.0, "thermique_gwh": 1533.9, "importations_gwh": 255.0, "solaire_gwh": 80.1, "ventes_gwh": 2241.1, "clients": 906903, "rendement_pct": 78.97, "chiffre_affaires_mds": 242.4, "resultat_net_mds": -180.1, "prix_moyen_fcfa": 106.21, "cout_revient_fcfa": 222.5, "cout_production_fcfa": 159.6},
+    {"annee": 2024, "pointe_mw": 385.7, "production_gwh": 1842.7, "hydraulique_gwh": 969.7, "autres_gwh": 873.0, "thermique_gwh": 679.1, "importations_gwh": 111.4, "solaire_gwh": 82.5, "ventes_gwh": 1474.0, "clients": 915282, "rendement_pct": 79.99, "chiffre_affaires_mds": 148.9, "resultat_net_mds": -62.2, "prix_moyen_fcfa": 100.13, "cout_revient_fcfa": 198.0, "cout_production_fcfa": 155.0}
+  ]
+}

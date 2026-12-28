@@ -1,0 +1,60 @@
+{
+  "titre": "Les prix de l’électricité en basse tension",
+  "resume": "Tranches, location du compteur, redevance d’éclairage public et taxes, compteur par compteur.",
+  "source": "edm-simulateur",
+  "pages": null,
+  "tva_pct": 18,
+  "tranches": {"social": [{"jusqua_kwh": 50, "prix": 59, "tva": false}, {"jusqua_kwh": 100, "prix": 94, "tva": false}, {"jusqua_kwh": 200, "prix": 109, "tva": true}, {"jusqua_kwh": null, "prix": 130, "tva": true}], "normal": [{"jusqua_kwh": 200, "prix": 109, "tva": true}, {"jusqua_kwh": null, "prix": 130, "tva": true}]},
+  "eclairage_autres_villes": {"compteur": "2F 10A", "prix": {"Gao": 953, "Kayes": 695, "Mopti": 607, "Kadiolo": 540}},
+  "notes": [
+    "Prix hors taxes par kilowattheure, location et redevance par mois.",
+    "La TVA de 18 % porte sur la location du compteur et sur les kilowattheures, sauf les cent premiers du compteur social (2 fils, 5 ampères).",
+    "La redevance d’éclairage public ne dépend pas de la consommation. Elle change d’une ville à l’autre ; les valeurs du tableau sont celles de Bamako.",
+    "La moyenne tension (ateliers, usines, hôtels) a ses propres tarifs, que le simulateur ne donne pas. Son prix moyen était de 97,32 FCFA par kilowattheure en 2024."
+  ],
+  "colonnes": [
+    {"cle": "compteur", "titre": "Compteur"},
+    {"cle": "tarif", "titre": "Tarif"},
+    {"cle": "location_fcfa", "titre": "Location par mois, hors taxes", "unite": "FCFA"},
+    {"cle": "eclairage_fcfa", "titre": "Éclairage public par mois, Bamako", "unite": "FCFA"}
+  ],
+  "cas_verifies": [
+    {"compteur": "2F 5A", "ville": "Bamako", "kwh": 40, "ht": 2856, "taxes": 32, "ttc": 2888},
+    {"compteur": "2F 5A", "ville": "Bamako", "kwh": 120, "ht": 10326, "taxes": 424, "ttc": 10750},
+    {"compteur": "2F 5A", "ville": "Bamako", "kwh": 250, "ht": 25546, "taxes": 3164, "ttc": 28710},
+    {"compteur": "2F 5A", "ville": "Bamako", "kwh": 500, "ht": 58046, "taxes": 9014, "ttc": 67060},
+    {"compteur": "2F 10A", "ville": "Bamako", "kwh": 40, "ht": 5492, "taxes": 882, "ttc": 6374},
+    {"compteur": "2F 10A", "ville": "Bamako", "kwh": 250, "ht": 29432, "taxes": 5191, "ttc": 34623},
+    {"compteur": "2F 10A", "ville": "Bamako", "kwh": 500, "ht": 61932, "taxes": 11041, "ttc": 72973},
+    {"compteur": "2F 15A", "ville": "Bamako", "kwh": 500, "ht": 62369, "taxes": 11068, "ttc": 73437},
+    {"compteur": "2F 20A", "ville": "Bamako", "kwh": 500, "ht": 62951, "taxes": 11119, "ttc": 74070},
+    {"compteur": "2F 25A", "ville": "Bamako", "kwh": 500, "ht": 63488, "taxes": 11163, "ttc": 74651},
+    {"compteur": "2F 30A", "ville": "Bamako", "kwh": 500, "ht": 64138, "taxes": 11226, "ttc": 75364},
+    {"compteur": "4F 10A", "ville": "Bamako", "kwh": 500, "ht": 64138, "taxes": 11226, "ttc": 75364},
+    {"compteur": "2F 45A", "ville": "Bamako", "kwh": 500, "ht": 65131, "taxes": 11262, "ttc": 76393},
+    {"compteur": "4F 15A", "ville": "Bamako", "kwh": 500, "ht": 65131, "taxes": 11262, "ttc": 76393},
+    {"compteur": "2F 60A", "ville": "Bamako", "kwh": 500, "ht": 66212, "taxes": 11284, "ttc": 77496},
+    {"compteur": "4F 20A", "ville": "Bamako", "kwh": 500, "ht": 66212, "taxes": 11284, "ttc": 77496},
+    {"compteur": "4F 25A", "ville": "Bamako", "kwh": 500, "ht": 68164, "taxes": 11481, "ttc": 79645},
+    {"compteur": "4F 30A", "ville": "Bamako", "kwh": 500, "ht": 69041, "taxes": 11513, "ttc": 80554},
+    {"compteur": "2F 10A", "ville": "Gao", "kwh": 250, "ht": null, "taxes": null, "ttc": 34984},
+    {"compteur": "2F 10A", "ville": "Kayes", "kwh": 250, "ht": null, "taxes": null, "ttc": 34726},
+    {"compteur": "2F 10A", "ville": "Mopti", "kwh": 250, "ht": null, "taxes": null, "ttc": 34638},
+    {"compteur": "2F 10A", "ville": "Kadiolo", "kwh": 250, "ht": null, "taxes": null, "ttc": 34571}
+  ],
+  "lignes": [
+    {"compteur": "2F 5A", "tarif": "social", "location_fcfa": 176, "eclairage_fcfa": 320},
+    {"compteur": "2F 10A", "tarif": "normal", "location_fcfa": 540, "eclairage_fcfa": 592},
+    {"compteur": "2F 15A", "tarif": "normal", "location_fcfa": 688, "eclairage_fcfa": 881},
+    {"compteur": "2F 20A", "tarif": "normal", "location_fcfa": 972, "eclairage_fcfa": 1179},
+    {"compteur": "2F 25A", "tarif": "normal", "location_fcfa": 1215, "eclairage_fcfa": 1473},
+    {"compteur": "2F 30A", "tarif": "normal", "location_fcfa": 1566, "eclairage_fcfa": 1772},
+    {"compteur": "2F 45A", "tarif": "normal", "location_fcfa": 1769, "eclairage_fcfa": 2562},
+    {"compteur": "2F 60A", "tarif": "normal", "location_fcfa": 1890, "eclairage_fcfa": 3522},
+    {"compteur": "4F 10A", "tarif": "normal", "location_fcfa": 1566, "eclairage_fcfa": 1772},
+    {"compteur": "4F 15A", "tarif": "normal", "location_fcfa": 1769, "eclairage_fcfa": 2562},
+    {"compteur": "4F 20A", "tarif": "normal", "location_fcfa": 1890, "eclairage_fcfa": 3522},
+    {"compteur": "4F 25A", "tarif": "normal", "location_fcfa": 2985, "eclairage_fcfa": 4379},
+    {"compteur": "4F 30A", "tarif": "normal", "location_fcfa": 3160, "eclairage_fcfa": 5081}
+  ]
+}

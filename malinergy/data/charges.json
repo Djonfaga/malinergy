@@ -1,0 +1,28 @@
+{
+  "titre": "Où va l’argent d’EDM-SA",
+  "resume": "Les charges de la société en 2023 et 2024, en milliards de francs CFA.",
+  "source": "edm-2024",
+  "pages": "72 à 76",
+  "colonnes": [
+    {"cle": "poste", "titre": "Poste"},
+    {"cle": "montant_2023_mds", "titre": "2023", "unite": "milliards FCFA", "decimales": 1},
+    {"cle": "montant_2024_mds", "titre": "2024", "unite": "milliards FCFA", "decimales": 1},
+    {"cle": "page", "titre": "Page"}
+  ],
+  "notes": [
+    "Les postes additionnés dépassent les produits de 2024 (231,2 milliards, subvention comprise) de 61,1 milliards. Le résultat publié est une perte de 62,2 milliards ; le rapport n’explique pas cet écart d’un milliard.",
+    "Divisées par les ventes, ces charges donnent 198,3 FCFA par kilowattheure en 2024 et 222,2 en 2023, à quelques dixièmes du coût de revient imprimé (198,0 et 222,5)."
+  ],
+  "lignes": [
+    {"poste": "Combustible des centrales", "montant_2023_mds": 246.9, "montant_2024_mds": 110.2, "page": "72"},
+    {"poste": "Achats d’électricité", "montant_2023_mds": 92.0, "montant_2024_mds": 74.1, "page": "72"},
+    {"poste": "Amortissements et provisions", "montant_2023_mds": 42.2, "montant_2024_mds": 36.6, "page": "75"},
+    {"poste": "Personnel", "montant_2023_mds": 31.3, "montant_2024_mds": 27.8, "page": "74, 75"},
+    {"poste": "Autres achats (pièces, matériel de réseau, lubrifiants…)", "montant_2023_mds": 36.8, "montant_2024_mds": 14.8, "page": "72"},
+    {"poste": "Services extérieurs", "montant_2023_mds": 14.6, "montant_2024_mds": 10.9, "page": "73"},
+    {"poste": "Charges financières", "montant_2023_mds": 20.6, "montant_2024_mds": 10.5, "page": "76"},
+    {"poste": "Autres charges", "montant_2023_mds": 4.6, "montant_2024_mds": 2.9, "page": "74"},
+    {"poste": "Impôts et taxes", "montant_2023_mds": 8.7, "montant_2024_mds": 4.4, "page": "74, 76"},
+    {"poste": "Transports", "montant_2023_mds": 0.1, "montant_2024_mds": 0.1, "page": "73"}
+  ]
+}

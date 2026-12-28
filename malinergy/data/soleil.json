@@ -1,0 +1,34 @@
+{
+  "titre": "Le soleil, ville par ville",
+  "resume": "Rayonnement moyen reçu par un mètre carré horizontal, moyenne de 2001 à 2025.",
+  "source": "nasa-power",
+  "pages": null,
+  "colonnes": [
+    {"cle": "ville", "titre": "Ville"},
+    {"cle": "latitude", "titre": "Latitude", "unite": "°", "decimales": 2},
+    {"cle": "longitude", "titre": "Longitude", "unite": "°", "decimales": 2},
+    {"cle": "soleil_moyen", "titre": "Moyenne de l’année", "unite": "kWh/m² par jour", "decimales": 2},
+    {"cle": "mois_le_plus_faible", "titre": "Mois le plus faible"},
+    {"cle": "soleil_min", "titre": "Ce mois-là", "unite": "kWh/m² par jour", "decimales": 2},
+    {"cle": "mois_le_plus_fort", "titre": "Mois le plus fort"},
+    {"cle": "soleil_max", "titre": "Ce mois-là", "unite": "kWh/m² par jour", "decimales": 2},
+    {"cle": "temperature", "titre": "Température moyenne", "unite": "°C", "decimales": 1}
+  ],
+  "notes": [
+    "Valeurs calculées par satellite sur un quadrillage d’environ 100 km : elles situent une ville par rapport à une autre, elles ne remplacent pas une mesure au sol."
+  ],
+  "lignes": [
+    {"ville": "Kidal", "latitude": 18.44, "longitude": 1.41, "soleil_moyen": 6.35, "mois_le_plus_faible": "décembre", "soleil_min": 5.05, "mois_le_plus_fort": "avril", "soleil_max": 7.24, "temperature": 28.9},
+    {"ville": "Tombouctou", "latitude": 16.77, "longitude": -3.01, "soleil_moyen": 6.33, "mois_le_plus_faible": "décembre", "soleil_min": 5.26, "mois_le_plus_fort": "avril", "soleil_max": 7.14, "temperature": 28.7},
+    {"ville": "Gao", "latitude": 16.27, "longitude": -0.04, "soleil_moyen": 6.33, "mois_le_plus_faible": "décembre", "soleil_min": 5.28, "mois_le_plus_fort": "avril", "soleil_max": 7.09, "temperature": 29.6},
+    {"ville": "Ménaka", "latitude": 15.92, "longitude": 2.4, "soleil_moyen": 6.31, "mois_le_plus_faible": "décembre", "soleil_min": 5.46, "mois_le_plus_fort": "avril", "soleil_max": 7.01, "temperature": 29.3},
+    {"ville": "Taoudénit", "latitude": 22.68, "longitude": -3.98, "soleil_moyen": 6.21, "mois_le_plus_faible": "décembre", "soleil_min": 4.49, "mois_le_plus_fort": "juin", "soleil_max": 7.45, "temperature": 28.4},
+    {"ville": "Kayes", "latitude": 14.45, "longitude": -11.44, "soleil_moyen": 6.0, "mois_le_plus_faible": "décembre", "soleil_min": 5.25, "mois_le_plus_fort": "avril", "soleil_max": 7.0, "temperature": 29.1},
+    {"ville": "Mopti", "latitude": 14.5, "longitude": -4.2, "soleil_moyen": 5.98, "mois_le_plus_faible": "décembre", "soleil_min": 5.33, "mois_le_plus_fort": "avril", "soleil_max": 6.59, "temperature": 28.7},
+    {"ville": "Ségou", "latitude": 13.43, "longitude": -6.26, "soleil_moyen": 5.96, "mois_le_plus_faible": "décembre", "soleil_min": 5.43, "mois_le_plus_fort": "avril", "soleil_max": 6.61, "temperature": 27.9},
+    {"ville": "Bamako", "latitude": 12.65, "longitude": -8.0, "soleil_moyen": 5.87, "mois_le_plus_faible": "août", "soleil_min": 5.34, "mois_le_plus_fort": "avril", "soleil_max": 6.46, "temperature": 27.7},
+    {"ville": "Kita", "latitude": 13.03, "longitude": -9.52, "soleil_moyen": 5.87, "mois_le_plus_faible": "décembre", "soleil_min": 5.33, "mois_le_plus_fort": "avril", "soleil_max": 6.73, "temperature": 27.7},
+    {"ville": "Koulikoro", "latitude": 12.86, "longitude": -7.56, "soleil_moyen": 5.87, "mois_le_plus_faible": "août", "soleil_min": 5.34, "mois_le_plus_fort": "avril", "soleil_max": 6.46, "temperature": 27.7},
+    {"ville": "Sikasso", "latitude": 11.32, "longitude": -5.67, "soleil_moyen": 5.79, "mois_le_plus_faible": "août", "soleil_min": 5.2, "mois_le_plus_fort": "mars", "soleil_max": 6.24, "temperature": 27.2}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "titre": "Les grands projets du réseau",
+  "resume": "Avancement déclaré par EDM-SA à la fin de 2024, complété par ce qui a été annoncé depuis.",
+  "source": "edm-2024",
+  "pages": "47, 48",
+  "colonnes": [
+    {"cle": "projet", "titre": "Projet"},
+    {"cle": "type", "titre": "Type"},
+    {"cle": "contenu", "titre": "Contenu"},
+    {"cle": "avancement_fin_2024_pct", "titre": "Avancement fin 2024", "unite": "%", "decimales": 1},
+    {"cle": "precision", "titre": "Précision"},
+    {"cle": "depuis", "titre": "Depuis"},
+    {"cle": "source_depuis", "titre": "Source de la nouvelle"},
+    {"cle": "source", "titre": "Source"},
+    {"cle": "page", "titre": "Page"}
+  ],
+  "notes": [
+    "L’avancement est celui que déclare EDM-SA. Pour la ligne de Bougouni, c’est celui des lignes, le plus avancé des trois lots étant celui des postes."
+  ],
+  "lignes": [
+    {"projet": "Ligne Sikasso-Bougouni-Sanankoroba-Bamako", "type": "ligne", "contenu": "225 kV, double terne. Le tronçon Sikasso-Bougouni est en service depuis 2023.", "avancement_fin_2024_pct": 95.0, "precision": "Lignes 95,0 %, postes 96,7 %, distribution 77,9 %.", "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "45, 48"},
+    {"projet": "Interconnexion Guinée-Mali", "type": "ligne", "contenu": "225 kV, 127 km de Sanankoroba à la frontière et 80 localités électrifiées.", "avancement_fin_2024_pct": 55.0, "precision": null, "depuis": "Le 10 décembre 2025, la BAD ajoute 25,79 millions de dollars pour la partie guinéenne ; exécution prévue jusqu’en décembre 2028.", "source_depuis": "bad-guinee-mali-2025", "source": "edm-2024", "page": "47"},
+    {"projet": "Boucle Nord de Bamako", "type": "ligne", "contenu": "225 kV entre Kodialani et Dialakorobougou, postes nouveaux à Safo et Kénié, 600 MW de capacité.", "avancement_fin_2024_pct": null, "precision": null, "depuis": "Coût de 190 millions de dollars. Financement approuvé par la BAD le 12 novembre 2025, puis par le Conseil national de transition en 2026 ; travaux attendus au troisième trimestre 2026, projet jusqu’en décembre 2030.", "source_depuis": "bad-boucle-nord-2025", "source": "boucle-nord-2026", "page": null},
+    {"projet": "Yelen Sira", "type": "ligne", "contenu": "225 kV Darsalam-Lafia-Kodialani, quatre postes et 19 000 branchements, avec la Banque mondiale.", "avancement_fin_2024_pct": 0.0, "precision": null, "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "48"},
+    {"projet": "Interconnexion Mauritanie-Mali", "type": "ligne", "contenu": "225 kV côté mauritanien, de Kiffa à Aioun.", "avancement_fin_2024_pct": null, "precision": null, "depuis": "Lancée à Nouakchott le 28 avril 2026, 135 millions de dollars.", "source_depuis": "mauritanie-mali-2026", "source": "mauritanie-mali-2026", "page": null},
+    {"projet": "Projet régional d’accès à l’électricité", "type": "réseau", "contenu": "2 000 km de lignes 30 kV, 68 000 foyers et 80 MWh de batteries au poste de Sirakoro.", "avancement_fin_2024_pct": 18.0, "precision": null, "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "47"},
+    {"projet": "Projet d’amélioration du secteur (PASEM)", "type": "réseau", "contenu": "Transport, distribution et redressement d’EDM-SA, avec la Banque mondiale.", "avancement_fin_2024_pct": 34.4, "precision": null, "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "48"},
+    {"projet": "Renforcement du réseau d’EDM-SA", "type": "réseau", "contenu": "Condensateurs dans dix postes, câbles souterrains, fibre optique.", "avancement_fin_2024_pct": 93.7, "precision": null, "depuis": "12,2 milliards de FCFA mobilisés avec la BOAD, dont 8,4 km de câbles 30 kV et les postes de Lafia et Sirakoro.", "source_depuis": "boad-2026", "source": "edm-2024", "page": "48"},
+    {"projet": "Centrale de Sirakoro (BID 100)", "type": "centrale", "contenu": "Huit groupes de 14 MW au fioul lourd et une ligne 150 kV vers Balingué.", "avancement_fin_2024_pct": 99.9, "precision": "En service : 227 GWh en 2024.", "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "21, 48"},
+    {"projet": "Sotuba 2", "type": "centrale", "contenu": "Deux turbines hydrauliques de 3,5 MW.", "avancement_fin_2024_pct": 66.4, "precision": null, "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "47"},
+    {"projet": "Réhabilitation de Sélingué et Sotuba", "type": "centrale", "contenu": "Remise en état des deux centrales hydroélectriques d’EDM-SA.", "avancement_fin_2024_pct": 51.0, "precision": null, "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "47"},
+    {"projet": "Petites centrales hydroélectriques", "type": "centrale", "contenu": "Une centrale, son poste et l’électrification de 22 villages.", "avancement_fin_2024_pct": 11.0, "precision": null, "depuis": null, "source_depuis": null, "source": "edm-2024", "page": "47"}
+  ]
+}
